@@ -1,5 +1,6 @@
 import { projects } from './data/projects.js';
 import { initAnimations } from './js/animations.js';
+import { initTheme } from './js/theme.js';
 
 function renderProjects() {
   const root = document.querySelector('[data-works]');
@@ -47,6 +48,7 @@ function setYear() {
   if (el) el.textContent = String(new Date().getFullYear());
 }
 
+initTheme();
 renderProjects();
 setYear();
 initAnimations();
