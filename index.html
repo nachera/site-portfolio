@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio de diseñador y desarrollador web — proyectos seleccionados y contacto."
+    />
+    <title>Portfolio — Diseñador & Desarrollador Web</title>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#trabajos">Saltar al contenido</a>
+
+    <header class="site-header" data-header>
+      <a class="logo" href="#top">Nacho</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#trabajos">Trabajos</a>
+        <a href="#sobre">Sobre mí</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" data-hero aria-labelledby="hero-title">
+        <p class="hero-brand" data-animate="hero">Nacho</p>
+        <h1 id="hero-title" data-animate="hero">
+          Diseñador &amp; desarrollador web
+        </h1>
+        <p class="hero-lead" data-animate="hero">
+          Diseño y construyo experiencias digitales con intención, detalle y
+          motion con propósito.
+        </p>
+        <div class="hero-cta" data-animate="hero">
+          <a class="btn btn-primary" href="#trabajos">Ver trabajos</a>
+          <a class="btn btn-ghost" href="#contacto">Contactar</a>
+        </div>
+      </section>
+
+      <section id="trabajos" class="section works" aria-labelledby="works-title">
+        <header class="section-header" data-animate="section">
+          <h2 id="works-title">Trabajos seleccionados</h2>
+          <p>Hasta 10 proyectos. Placeholders — reemplazar con casos reales.</p>
+        </header>
+        <ul class="works-list" data-works></ul>
+      </section>
+
+      <section id="sobre" class="section about" aria-labelledby="about-title">
+        <header class="section-header" data-animate="section">
+          <h2 id="about-title">Sobre mí</h2>
+          <p>
+            Diseñador y desarrollador web profesional. Busco equipos donde el
+            craft visual y el código limpio importen por igual.
+          </p>
+        </header>
+        <ul class="stack-list" data-animate="section">
+          <li>HTML / CSS / JavaScript</li>
+          <li>UI / UX / Design systems</li>
+          <li>GSAP / motion</li>
+          <li>Vite / Netlify</li>
+        </ul>
+      </section>
+
+      <section id="contacto" class="section contact" aria-labelledby="contact-title">
+        <header class="section-header" data-animate="section">
+          <h2 id="contact-title">Contacto</h2>
+          <p>Contame sobre tu proyecto o vacante. Respondo lo antes posible.</p>
+        </header>
+
+        <!-- Netlify Forms: requiere deploy en Netlify para recibir envíos -->
+        <form
+          class="contact-form"
+          name="contacto"
+          method="POST"
+          data-netlify="true"
+          data-netlify-honeypot="bot-field"
+          netlify
+          data-animate="section"
+        >
+          <input type="hidden" name="form-name" value="contacto" />
+          <p class="honeypot" hidden>
+            <label>
+              No completar:
+              <input name="bot-field" tabindex="-1" autocomplete="off" />
+            </label>
+          </p>
+
+          <label>
+            Nombre
+            <input type="text" name="nombre" required autocomplete="name" />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required autocomplete="email" />
+          </label>
+          <label>
+            Mensaje
+            <textarea name="mensaje" rows="5" required></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Enviar</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span data-year></span> Nacho — Portfolio</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

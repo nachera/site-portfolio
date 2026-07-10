@@ -1,0 +1,23 @@
+# Local project log (never commit)
+README.md
+
+# Dependencies
+node_modules/
+
+# Build
+dist/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Netlify
+.netlify/
