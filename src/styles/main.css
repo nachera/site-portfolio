@@ -69,7 +69,8 @@
   --font-body: "Figtree", system-ui, sans-serif;
   --space: clamp(1rem, 2vw, 1.5rem);
   --section-y: clamp(4rem, 12vw, 8rem);
-  --max: 72rem;
+  --header-h: 4.25rem;
+  --max: 1200px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --theme-duration: 220ms;
 }
@@ -100,6 +101,24 @@ html {
 
 html[data-theme="dark"] {
   color-scheme: dark;
+}
+
+/* Panel snap (Observer + ScrollTo): sin barra, gestos controlados por GSAP */
+html.panel-snap {
+  scroll-behavior: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior: none;
+}
+
+html.panel-snap::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+html.panel-snap body {
+  overscroll-behavior: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -160,13 +179,14 @@ a {
 }
 
 .site-header {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 50;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  min-height: var(--header-h);
   padding: 1rem var(--space);
   border-bottom: 1px solid var(--border);
   background: color-mix(in srgb, var(--bg) 85%, transparent);
@@ -270,14 +290,33 @@ a {
   transform: rotate(0deg) scale(1);
 }
 
-.hero {
-  min-height: min(100vh, 56rem);
+/* --- Full-viewport panels (3 secciones principales) --- */
+.panel {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100svh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: calc(var(--section-y) + 2rem) var(--space) var(--section-y);
+  justify-content: center;
+  padding: calc(var(--header-h) + 1.5rem) var(--space) 2.5rem;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 0;
+}
+
+.panel:first-of-type {
+  border-top: none;
+}
+
+.panel-inner {
+  width: 100%;
   max-width: var(--max);
   margin-inline: auto;
+}
+
+.hero {
+  justify-content: flex-end;
+  padding-bottom: clamp(3rem, 10vh, 6rem);
 }
 
 .hero-brand {
@@ -347,15 +386,8 @@ a {
   border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
 }
 
-.section {
-  padding: var(--section-y) var(--space);
-  max-width: var(--max);
-  margin-inline: auto;
-  border-top: 1px solid var(--border);
-}
-
 .section-header {
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
   max-width: 40rem;
 }
 
@@ -377,52 +409,507 @@ a {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0;
+  grid-template-columns: 1fr;
+  gap: 1rem;
 }
 
-.work-item {
+@media (min-width: 40rem) {
+  .works-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.15rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .works-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.work-card {
+  --card-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  background: var(--bg-elevated);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    border-color var(--theme-duration) var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.work-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  transform: translateY(-2px);
+}
+
+.work-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.work-card.is-origin-hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Ghost de la card completa (opción 2) — cubre el hueco mientras vuela al modal */
+.card-ghost-fly {
+  display: flex !important;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  box-shadow: 0 20px 56px color-mix(in srgb, var(--neutral-900) 22%, transparent);
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+}
+
+.card-ghost-fly .work-card__media {
+  flex: 1 1 auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+.card-ghost-fly .work-card__info {
+  flex-shrink: 0;
+}
+
+.card-ghost-fly .work-card__placeholder,
+.card-ghost-fly .work-card__thumb {
+  width: 100%;
+  height: 100%;
+}
+
+.work-card__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--neutral-200);
+}
+
+[data-theme="dark"] .work-card__media {
+  background: var(--neutral-800);
+}
+
+.work-card__img,
+.project-modal__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.work-card__placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+/* Thumb debajo; el gradient del tono va en ::after por encima */
+.work-card__thumb {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.work-card__placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 20% 0%, var(--glow-a) 0%, transparent 55%),
+    radial-gradient(90% 70% at 100% 100%, var(--glow-b) 0%, transparent 50%);
+}
+
+.work-card__placeholder[data-tone="1"]::after {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--primary-300) 55%, var(--bg-elevated)),
+    var(--bg-elevated) 60%
+  );
+}
+
+.work-card__placeholder[data-tone="2"]::after {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--secondary-300) 50%, var(--bg-elevated)),
+    var(--bg-elevated) 60%
+  );
+}
+
+.work-card__placeholder[data-tone="3"]::after {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--tertiary-300) 55%, var(--bg-elevated)),
+    var(--bg-elevated) 60%
+  );
+}
+
+.work-card__placeholder[data-tone="4"]::after {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--primary-200) 40%, var(--secondary-200)),
+    var(--bg-elevated) 65%
+  );
+}
+
+/* Con thumb: wash semitransparente para que se vea la foto bajo el gradient */
+.work-card__placeholder.has-thumb[data-tone="1"]::after {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--primary-300) 42%, transparent),
+    color-mix(in srgb, var(--bg-elevated) 35%, transparent) 70%
+  );
+}
+
+.work-card__placeholder.has-thumb[data-tone="2"]::after {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--secondary-300) 40%, transparent),
+    color-mix(in srgb, var(--bg-elevated) 35%, transparent) 70%
+  );
+}
+
+.work-card__placeholder.has-thumb[data-tone="3"]::after {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--tertiary-300) 42%, transparent),
+    color-mix(in srgb, var(--bg-elevated) 35%, transparent) 70%
+  );
+}
+
+.work-card__placeholder.has-thumb[data-tone="4"]::after {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--primary-200) 35%, transparent),
+    color-mix(in srgb, var(--bg-elevated) 35%, transparent) 70%
+  );
+}
+
+.work-card__info {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.75rem 1.5rem;
-  align-items: baseline;
-  padding: 1.35rem 0;
-  border-top: 1px solid var(--border);
-  text-decoration: none;
-  transition: border-color var(--theme-duration) var(--ease);
-}
-
-.work-item:last-child {
-  border-bottom: 1px solid var(--border);
-}
-
-.work-item:hover .work-title {
-  color: var(--link);
+  gap: 0.25rem;
+  padding: 1rem 1.1rem 1.15rem;
 }
 
 .work-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
   font-weight: 600;
   transition: color var(--theme-duration) var(--ease);
+}
+
+.work-card:hover .work-title {
+  color: var(--link);
 }
 
 .work-meta {
   margin: 0;
   color: var(--fg-muted);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
 
 .work-year {
+  margin-top: 0.35rem;
   color: var(--fg-muted);
+  font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
+}
+
+/* --- Project modal (shared-element / FLIP) --- */
+html.modal-open {
+  overflow: hidden;
+}
+
+.project-modal {
+  --modal-inset: max(var(--space), calc(var(--header-h) + 0.35rem));
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Mismo inset arriba/abajo → centro óptico real del viewport */
+  padding: var(--modal-inset) var(--space);
+  pointer-events: none;
+}
+
+.project-modal.is-open {
+  pointer-events: auto;
+}
+
+.project-modal[hidden] {
+  display: none !important;
+}
+
+.project-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--neutral-900) 45%, transparent);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+}
+
+[data-theme="light"] .project-modal__backdrop {
+  background: color-mix(in srgb, var(--neutral-900) 28%, transparent);
+}
+
+.project-modal__panel {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 90%;
+  height: 90%;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--bg);
+  box-shadow: 0 24px 64px color-mix(in srgb, var(--neutral-900) 22%, transparent);
+  will-change: transform;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.project-modal__panel::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.project-modal__panel.is-scrollable {
+  overflow-y: auto;
+}
+
+.project-modal__close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 3;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  color: var(--fg);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  backdrop-filter: blur(8px);
+  transition:
+    background-color var(--theme-duration) var(--ease),
+    border-color var(--theme-duration) var(--ease);
+}
+
+.project-modal__close:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.project-modal__close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 2/3 del panel — slider de imágenes del case study */
+.project-modal__visual {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 66.666%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  z-index: 0;
+}
+
+.project-modal__slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.project-modal__slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.project-modal__slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  pointer-events: none;
+}
+
+.project-modal__slide.is-active {
+  pointer-events: auto;
+}
+
+.project-modal__slide img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.project-modal__nav {
+  --nav-size: 2.75rem;
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: var(--nav-size);
+  height: var(--nav-size);
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  color: var(--fg);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(10px);
+  transform: translateY(-50%);
+  transition:
+    background-color var(--theme-duration) var(--ease),
+    border-color var(--theme-duration) var(--ease),
+    color var(--theme-duration) var(--ease),
+    opacity 0.25s var(--ease),
+    box-shadow var(--theme-duration) var(--ease);
+}
+
+.project-modal__nav--prev {
+  left: 2rem;
+}
+
+.project-modal__nav--next {
+  right: 2rem;
+}
+
+.project-modal__nav svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.project-modal__nav:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.project-modal__nav:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.project-modal__nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+.project-modal__slider[data-single="true"] .project-modal__nav {
+  display: none;
+}
+
+/* 1/3 del panel — texto / meta */
+.project-modal__body {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 33.333%;
+  height: 100%;
+  overflow: auto;
+  padding: 2rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.project-modal__body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.project-modal__body h2 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  padding-right: 0.5rem;
+}
+
+.project-modal__meta {
+  margin: 0 0 1.15rem;
+  color: var(--fg-muted);
+  font-size: 0.95rem;
+}
+
+.project-modal__summary {
+  margin: 0;
+  max-width: none;
+  color: var(--fg);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.project-modal__gallery:not([hidden]) {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 47.99rem) {
+  .project-modal__visual {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 42%;
+  }
+
+  .project-modal__body {
+    width: 100%;
+    height: 58%;
+  }
+
+  .project-modal__nav {
+    --nav-size: 2.4rem;
+  }
 }
 
 .stack-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
-  margin: 0;
+  margin: 0 0 1.5rem;
   padding: 0;
   list-style: none;
   color: var(--fg-muted);
@@ -433,10 +920,40 @@ a {
   color: var(--accent);
 }
 
+.contact {
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.contact-layout {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 48rem) {
+  .contact-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+}
+
+.contact-intro .section-header {
+  margin-bottom: 1.25rem;
+}
+
+.contact-note {
+  margin: 0;
+  color: var(--fg-muted);
+  max-width: 36ch;
+}
+
 .contact-form {
   display: grid;
   gap: 1rem;
-  max-width: 32rem;
+  width: 100%;
+  max-width: 28rem;
 }
 
 .contact-form label {
@@ -473,16 +990,22 @@ a {
 }
 
 .site-footer {
-  padding: 2rem var(--space) 3rem;
+  width: 100%;
   max-width: var(--max);
   margin-inline: auto;
+  padding-top: 1.5rem;
   color: var(--fg-muted);
   font-size: 0.9rem;
   border-top: 1px solid var(--border);
 }
 
+.site-footer p {
+  margin: 0;
+}
+
 /* Estado inicial para GSAP (si no hay reduced motion) */
 @media (prefers-reduced-motion: no-preference) {
+
   .hero [data-animate="hero"],
   [data-animate="section"] {
     opacity: 0;

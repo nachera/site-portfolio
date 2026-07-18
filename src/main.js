@@ -1,5 +1,7 @@
 import { projects } from './data/projects.js';
 import { initAnimations } from './js/animations.js';
+import { initPanelNav } from './js/panels.js';
+import { initProjectModal } from './js/project-modal.js';
 import { initTheme } from './js/theme.js';
 
 function renderProjects() {
@@ -10,25 +12,43 @@ function renderProjects() {
 
   root.innerHTML = list
     .map((project) => {
-      const inner = `
-        <div>
-          <h3 class="work-title">${escapeHtml(project.title)}</h3>
-          <p class="work-meta">${escapeHtml(project.role)}</p>
+      const tone = toneFromId(project.id);
+      const thumb = project.cover
+        ? `<img class="work-card__thumb" src="${escapeAttr(project.cover)}" alt="" loading="lazy" decoding="async" />`
+        : '';
+      const media = `
+        <div class="work-card__placeholder${project.cover ? ' has-thumb' : ''}" data-tone="${tone}"${project.cover ? '' : ' aria-hidden="true"'}>
+          ${thumb}
         </div>
-        <span class="work-year">${escapeHtml(String(project.year))}</span>
       `;
 
-      if (project.url) {
-        return `<li>
-          <a class="work-item" data-work-item href="${escapeAttr(project.url)}" target="_blank" rel="noopener noreferrer">
-            ${inner}
-          </a>
-        </li>`;
-      }
-
-      return `<li class="work-item" data-work-item>${inner}</li>`;
+      return `
+        <li>
+          <button
+            type="button"
+            class="work-card"
+            data-work-item
+            data-project-id="${escapeAttr(project.id)}"
+            data-flip
+          >
+            <div class="work-card__media" data-card-media>
+              ${media}
+            </div>
+            <div class="work-card__info">
+              <h3 class="work-title">${escapeHtml(project.title)}</h3>
+              <p class="work-meta">${escapeHtml(project.role)}</p>
+              <span class="work-year">${escapeHtml(String(project.year))}</span>
+            </div>
+          </button>
+        </li>
+      `;
     })
     .join('');
+}
+
+function toneFromId(id) {
+  const n = Number(String(id).replace(/\D/g, '')) || 1;
+  return String(((n - 1) % 4) + 1);
 }
 
 function escapeHtml(value) {
@@ -51,4 +71,6 @@ function setYear() {
 initTheme();
 renderProjects();
 setYear();
+const panelNav = initPanelNav();
+initProjectModal({ projects, panelNav });
 initAnimations();

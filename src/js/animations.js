@@ -36,14 +36,14 @@ export function initAnimations() {
 
   gsap.utils.toArray('[data-work-item]').forEach((el, i) => {
     gsap.from(el, {
-      y: 24,
+      y: 28,
       opacity: 0,
       duration: 0.7,
-      delay: i * 0.04,
+      delay: i * 0.05,
       ease: 'power2.out',
       scrollTrigger: {
         trigger: el,
-        start: 'top 90%',
+        start: 'top 92%',
         toggleActions: 'play none none none',
       },
     });
