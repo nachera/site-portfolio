@@ -177,9 +177,45 @@
         </div>
       </div>
       <div class="project-modal__body" data-modal-body>
-        <h2 id="project-modal-title" data-modal-title></h2>
-        <p class="project-modal__meta" data-modal-meta></p>
-        <p class="project-modal__summary" data-modal-summary></p>
+        <div class="project-modal__copy">
+          <h2 id="project-modal-title" data-modal-title></h2>
+          <p class="project-modal__meta" data-modal-meta></p>
+          <p class="project-modal__summary" data-modal-summary></p>
+        </div>
+        <div class="project-modal__viewport" data-modal-viewport hidden>
+          <div
+            class="viewport-switch"
+            role="radiogroup"
+            aria-label="Tipo de vista del proyecto"
+          >
+            <button
+              type="button"
+              class="viewport-switch__btn is-active"
+              role="radio"
+              aria-checked="true"
+              data-viewport="desktop"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="4" width="19" height="13" rx="1.5" />
+                <path d="M8 20h8M12 17v3" />
+              </svg>
+              <span>Desktop</span>
+            </button>
+            <button
+              type="button"
+              class="viewport-switch__btn"
+              role="radio"
+              aria-checked="false"
+              data-viewport="mobile"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="7" y="2.5" width="10" height="19" rx="2" />
+                <path d="M11 18.5h2" />
+              </svg>
+              <span>Mobile</span>
+            </button>
+          </div>
+        </div>
         <!-- Futuro: galería hi-res, bloques de texto, créditos, link vivo -->
         <div class="project-modal__gallery" data-modal-gallery hidden></div>
       </div>
