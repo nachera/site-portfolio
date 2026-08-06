@@ -364,6 +364,17 @@ export function initProjectModal({ projects, panelNav } = {}) {
     });
 
     document.body.appendChild(clone);
+
+    // Preserve source thumb transform (hover flattens; clone isn't :hover → would snap to tilt)
+    const srcThumb = card.querySelector('.work-card__thumb');
+    const ghostThumb = clone.querySelector('.work-card__thumb');
+    if (srcThumb && ghostThumb) {
+      const cs = getComputedStyle(srcThumb);
+      ghostThumb.style.transform = cs.transform === 'none' ? 'none' : cs.transform;
+      ghostThumb.style.boxShadow = cs.boxShadow;
+      ghostThumb.style.transition = 'none';
+    }
+
     return clone;
   }
 
@@ -379,6 +390,11 @@ export function initProjectModal({ projects, panelNav } = {}) {
     titleEl.textContent = project.title;
     metaEl.textContent = `${project.role} · ${project.year}`;
     summaryEl.textContent = project.summary || '';
+    slidesRoot?.style.setProperty(
+      '--modal-gradient',
+      project.modalGradient ||
+        'radial-gradient(rgb(255, 219, 131), rgb(99 77 35))'
+    );
     viewportMode = 'desktop';
     syncViewportControls(project);
     buildSlider(project, viewportMode, { instant: true });
@@ -456,7 +472,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
     slidesRoot.replaceChildren();
     images.forEach((src, i) => {
       const slide = document.createElement('div');
-      slide.className = 'project-modal__slide';
+      slide.className = `project-modal__slide project-modal__slide--${mode}`;
       slide.dataset.slideIndex = String(i);
       if (i === 0) slide.classList.add('is-active');
 

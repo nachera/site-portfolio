@@ -37,7 +37,6 @@ function renderProjects() {
             <div class="work-card__info">
               <h3 class="work-title">${escapeHtml(project.title)}</h3>
               <p class="work-meta">${escapeHtml(project.role)}</p>
-              <span class="work-year">${escapeHtml(String(project.year))}</span>
             </div>
           </button>
         </li>

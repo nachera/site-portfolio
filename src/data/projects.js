@@ -3,9 +3,12 @@
  * cover: null | string (URL imagen card)
  * gallery: [] — carousel desktop del modal (default)
  * galleryMobile: [] — carousel mobile (opcional; si vacío, se oculta el switch)
+ * modalGradient: CSS gradient del fondo del carousel (por proyecto)
  * summary: texto del modal
  */
 const TEST_GALLERY = ['/projects/mac.webp', '/projects/iphone.webp'];
+const FALLBACK_MODAL_GRADIENT =
+  'radial-gradient(rgb(255, 219, 131), rgb(99 77 35))';
 
 export const projects = [
   {
@@ -14,7 +17,7 @@ export const projects = [
     role: 'Diseño & desarrollo',
     year: '2025',
     url: null,
-    cover: '/projects/gymapp/thumbnail-p1.webp',
+    cover: '/projects/gymapp/gymapp-desktop-1.webp',
     gallery: [
       '/projects/gymapp/gymapp-desktop-1.webp',
       '/projects/gymapp/gymapp-desktop-2.webp',
@@ -23,55 +26,93 @@ export const projects = [
     galleryMobile: [
       '/projects/gymapp/gymapp-mobile-1.webp',
       '/projects/gymapp/gymapp-mobile-2.webp',
+      '/projects/gymapp/gymapp-mobile-3.webp',
     ],
+    modalGradient: 'radial-gradient(rgb(255 237 194), rgb(255 203 141))',
     summary:
       'Rediseño completo de una experiencia web orientada a conversión. Defini sistema visual, componentes y motion sutil; luego lo implementé en front con foco en performance, accesibilidad y un flujo de lectura claro desde el primer viewport.',
   },
   {
     id: 'p02',
-    title: 'Proyecto dos',
+    title: 'AwaCommerce',
     role: 'UI / front-end',
     year: '2025',
     url: null,
-    cover: null,
-    gallery: [...TEST_GALLERY],
-    galleryMobile: [],
+    cover: '/projects/awacommerce/awacommerce-desktop-1.webp',
+    gallery: [
+      '/projects/awacommerce/awacommerce-desktop-1.webp',
+      '/projects/awacommerce/awacommerce-desktop-2.webp',
+      '/projects/awacommerce/awacommerce-desktop-3.webp',
+      '/projects/awacommerce/awacommerce-desktop-4.webp'
+    ],
+    galleryMobile: [
+      '/projects/awacommerce/awacommerce-mobile-1.webp',
+      '/projects/awacommerce/awacommerce-mobile-2.webp',
+      '/projects/awacommerce/awacommerce-mobile-3.webp',
+      '/projects/awacommerce/awacommerce-mobile-4.webp'
+    ],
+    modalGradient: 'radial-gradient(rgb(223 252 255), rgb(110 204 229))',
     summary:
       'Interfaz de producto para un dashboard denso. Prioricé jerarquía tipográfica, estados vacíos útiles y microinteracciones que confirman acciones sin distraer. El resultado es una UI más rápida de escanear y más segura de usar bajo presión.',
   },
   {
     id: 'p03',
-    title: 'Proyecto tres',
+    title: 'Depatie',
     role: 'Diseño web',
     year: '2024',
     url: null,
-    cover: null,
-    gallery: [...TEST_GALLERY],
-    galleryMobile: [],
+    cover: '/projects/depatie/depatie-desktop-2.webp',
+    gallery: [
+      '/projects/depatie/depatie-desktop-3.webp',
+      '/projects/depatie/depatie-desktop-2.webp',
+      '/projects/depatie/depatie-desktop-4.webp',
+      '/projects/depatie/depatie-desktop-1.webp',
+    ],
+    galleryMobile: [
+      '/projects/depatie/depatie-mobile-3.webp',
+      '/projects/depatie/depatie-mobile-2.webp',
+      '/projects/depatie/depatie-mobile-4.webp',
+      '/projects/depatie/depatie-mobile-1.webp',
+    ],
+    modalGradient: 'radial-gradient(rgb(255 255 255), rgb(237 207 91))',
     summary:
       'Sitio editorial one-page con narrativa por secciones. El diseño equilibra marca fuerte y contenido extensible: tipografía expresiva, ritmo vertical controlado y una grilla que aguanta crecimiento sin perder el carácter de la pieza.',
   },
   {
     id: 'p04',
-    title: 'Proyecto cuatro',
+    title: 'Applejack',
     role: 'Desarrollo',
     year: '2024',
     url: null,
-    cover: null,
-    gallery: [...TEST_GALLERY],
-    galleryMobile: [],
+    cover: '/projects/applejack/applejack-desktop-3.webp',
+    gallery: [
+      '/projects/applejack/applejack-desktop-3.webp',
+      '/projects/applejack/applejack-desktop-2.webp',
+      '/projects/applejack/applejack-desktop-1.webp',
+    ],
+    galleryMobile: [
+      '/projects/applejack/applejack-mobile-3.webp',
+      '/projects/applejack/applejack-mobile-2.webp',
+      '/projects/applejack/applejack-mobile-1.webp',
+    ],
+    modalGradient: 'radial-gradient(rgb(255 216 216), rgb(255 180 180))',
     summary:
       'Implementación front de un case study interactivo. Monté animaciones con timelines coordinados, cuidando reduced-motion y peso de assets. El objetivo era que el motion refuerce el relato del producto, no que compita con él.',
   },
   {
     id: 'p05',
-    title: 'Proyecto cinco',
-    role: 'Diseño & motion',
+    title: 'Artemisa',
+    role: 'UX & motion',
     year: '2024',
     url: null,
-    cover: null,
-    gallery: [...TEST_GALLERY],
-    galleryMobile: [],
+    cover: '/projects/artemisa/artemisa-desktop-1.webp',
+    gallery: [
+      '/projects/artemisa/artemisa-desktop-1.webp'
+    ],
+    galleryMobile: [
+      '/projects/artemisa/artemisa-mobile-1.webp'
+    ],
+    modalGradient: 'radial-gradient(rgb(200 255 243), rgb(165 233 217))',
     summary:
       'Campaña landing con hero tipográfico y transición entre estados de producto. Diseñé dirección de arte y prototipé las secuencias clave antes de producción, para alinear stakeholders alrededor del feeling final desde temprano.',
   },
@@ -84,6 +125,7 @@ export const projects = [
     cover: null,
     gallery: [...TEST_GALLERY],
     galleryMobile: [],
+    modalGradient: 'radial-gradient(rgb(254, 202, 202), rgb(153, 27, 27))',
     summary:
       'Exploración de identidad digital para una marca de servicios creativos. Combiné sistema de color, type pairing y un set de motion tokens reutilizables, de modo que el sitio se sienta propio sin depender de efectos genéricos.',
   },
