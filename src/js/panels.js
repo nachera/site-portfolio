@@ -1,26 +1,95 @@
 import gsap from 'gsap';
 import { Observer } from 'gsap/Observer';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
+import { initWorksReveal } from './animations.js';
 
 gsap.registerPlugin(Observer, ScrollToPlugin);
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobileNativeScrollMq = window.matchMedia('(max-width: 47.99rem)');
 
 const DURATION = 0.95;
 const EASE = 'power3.inOut';
 
 /**
  * Navegación por paneles full-viewport:
- * wheel/touch/teclado → un gesto cambia de sección via ScrollToPlugin.
- * Sin barra visible (clase html.panel-snap).
+ * - Desktop: wheel/touch/teclado → un gesto cambia de sección (panel-snap)
+ * - Mobile / reduced-motion: scroll nativo de página (opción 1)
  */
 export function initPanelNav() {
   const panels = gsap.utils.toArray('.panel');
   if (panels.length < 2) return;
 
-  if (reducedMotion) {
-    // Scroll nativo; no hijack
-    return {
+  const worksReveal = initWorksReveal();
+
+  let api = null;
+  let cleanup = () => {};
+
+  const applyMode = () => {
+    cleanup();
+    document.documentElement.classList.remove('panel-snap');
+
+    if (reducedMotion || mobileNativeScrollMq.matches) {
+      const native = setupNativeScroll(panels, worksReveal);
+      api = native.api;
+      cleanup = native.cleanup;
+    } else {
+      const snap = setupPanelSnap(panels, worksReveal);
+      api = snap.api;
+      cleanup = snap.cleanup;
+    }
+  };
+
+  applyMode();
+  mobileNativeScrollMq.addEventListener('change', applyMode);
+
+  return {
+    goTo: (i, opts) => api?.goTo(i, opts),
+    getIndex: () => api?.getIndex?.() ?? 0,
+    lock: () => api?.lock?.(),
+    unlock: () => api?.unlock?.(),
+  };
+}
+
+/** Scroll nativo (mobile + reduced motion) */
+function setupNativeScroll(panels, worksReveal) {
+  let lastIndex = nearestIndex(panels);
+
+  const syncScene = () => {
+    const i = nearestIndex(panels);
+    setAtmosphereScene(i, panels.length);
+    worksReveal.sync(i, panels, {
+      instant: Math.abs(i - lastIndex) !== 1,
+      fromIndex: lastIndex,
+    });
+    lastIndex = i;
+  };
+
+  syncScene();
+  window.addEventListener('scroll', syncScene, { passive: true });
+
+  const onClick = (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+    const targetIndex = resolveHash(panels, href);
+    if (targetIndex < 0) return;
+    event.preventDefault();
+    panels[targetIndex]?.scrollIntoView({ behavior: 'smooth' });
+  };
+  document.addEventListener('click', onClick);
+
+  // Hash inicial
+  const fromHash = resolveHash(panels, window.location.hash);
+  if (fromHash > 0) {
+    panels[fromHash]?.scrollIntoView({ behavior: 'auto' });
+    lastIndex = fromHash;
+    syncScene();
+  }
+
+  return {
+    api: {
       goTo: (i) => {
         const panel = panels[clampIndex(i, panels.length)];
         panel?.scrollIntoView({ behavior: 'smooth' });
@@ -28,9 +97,16 @@ export function initPanelNav() {
       getIndex: () => nearestIndex(panels),
       lock: () => {},
       unlock: () => {},
-    };
-  }
+    },
+    cleanup: () => {
+      window.removeEventListener('scroll', syncScene);
+      document.removeEventListener('click', onClick);
+    },
+  };
+}
 
+/** Panel snap desktop */
+function setupPanelSnap(panels, worksReveal) {
   document.documentElement.classList.add('panel-snap');
 
   let index = resolveHash(panels, window.location.hash);
@@ -38,9 +114,8 @@ export function initPanelNav() {
   let animating = false;
   let locked = false;
 
-  // Posición inicial sin animación
   gsap.set(window, { scrollTo: { y: panels[index], autoKill: false } });
-  setPanelState(panels, index);
+  setPanelState(panels, index, { instant: true, worksReveal });
 
   function goTo(next, { instant = false } = {}) {
     if (locked && !instant) return;
@@ -49,8 +124,9 @@ export function initPanelNav() {
     if (animating && !instant) return;
 
     animating = true;
+    const fromIndex = index;
     index = target;
-    setPanelState(panels, index);
+    setPanelState(panels, index, { instant, worksReveal, fromIndex });
 
     const hash = panelHash(panels[index]);
     if (hash && window.location.hash !== hash) {
@@ -74,7 +150,7 @@ export function initPanelNav() {
     });
   }
 
-  Observer.create({
+  const observer = Observer.create({
     type: 'wheel,touch',
     wheelSpeed: -1,
     tolerance: 36,
@@ -89,36 +165,33 @@ export function initPanelNav() {
     },
   });
 
-  document.addEventListener(
-    'keydown',
-    (event) => {
-      if (locked || shouldIgnoreGesture()) return;
+  const onKeydown = (event) => {
+    if (locked || shouldIgnoreGesture()) return;
 
-      const next =
-        event.code === 'ArrowDown' ||
-        event.code === 'PageDown' ||
-        event.code === 'Space' ||
-        event.key === ' ';
-      const prev = event.code === 'ArrowUp' || event.code === 'PageUp';
+    const next =
+      event.code === 'ArrowDown' ||
+      event.code === 'PageDown' ||
+      event.code === 'Space' ||
+      event.key === ' ';
+    const prev = event.code === 'ArrowUp' || event.code === 'PageUp';
 
-      if (next) {
-        event.preventDefault();
-        goTo(index + 1);
-      } else if (prev) {
-        event.preventDefault();
-        goTo(index - 1);
-      } else if (event.code === 'Home') {
-        event.preventDefault();
-        goTo(0);
-      } else if (event.code === 'End') {
-        event.preventDefault();
-        goTo(panels.length - 1);
-      }
-    },
-    { passive: false }
-  );
+    if (next) {
+      event.preventDefault();
+      goTo(index + 1);
+    } else if (prev) {
+      event.preventDefault();
+      goTo(index - 1);
+    } else if (event.code === 'Home') {
+      event.preventDefault();
+      goTo(0);
+    } else if (event.code === 'End') {
+      event.preventDefault();
+      goTo(panels.length - 1);
+    }
+  };
+  document.addEventListener('keydown', onKeydown, { passive: false });
 
-  document.addEventListener('click', (event) => {
+  const onClick = (event) => {
     const link = event.target.closest('a[href^="#"]');
     if (!link) return;
 
@@ -130,27 +203,40 @@ export function initPanelNav() {
 
     event.preventDefault();
     goTo(targetIndex);
-  });
+  };
+  document.addEventListener('click', onClick);
 
   let resizeTimer;
-  window.addEventListener('resize', () => {
+  const onResize = () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => goTo(index, { instant: true }), 120);
-  });
+  };
+  window.addEventListener('resize', onResize);
 
-  window.addEventListener('hashchange', () => {
+  const onHashChange = () => {
     const fromHash = resolveHash(panels, window.location.hash);
     if (fromHash >= 0 && fromHash !== index) goTo(fromHash);
-  });
+  };
+  window.addEventListener('hashchange', onHashChange);
 
   return {
-    goTo,
-    getIndex: () => index,
-    lock: () => {
-      locked = true;
+    api: {
+      goTo,
+      getIndex: () => index,
+      lock: () => {
+        locked = true;
+      },
+      unlock: () => {
+        locked = false;
+      },
     },
-    unlock: () => {
-      locked = false;
+    cleanup: () => {
+      observer.kill();
+      document.removeEventListener('keydown', onKeydown);
+      document.removeEventListener('click', onClick);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('hashchange', onHashChange);
+      clearTimeout(resizeTimer);
     },
   };
 }
@@ -192,10 +278,25 @@ function panelHash(panel) {
   return '';
 }
 
-function setPanelState(panels, activeIndex) {
+function setPanelState(
+  panels,
+  activeIndex,
+  { instant = false, worksReveal, fromIndex = activeIndex } = {}
+) {
   panels.forEach((panel, i) => {
     panel.toggleAttribute('data-panel-active', i === activeIndex);
   });
+  setAtmosphereScene(activeIndex, panels.length);
+  worksReveal?.sync(activeIndex, panels, { instant, fromIndex });
+}
+
+function setAtmosphereScene(sceneIndex, panelCount = 2) {
+  const atmosphere = document.querySelector('[data-atmosphere]');
+  if (!atmosphere) return;
+  atmosphere.setAttribute(
+    'data-scene',
+    String(clampIndex(sceneIndex, panelCount))
+  );
 }
 
 function shouldIgnoreGesture() {

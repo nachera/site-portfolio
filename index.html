@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio de diseñador y desarrollador web — proyectos seleccionados y contacto." />
+  <meta name="description" content="Portfolio de diseñador y desarrollador web — proyectos seleccionados." />
   <title>Portfolio — Diseñador & Desarrollador Web</title>
   <script>
     (function () {
@@ -30,15 +30,17 @@
 </head>
 
 <body>
+  <div class="site-atmosphere" data-atmosphere data-scene="0" aria-hidden="true">
+    <div class="site-atmosphere__blob site-atmosphere__blob--a"></div>
+    <div class="site-atmosphere__blob site-atmosphere__blob--b"></div>
+    <div class="site-atmosphere__blob site-atmosphere__blob--c"></div>
+    <div class="site-atmosphere__blob site-atmosphere__blob--d"></div>
+    <div class="site-atmosphere__pattern"></div>
+  </div>
+
   <a class="skip-link" href="#trabajos">Saltar al contenido</a>
 
-  <button
-    type="button"
-    class="theme-toggle"
-    data-theme-toggle
-    aria-pressed="false"
-    aria-label="Cambiar a tema oscuro"
-  >
+  <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Cambiar a tema oscuro">
     <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" fill="none"
       stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="4" />
@@ -52,80 +54,45 @@
   </button>
 
   <main id="top">
-    <!-- 1 / 3 — Hero -->
+    <!-- 1 / 2 — Hero -->
     <section id="inicio" class="panel hero" data-hero aria-labelledby="hero-title">
-      <div class="panel-inner">
-        <p class="hero-brand" data-animate="hero">Nacho</p>
-        <h1 id="hero-title" data-animate="hero">
-          Diseñador &amp; desarrollador web
-        </h1>
-        <p class="hero-lead" data-animate="hero">
-          Diseño y construyo experiencias digitales con intención, detalle y
-          motion con propósito.
-        </p>
-        <div class="hero-cta" data-animate="hero">
+      <div class="panel-inner" data-hero-inner>
+        <div class="hero-copy" data-hero-copy>
+          <h1 id="hero-title" data-animate="hero">
+            UX/UI + Frontend
+          </h1>
+          <p class="hero-brand" data-animate="hero">Ignacio Correa</p>
+        </div>
+
+        <div class="hero-cta" data-hero-cta data-animate="hero">
           <a class="btn btn-primary" href="#trabajos">Ver trabajos</a>
-          <a class="btn btn-ghost" href="#contacto">Contactar</a>
+          <button type="button" class="btn btn-ghost" data-about-toggle aria-expanded="false"
+            aria-controls="hero-about">
+            Sobre mí
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-about" id="hero-about" data-hero-about aria-hidden="true">
+        <div class="hero-about__photo" aria-hidden="true"></div>
+        <div class="hero-about__copy">
+          <p>
+            Apasionado por el diseño y el código, trabajo como diseñador UX/UI y desarrollador web hace mas de 10 años.
+            <br>
+            Me especializo en la creación de interfaces modernas, responsivas y
+            funcionales, sin dejar de lado la usabilidad y accesibilidad. <br> Para ello utilizo herramientas
+            como Figma, Adobe suite y tecnologías como
+            HTML, CSS, JavaScript, React, Claude, Cursor entre otras.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- 2 / 3 — Trabajos -->
+    <!-- 2 / 2 — Trabajos -->
     <section id="trabajos" class="panel works" aria-labelledby="works-title">
       <div class="panel-inner">
         <ul class="works-list" data-works></ul>
       </div>
-    </section>
-
-    <!-- 3 / 3 — Contacto (incluye Sobre mí) -->
-    <section id="contacto" class="panel contact" aria-labelledby="contact-title">
-      <div class="panel-inner contact-layout">
-        <div class="contact-intro" data-animate="section">
-          <header class="section-header">
-            <h2 id="contact-title">Contacto</h2>
-            <p>
-              Diseñador y desarrollador web profesional. Busco equipos donde
-              el craft visual y el código limpio importen por igual.
-            </p>
-          </header>
-          <ul class="stack-list">
-            <li>HTML / CSS / JavaScript</li>
-            <li>UI / UX / Design systems</li>
-            <li>GSAP / motion</li>
-            <li>Vite / Netlify</li>
-          </ul>
-          <p class="contact-note">
-            Contame sobre tu proyecto o vacante. Respondo lo antes posible.
-          </p>
-        </div>
-
-        <!-- Netlify Forms: requiere deploy en Netlify para recibir envíos -->
-        <form class="contact-form" name="contacto" method="POST" data-netlify="true" data-netlify-honeypot="bot-field"
-          netlify data-animate="section">
-          <input type="hidden" name="form-name" value="contacto" />
-          <p class="honeypot" hidden>
-            <label>
-              No completar:
-              <input name="bot-field" tabindex="-1" autocomplete="off" />
-            </label>
-          </p>
-
-          <label>
-            Nombre
-            <input type="text" name="nombre" required autocomplete="name" />
-          </label>
-          <label>
-            Email
-            <input type="email" name="email" required autocomplete="email" />
-          </label>
-          <label>
-            Mensaje
-            <textarea name="mensaje" rows="4" required></textarea>
-          </label>
-          <button class="btn btn-primary" type="submit">Enviar</button>
-        </form>
-      </div>
-
       <footer class="site-footer">
         <p>© <span data-year></span> Nacho — Portfolio</p>
       </footer>
@@ -135,39 +102,31 @@
   <!-- Modal case study — shared-element / FLIP desde la card -->
   <div class="project-modal" data-project-modal hidden>
     <div class="project-modal__backdrop" data-modal-backdrop></div>
-    <div
-      class="project-modal__panel"
-      data-modal-panel
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="project-modal-title"
-      aria-hidden="true"
-    >
+    <div class="project-modal__panel" data-modal-panel role="dialog" aria-modal="true"
+      aria-labelledby="project-modal-title" aria-hidden="true">
       <button type="button" class="project-modal__close" data-modal-close aria-label="Cerrar proyecto">
-        <span aria-hidden="true">×</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 12 12" fill="none"
+          aria-hidden="true">
+          <path d="M0.75 10.75L10.75 0.75M0.75 0.75L10.75 10.75" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
       </button>
       <!-- Visual 2/3 — slider GSAP (gallery por proyecto) -->
       <div class="project-modal__visual" data-modal-visual>
         <div class="project-modal__slider" data-modal-slider>
           <div class="project-modal__slides" data-modal-slides></div>
-          <button
-            type="button"
-            class="project-modal__nav project-modal__nav--prev"
-            data-modal-prev
-            aria-label="Imagen anterior"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M15 18l-6-6 6-6" />
+          <button type="button" class="project-modal__nav project-modal__nav--prev" data-modal-prev
+            aria-label="Imagen anterior">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M8.44444 4.55554L3 9.99999L8.44444 15.4444M3 9.99999L17 9.99999" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
-          <button
-            type="button"
-            class="project-modal__nav project-modal__nav--next"
-            data-modal-next
-            aria-label="Imagen siguiente"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 18l6-6-6-6" />
+          <button type="button" class="project-modal__nav project-modal__nav--next" data-modal-next
+            aria-label="Imagen siguiente">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M11.5556 15.4444L17 9.99999L11.5556 4.55554M17 9.99999L3 9.99999" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
         </div>
@@ -179,32 +138,20 @@
           <p class="project-modal__summary" data-modal-summary></p>
         </div>
         <div class="project-modal__viewport" data-modal-viewport hidden>
-          <div
-            class="viewport-switch"
-            role="radiogroup"
-            aria-label="Tipo de vista del proyecto"
-          >
-            <button
-              type="button"
-              class="viewport-switch__btn is-active"
-              role="radio"
-              aria-checked="true"
-              data-viewport="desktop"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <div class="viewport-switch" role="radiogroup" aria-label="Tipo de vista del proyecto" data-viewport-switch>
+            <span class="viewport-switch__thumb" data-viewport-thumb aria-hidden="true"></span>
+            <button type="button" class="viewport-switch__btn is-active" role="radio" aria-checked="true"
+              data-viewport="desktop">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"
+                stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2.5" y="4" width="19" height="13" rx="1.5" />
                 <path d="M8 20h8M12 17v3" />
               </svg>
               <span>Desktop</span>
             </button>
-            <button
-              type="button"
-              class="viewport-switch__btn"
-              role="radio"
-              aria-checked="false"
-              data-viewport="mobile"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <button type="button" class="viewport-switch__btn" role="radio" aria-checked="false" data-viewport="mobile">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"
+                stroke-linecap="round" stroke-linejoin="round">
                 <rect x="7" y="2.5" width="10" height="19" rx="2" />
                 <path d="M11 18.5h2" />
               </svg>

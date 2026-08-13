@@ -1,5 +1,7 @@
 import { projects } from './data/projects.js';
+import { initAboutToggle } from './js/about.js';
 import { initAnimations } from './js/animations.js';
+import { initAtmosphereDrift } from './js/atmosphere.js';
 import { initPanelNav } from './js/panels.js';
 import { initProjectModal } from './js/project-modal.js';
 import { initTheme } from './js/theme.js';
@@ -13,12 +15,20 @@ function renderProjects() {
   root.innerHTML = list
     .map((project) => {
       const tone = toneFromId(project.id);
-      const thumb = project.cover
-        ? `<img class="work-card__thumb" src="${escapeAttr(project.cover)}" alt="" loading="lazy" decoding="async" />`
+      const coverMobile =
+        Array.isArray(project.galleryMobile) && project.galleryMobile[0]
+          ? project.galleryMobile[0]
+          : null;
+      const thumbDesktop = project.cover
+        ? `<img class="work-card__thumb work-card__thumb--desktop" src="${escapeAttr(project.cover)}" alt="" loading="lazy" decoding="async" />`
+        : '';
+      const thumbMobile = coverMobile
+        ? `<img class="work-card__thumb work-card__thumb--mobile" src="${escapeAttr(coverMobile)}" alt="" loading="lazy" decoding="async" />`
         : '';
       const media = `
-        <div class="work-card__placeholder${project.cover ? ' has-thumb' : ''}" data-tone="${tone}"${project.cover ? '' : ' aria-hidden="true"'}>
-          ${thumb}
+        <div class="work-card__placeholder${project.cover ? ' has-thumb' : ''}${coverMobile ? ' has-mobile' : ''}" data-tone="${tone}"${project.cover ? '' : ' aria-hidden="true"'}>
+          ${thumbDesktop}
+          ${thumbMobile}
         </div>
       `;
 
@@ -70,6 +80,8 @@ function setYear() {
 initTheme();
 renderProjects();
 setYear();
+initAtmosphereDrift();
 const panelNav = initPanelNav();
 initProjectModal({ projects, panelNav });
+initAboutToggle();
 initAnimations();

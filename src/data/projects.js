@@ -107,10 +107,16 @@ export const projects = [
     url: null,
     cover: '/projects/artemisa/artemisa-desktop-1.webp',
     gallery: [
-      '/projects/artemisa/artemisa-desktop-1.webp'
+      '/projects/artemisa/artemisa-desktop-1.webp',
+      '/projects/artemisa/artemisa-desktop-2.webp',
+      '/projects/artemisa/artemisa-desktop-3.webp',
+
     ],
     galleryMobile: [
-      '/projects/artemisa/artemisa-mobile-1.webp'
+      '/projects/artemisa/artemisa-mobile-1.webp',
+      '/projects/artemisa/artemisa-mobile-2.webp',
+      '/projects/artemisa/artemisa-mobile-3.webp',
+
     ],
     modalGradient: 'radial-gradient(rgb(200 255 243), rgb(165 233 217))',
     summary:
@@ -118,14 +124,18 @@ export const projects = [
   },
   {
     id: 'p06',
-    title: 'Proyecto seis',
+    title: 'Seguros App',
     role: 'Diseño & motion',
     year: '2024',
     url: null,
-    cover: null,
-    gallery: [...TEST_GALLERY],
-    galleryMobile: [],
-    modalGradient: 'radial-gradient(rgb(254, 202, 202), rgb(153, 27, 27))',
+    cover: '/projects/segurosapp/segurosapp-desktop-1.webp',
+    gallery: [
+      '/projects/segurosapp/segurosapp-desktop-1.webp'
+    ],
+    galleryMobile: [
+      '/projects/segurosapp/segurosapp-mobile-1.webp'
+    ],
+    modalGradient: 'radial-gradient(rgb(215 236 255), rgb(143 194 240))',
     summary:
       'Exploración de identidad digital para una marca de servicios creativos. Combiné sistema de color, type pairing y un set de motion tokens reutilizables, de modo que el sitio se sienta propio sin depender de efectos genéricos.',
   },

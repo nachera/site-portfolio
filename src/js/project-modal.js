@@ -5,7 +5,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const FALLBACK_GALLERY = ['/projects/mac.webp', '/projects/iphone.webp'];
 const SLIDE_DURATION = 0.55;
 const GHOST_DURATION = 0.55;
-const VIEWPORT_FADE = 0.22;
+const VIEWPORT_SWAP = 0.5;
 
 /**
  * Opción 2 — Ghost / floating layer:
@@ -30,6 +30,8 @@ export function initProjectModal({ projects, panelNav } = {}) {
   const closeBtn = modal.querySelector('[data-modal-close]');
   const bodyEl = modal.querySelector('[data-modal-body]');
   const viewportEl = modal.querySelector('[data-modal-viewport]');
+  const viewportSwitch = modal.querySelector('[data-viewport-switch]');
+  const viewportThumb = modal.querySelector('[data-viewport-thumb]');
   const viewportBtns = modal.querySelectorAll('[data-viewport]');
 
   const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
@@ -48,6 +50,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
   let viewportMode = 'desktop';
   let switchingViewport = false;
   let viewportTween = null;
+  let swapEl = null;
 
   list.addEventListener('click', (event) => {
     const card = event.target.closest('[data-work-item]');
@@ -115,6 +118,9 @@ export function initProjectModal({ projects, panelNav } = {}) {
 
     void panel.offsetWidth;
     const toRect = panel.getBoundingClientRect();
+
+    // Position pill before fade-in so it appears with the body, not after
+    syncViewportThumb(viewportMode, true);
 
     gsap.set(panel, { autoAlpha: 0 });
     gsap.set(bodyEl, { opacity: 0, y: 20 });
@@ -365,15 +371,28 @@ export function initProjectModal({ projects, panelNav } = {}) {
 
     document.body.appendChild(clone);
 
-    // Preserve source thumb transform (hover flattens; clone isn't :hover → would snap to tilt)
-    const srcThumb = card.querySelector('.work-card__thumb');
-    const ghostThumb = clone.querySelector('.work-card__thumb');
-    if (srcThumb && ghostThumb) {
+    // Freeze thumbs: mobile must keep %-based layout (scales with ghost box).
+    // Don't bake px top / don't copy computed transform (includes translate % → jump).
+    const srcThumbs = card.querySelectorAll('.work-card__thumb');
+    const ghostThumbs = clone.querySelectorAll('.work-card__thumb');
+    srcThumbs.forEach((srcThumb, i) => {
+      const ghostThumb = ghostThumbs[i];
+      if (!ghostThumb) return;
       const cs = getComputedStyle(srcThumb);
-      ghostThumb.style.transform = cs.transform === 'none' ? 'none' : cs.transform;
-      ghostThumb.style.boxShadow = cs.boxShadow;
       ghostThumb.style.transition = 'none';
-    }
+      ghostThumb.style.boxShadow = cs.boxShadow;
+
+      if (ghostThumb.classList.contains('work-card__thumb--mobile')) {
+        ghostThumb.style.transform = 'none';
+        return;
+      }
+
+      ghostThumb.style.translate = 'none';
+      ghostThumb.style.rotate = 'none';
+      ghostThumb.style.scale = 'none';
+      ghostThumb.style.transform =
+        cs.transform === 'none' ? 'none' : cs.transform;
+    });
 
     return clone;
   }
@@ -390,10 +409,10 @@ export function initProjectModal({ projects, panelNav } = {}) {
     titleEl.textContent = project.title;
     metaEl.textContent = `${project.role} · ${project.year}`;
     summaryEl.textContent = project.summary || '';
-    slidesRoot?.style.setProperty(
+    visualEl?.style.setProperty(
       '--modal-gradient',
       project.modalGradient ||
-        'radial-gradient(rgb(255, 219, 131), rgb(99 77 35))'
+      'radial-gradient(rgb(255, 219, 131), rgb(99 77 35))'
     );
     viewportMode = 'desktop';
     syncViewportControls(project);
@@ -410,15 +429,42 @@ export function initProjectModal({ projects, panelNav } = {}) {
       viewportEl.hidden = !show;
       bodyEl?.classList.toggle('has-viewport-switch', show);
     }
-    updateViewportButtons('desktop');
+    updateViewportButtons('desktop', { skipThumb: true });
   }
 
-  function updateViewportButtons(mode) {
+  function updateViewportButtons(mode, { skipThumb = false } = {}) {
     viewportBtns.forEach((btn) => {
       const active = btn.dataset.viewport === mode;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-checked', String(active));
     });
+    if (!skipThumb) syncViewportThumb(mode);
+  }
+
+  function syncViewportThumb(mode = viewportMode, instant = false) {
+    if (!viewportSwitch || !viewportThumb || viewportEl?.hidden) return;
+
+    const activeBtn =
+      viewportSwitch.querySelector(`.viewport-switch__btn[data-viewport="${mode}"]`) ||
+      viewportSwitch.querySelector('.viewport-switch__btn.is-active');
+    if (!activeBtn) return;
+
+    const pad = parseFloat(getComputedStyle(viewportSwitch).paddingLeft) || 0;
+    const x = activeBtn.offsetLeft - pad;
+    const w = activeBtn.offsetWidth;
+
+    if (instant || reducedMotion) {
+      const prev = viewportThumb.style.transition;
+      viewportThumb.style.transition = 'none';
+      viewportThumb.style.width = `${w}px`;
+      viewportThumb.style.transform = `translateX(${x}px)`;
+      void viewportThumb.offsetWidth;
+      viewportThumb.style.transition = prev;
+      return;
+    }
+
+    viewportThumb.style.width = `${w}px`;
+    viewportThumb.style.transform = `translateX(${x}px)`;
   }
 
   function getGalleryForMode(project, mode) {
@@ -436,61 +482,203 @@ export function initProjectModal({ projects, panelNav } = {}) {
     if (mode === viewportMode || switchingViewport || sliding) return;
     if (mode === 'mobile' && !hasMobileGallery(activeProject)) return;
 
+    const keepIndex = slideIndex;
+    const nextImages = getGalleryForMode(activeProject, mode);
+    const nextIndex = Math.min(
+      keepIndex,
+      Math.max(0, nextImages.length - 1)
+    );
+    const nextSrc = nextImages[nextIndex];
+    const outImg = slides[slideIndex]?.querySelector('img');
+
+    killViewportTween();
+    killSlideTween();
     switchingViewport = true;
     updateViewportButtons(mode);
 
-    const duration = reducedMotion ? 0.01 : VIEWPORT_FADE;
-    killViewportTween();
+    if (reducedMotion || !outImg || !visualEl || !nextSrc) {
+      viewportMode = mode;
+      buildSlider(activeProject, mode, {
+        instant: true,
+        startIndex: nextIndex,
+      });
+      switchingViewport = false;
+      return;
+    }
 
-    viewportTween = gsap
-      .timeline({
-        defaults: { ease: 'power2.inOut' },
-        onComplete: () => {
-          viewportMode = mode;
-          buildSlider(activeProject, mode, { instant: true });
-          gsap.set(slidesRoot, { autoAlpha: 0 });
-          viewportTween = gsap.to(slidesRoot, {
+    // desktop → mobile: out exits left; mobile → desktop: out exits right
+    const dir = mode === 'mobile' ? 1 : -1;
+    const fromRadius = viewportMode === 'mobile' ? 15 : 8;
+    const toRadius = mode === 'mobile' ? 15 : 8;
+    const outRect = outImg.getBoundingClientRect();
+
+    const stage = document.createElement('div');
+    stage.className = 'project-modal__device-swap';
+    stage.setAttribute('aria-hidden', 'true');
+
+    const layerOut = document.createElement('img');
+    layerOut.className = 'project-modal__device-swap-img is-out';
+    layerOut.src = outImg.currentSrc || outImg.src;
+    layerOut.alt = '';
+
+    const layerIn = document.createElement('img');
+    layerIn.className = 'project-modal__device-swap-img is-in';
+    layerIn.src = nextSrc;
+    layerIn.alt = '';
+    layerIn.decoding = 'async';
+
+    stage.append(layerOut, layerIn);
+    visualEl.appendChild(stage);
+    swapEl = stage;
+
+    gsap.set(layerOut, {
+      width: outRect.width,
+      height: outRect.height,
+      borderRadius: fromRadius,
+      transformPerspective: 1100,
+      transformOrigin: '50% 50%',
+      x: 0,
+      rotationY: 0,
+      autoAlpha: 1,
+      z: 0,
+    });
+    gsap.set(layerIn, { autoAlpha: 0 });
+
+    viewportMode = mode;
+    buildSlider(activeProject, mode, {
+      instant: false,
+      startIndex: nextIndex,
+    });
+    gsap.set(slidesRoot, { opacity: 0, visibility: 'visible' });
+
+    const targetImg = slides[nextIndex]?.querySelector('img');
+
+    const finishSwap = () => {
+      destroySwap();
+      gsap.set(slidesRoot, { clearProps: 'opacity,visibility' });
+      gsap.set(slidesRoot, { autoAlpha: 1 });
+      switchingViewport = false;
+      viewportTween = null;
+    };
+
+    const measureTarget = () => {
+      void slidesRoot.offsetWidth;
+      void targetImg?.offsetWidth;
+      const rect = targetImg?.getBoundingClientRect();
+      if (rect && rect.width > 2 && rect.height > 2) {
+        return { width: rect.width, height: rect.height };
+      }
+      return {
+        width:
+          mode === 'mobile'
+            ? outRect.width * 0.42
+            : Math.min(outRect.width * 2.1, visualEl.clientWidth * 0.86),
+        height:
+          mode === 'mobile'
+            ? outRect.height * 1.35
+            : Math.min(outRect.height * 0.85, visualEl.clientHeight * 0.78),
+      };
+    };
+
+    const runSwap = () => {
+      const target = measureTarget();
+      const slideX = Math.min(visualEl.clientWidth * 0.28, 160);
+
+      gsap.set(layerIn, {
+        width: target.width,
+        height: target.height,
+        borderRadius: toRadius,
+        transformPerspective: 1100,
+        transformOrigin: '50% 50%',
+        x: slideX * dir,
+        rotationY: -14 * dir,
+        autoAlpha: 0,
+        scale: 0.94,
+        z: -40,
+      });
+
+      viewportTween = gsap
+        .timeline({ onComplete: finishSwap })
+        .to(
+          layerOut,
+          {
+            x: -slideX * dir,
+            rotationY: 16 * dir,
+            autoAlpha: 0,
+            scale: 0.92,
+            z: -60,
+            duration: VIEWPORT_SWAP * 0.78,
+            ease: 'power2.in',
+          },
+          0
+        )
+        .to(
+          layerIn,
+          {
+            x: 0,
+            rotationY: 0,
             autoAlpha: 1,
-            duration,
+            scale: 1,
+            z: 0,
+            duration: VIEWPORT_SWAP,
             ease: 'power2.out',
-            onComplete: () => {
-              switchingViewport = false;
-              viewportTween = null;
-            },
-          });
-        },
-      })
-      .to(slidesRoot, { autoAlpha: 0, duration });
+          },
+          VIEWPORT_SWAP * 0.18
+        );
+    };
+
+    const waitImg = (img) =>
+      new Promise((resolve) => {
+        if (!img || (img.complete && img.naturalWidth > 0)) {
+          resolve();
+          return;
+        }
+        img.onload = () => resolve();
+        img.onerror = () => resolve();
+      });
+
+    Promise.all([waitImg(layerIn), waitImg(targetImg)]).then(runSwap);
   }
 
-  function buildSlider(project, mode = 'desktop', { instant = false } = {}) {
+  function destroySwap() {
+    if (swapEl) {
+      swapEl.remove();
+      swapEl = null;
+    }
+  }
+
+  function buildSlider(project, mode = 'desktop', { instant = false, startIndex = 0 } = {}) {
     killSlideTween();
     sliding = false;
 
     const images = getGalleryForMode(project, mode);
+    const initial = Math.min(
+      Math.max(0, startIndex),
+      Math.max(0, images.length - 1)
+    );
 
     slidesRoot.replaceChildren();
     images.forEach((src, i) => {
       const slide = document.createElement('div');
       slide.className = `project-modal__slide project-modal__slide--${mode}`;
       slide.dataset.slideIndex = String(i);
-      if (i === 0) slide.classList.add('is-active');
+      if (i === initial) slide.classList.add('is-active');
 
       const img = document.createElement('img');
       img.src = src;
       img.alt = `${project.title} — ${mode} ${i + 1}`;
-      img.loading = i === 0 ? 'eager' : 'lazy';
+      img.loading = i === initial ? 'eager' : 'lazy';
       img.decoding = 'async';
       slide.appendChild(img);
       slidesRoot.appendChild(slide);
     });
 
     slides = gsap.utils.toArray('.project-modal__slide', slidesRoot);
-    slideIndex = 0;
+    slideIndex = initial;
 
     gsap.set(slides, { autoAlpha: 0, x: 0 });
-    if (slides[0]) gsap.set(slides[0], { autoAlpha: 1, x: 0 });
-    if (instant) gsap.set(slidesRoot, { autoAlpha: 1 });
+    if (slides[initial]) gsap.set(slides[initial], { autoAlpha: 1, x: 0 });
+    if (instant) gsap.set(slidesRoot, { autoAlpha: 1, clearProps: 'opacity,visibility' });
 
     sliderEl?.setAttribute('data-viewport-mode', mode);
 
@@ -558,6 +746,11 @@ export function initProjectModal({ projects, panelNav } = {}) {
     if (viewportTween) {
       viewportTween.kill();
       viewportTween = null;
+    }
+    destroySwap();
+    switchingViewport = false;
+    if (slidesRoot) {
+      gsap.set(slidesRoot, { clearProps: 'opacity,visibility' });
     }
   }
 
