@@ -596,9 +596,9 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.45rem 0.75rem 0.45rem 0.75rem;
+  padding: 0.40rem 0.75rem 0.40rem 0.75rem;
   border-radius: 999px;
-  border: 2px solid color-mix(in srgb, var(--fg) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
   color: var(--fg);
   text-decoration: none;
   font-size: 0.85rem;
@@ -615,7 +615,8 @@ a {
 
 .hero-about__action:hover {
   transform: translateY(-1px);
-  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  background-color: color-mix(in srgb, var(--fg) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fg) 19%, transparent);
 }
 
 .hero-about__action:focus-visible {
@@ -815,12 +816,13 @@ a {
   text-align: left;
   cursor: pointer;
   box-shadow: 0 2px 5px 0 rgb(0 0 0 / 10%);
+  overflow: hidden;
 
   &.ready {
     transition:
-      background-color 0.22s ease-in,
-      box-shadow 0.22s ease-in-out,
-      transform 0.22s ease-in-out;
+      background-color 0.22s linear,
+      box-shadow 0.22s ease-in,
+      transform 0.22s ease-in;
   }
 }
 
@@ -981,6 +983,7 @@ a {
 
 [data-theme="dark"] .work-card__media {
   background: var(--neutral-800);
+  border-radius: 13px;
 }
 
 .work-card__img,

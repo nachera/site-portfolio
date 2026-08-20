@@ -17,7 +17,7 @@ export const projects = [
     role: 'Diseño & desarrollo',
     year: '2026',
     url: null,
-    cover: '/projects/gymapp/gymapp-desktop-1.webp',
+    cover: '/projects/img/gymapp/gymapp-desktop-1.webp',
     gallery: [
       '/projects/img/gymapp/gymapp-desktop-1.webp',
       '/projects/img/gymapp/gymapp-desktop-2.webp',
@@ -40,7 +40,7 @@ export const projects = [
     role: 'UI / front-end',
     year: '2025',
     url: null,
-    cover: '/projects/awacommerce/awacommerce-desktop-1.webp',
+    cover: '/projects/img/awacommerce/awacommerce-desktop-1.webp',
     gallery: [
       '/projects/img/awacommerce/awacommerce-desktop-1.webp',
       '/projects/img/awacommerce/awacommerce-desktop-2.webp',
@@ -63,7 +63,7 @@ export const projects = [
     role: 'Diseño web',
     year: '2024',
     url: null,
-    cover: '/projects/matter/matter-desktop-1.webp',
+    cover: '/projects/img/matter/matter-desktop-1.webp',
     gallery: [
       '/projects/img/matter/matter-desktop-1.webp',
       '/projects/img/matter/matter-desktop-2.webp',
@@ -89,7 +89,7 @@ export const projects = [
     role: 'Desarrollo',
     year: '2024',
     url: null,
-    cover: '/projects/applejack/applejack-desktop-3.webp',
+    cover: '/projects/img/applejack/applejack-desktop-1.webp',
     gallery: [
       '/projects/img/applejack/applejack-desktop-1.webp',
       '/projects/img/applejack/applejack-desktop-2.webp',
@@ -110,7 +110,7 @@ export const projects = [
     role: 'UX & motion',
     year: '2024',
     url: null,
-    cover: '/projects/artemisa/artemisa-desktop-1.webp',
+    cover: '/projects/img/artemisa/artemisa-desktop-1.webp',
     gallery: [
       '/projects/img/artemisa/artemisa-desktop-1.webp',
       '/projects/img/artemisa/artemisa-desktop-2.webp',
@@ -135,7 +135,7 @@ export const projects = [
     role: 'Diseño & motion',
     year: '2024',
     url: null,
-    cover: '/projects/segurosapp/segurosapp-desktop-1.webp',
+    cover: '/projects/img/segurosapp/segurosapp-desktop-1.webp',
     gallery: [
       '/projects/segurosapp/segurosapp-desktop-1.webp'
     ],

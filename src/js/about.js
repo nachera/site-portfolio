@@ -7,10 +7,13 @@ const FADE_DURATION = 0.45;
 const EASE = 'power3.inOut';
 /** Misma distancia que veníamos usando (130% del alto del copy) */
 const SLIDE_FACTOR = 1.3;
+/** CTA: más cerca del origen en desktop ancho */
+const CTA_Y_WIDE = 336;
+const wideMq = window.matchMedia('(min-width: 1200px)');
 
 /**
  * Toggle Sobre mí:
- * 1) panel-inner sube; hero-cta baja la misma distancia (en paralelo)
+ * 1) panel-inner sube; hero-cta baja (en paralelo)
  * 2) al completar → fadeIn de la sección about
  * Cierre: fadeOut primero, luego ambos vuelven.
  */
@@ -31,6 +34,10 @@ export function initAboutToggle() {
   gsap.set(about, { autoAlpha: 0 });
 
   const slideDistance = () => copy.offsetHeight * SLIDE_FACTOR;
+
+  /* CTA dentro de panel-inner: +2*dist cancela el padre y baja lo mismo.
+     En ≥1200px usamos un offset fijo más corto (más cerca del origen). */
+  const ctaDistance = (dist) => (wideMq.matches ? CTA_Y_WIDE : dist * 2);
 
   const setOpenState = (next) => {
     open = next;
@@ -53,8 +60,7 @@ export function initAboutToggle() {
     setOpenState(true);
 
     const dist = slideDistance();
-    /* CTA está dentro de panel-inner: +2*dist cancela el padre y suma la bajada */
-    const ctaY = dist * 2;
+    const ctaY = ctaDistance(dist);
 
     if (reducedMotion) {
       gsap.set(inner, { y: -dist });
