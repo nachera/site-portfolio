@@ -58,14 +58,15 @@
     <section id="inicio" class="panel hero" data-hero aria-labelledby="hero-title">
       <div class="panel-inner" data-hero-inner>
         <div class="hero-copy" data-hero-copy>
+          <p class="hero-brand" data-animate="hero">Ignacio Correa</p>
           <h1 id="hero-title" data-animate="hero">
             UX/UI + Frontend
           </h1>
-          <p class="hero-brand" data-animate="hero">Ignacio Correa</p>
+
         </div>
 
         <div class="hero-cta" data-hero-cta data-animate="hero">
-          <a class="btn btn-primary" href="#trabajos">Ver trabajos</a>
+          <a class="btn btn-primary" href="#trabajos">Ver proyectos</a>
           <button type="button" class="btn btn-ghost" data-about-toggle aria-expanded="false"
             aria-controls="hero-about">
             Sobre mí
@@ -74,16 +75,83 @@
       </div>
 
       <div class="hero-about" id="hero-about" data-hero-about aria-hidden="true">
-        <div class="hero-about__photo" aria-hidden="true"></div>
-        <div class="hero-about__copy">
-          <p>
-            Apasionado por el diseño y el código, trabajo como diseñador UX/UI y desarrollador web hace mas de 10 años.
-            <br>
-            Me especializo en la creación de interfaces modernas, responsivas y
-            funcionales, sin dejar de lado la usabilidad y accesibilidad. <br> Para ello utilizo herramientas
-            como Figma, Adobe suite y tecnologías como
-            HTML, CSS, JavaScript, React, Claude, Cursor entre otras.
-          </p>
+        <div class="hero-copy-container">
+          <div class="hero-about__photo" aria-hidden="true"></div>
+          <div class="hero-about__copy">
+            <p>
+              Apasionado por el diseño y el código, trabajo como diseñador UX/UI y desarrollador web hace mas de 10
+              años.
+              <br>
+              Me especializo en la creación de interfaces modernas, responsivas y
+              funcionales, sin dejar de lado la usabilidad y accesibilidad. <br> Para ello utilizo herramientas
+              como Figma, Adobe suite y tecnologías como
+              HTML, CSS, JavaScript, React, Claude, Cursor entre otras.
+            </p>
+            <div class="hero-about__actions">
+
+              <a class="hero-about__action" href="https://www.linkedin.com/in/ignacio-correa-936044a4/"
+                rel="noopener noreferrer" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  aria-hidden="true">
+                  <g clip-path="url(#clip-linkedin)">
+                    <path
+                      d="M22.2283 0H1.77167C1.30179 0 0.851161 0.186657 0.518909 0.518909C0.186657 0.851161 0 1.30179 0 1.77167V22.2283C0 22.6982 0.186657 23.1488 0.518909 23.4811C0.851161 23.8133 1.30179 24 1.77167 24H22.2283C22.6982 24 23.1488 23.8133 23.4811 23.4811C23.8133 23.1488 24 22.6982 24 22.2283V1.77167C24 1.30179 23.8133 0.851161 23.4811 0.518909C23.1488 0.186657 22.6982 0 22.2283 0ZM7.15333 20.445H3.545V8.98333H7.15333V20.445ZM5.34667 7.395C4.93736 7.3927 4.53792 7.2692 4.19873 7.04009C3.85955 6.81098 3.59584 6.48653 3.44088 6.10769C3.28591 5.72885 3.24665 5.31259 3.32803 4.91145C3.40941 4.51032 3.6078 4.14228 3.89816 3.85378C4.18851 3.56529 4.55782 3.36927 4.95947 3.29046C5.36112 3.21165 5.77711 3.25359 6.15495 3.41099C6.53279 3.56838 6.85554 3.83417 7.08247 4.17481C7.30939 4.51546 7.43032 4.91569 7.43 5.325C7.43386 5.59903 7.38251 5.87104 7.27901 6.1248C7.17551 6.37857 7.02198 6.6089 6.82757 6.80207C6.63316 6.99523 6.40185 7.14728 6.14742 7.24915C5.893 7.35102 5.62067 7.40062 5.34667 7.395ZM20.4533 20.455H16.8467V14.1933C16.8467 12.3467 16.0617 11.7767 15.0483 11.7767C13.9783 11.7767 12.9283 12.5833 12.9283 14.24V20.455H9.32V8.99167H12.79V10.58H12.8367C13.185 9.875 14.405 8.67 16.2667 8.67C18.28 8.67 20.455 9.865 20.455 13.365L20.4533 20.455Z"
+                      fill="#2867B2" />
+                  </g>
+                  <defs>
+                    <clipPath id="clip-linkedin">
+                      <rect width="24" height="24" fill="white" />
+                    </clipPath>
+                  </defs>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+              <a class="hero-about__action" href="mailto:nachocorrea22@gmail.com">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none"
+                  aria-hidden="true">
+                  <path
+                    d="M18.125 5.625V14.375C18.125 15.4105 17.2855 16.25 16.25 16.25H3.75C2.71447 16.25 1.875 15.4105 1.875 14.375V5.625M18.125 5.625C18.125 4.58947 17.2855 3.75 16.25 3.75H3.75C2.71447 3.75 1.875 4.58947 1.875 5.625M18.125 5.625V5.82726C18.125 6.47837 17.7872 7.08287 17.2327 7.42412L10.9827 11.2703C10.38 11.6411 9.61996 11.6411 9.01732 11.2703L2.76732 7.42412C2.21279 7.08287 1.875 6.47837 1.875 5.82726V5.625"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Email</span>
+              </a>
+              <a class="hero-about__action" href="/cv.pdf" download>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="23" viewBox="0 0 24 28" fill="none"
+                  aria-hidden="true">
+                  <g clip-path="url(#clip-cv)">
+                    <path
+                      d="M22.3 5.53206L16.6431 0H3.74641C2.8862 0 2.18799 0.681807 2.18799 1.52357V24.7335C2.18799 25.5745 2.88539 26.2571 3.74641 26.2571H20.9109C21.7711 26.2571 22.4693 25.5753 22.4693 24.7335V5.53206H22.3Z"
+                      fill="#E5E7EB" />
+                    <path
+                      d="M11.386 2.97113H1.17935C0.528113 2.97113 0 3.48743 0 4.1241V11.1021H11.386C12.0373 11.1021 12.5654 10.5858 12.5654 9.94916V4.1241C12.5654 3.48743 12.0373 2.97113 11.386 2.97113Z"
+                      fill="#F8203D" />
+                    <path d="M2.18292 13.606L0 11.1021H2.18292V13.606Z" fill="#BF192F" />
+                    <path
+                      d="M22.4693 5.69756C22.4693 5.31825 22.3154 4.95557 22.0425 4.68792L17.6742 0.41732C17.4004 0.150457 17.0294 0 16.6431 0V4.49232C16.6431 5.1575 17.1947 5.69677 17.8751 5.69677H22.4685L22.4693 5.69756Z"
+                      fill="#9CA3AF" />
+                    <path
+                      d="M2.625 5.78705H3.93799C4.22392 5.78705 4.43776 5.85357 4.58032 5.9866C4.72287 6.11964 4.79415 6.3089 4.79415 6.55438C4.79415 6.79986 4.71639 7.00416 4.56169 7.14591C4.40617 7.28766 4.16965 7.35893 3.85132 7.35893H3.41879V8.28621H2.62581V5.78784L2.625 5.78705ZM3.41798 6.85212H3.61157C3.76385 6.85212 3.87076 6.82599 3.93232 6.77452C3.99388 6.72305 4.02466 6.65653 4.02466 6.57576C4.02466 6.49499 3.99793 6.43084 3.94447 6.3762C3.89101 6.32157 3.79058 6.29464 3.64316 6.29464H3.41798V6.85212Z"
+                      fill="#F9FAFB" />
+                    <path
+                      d="M5.21777 5.78705H6.39145C6.6223 5.78705 6.8094 5.81793 6.95196 5.87891C7.09452 5.94067 7.21197 6.02857 7.30512 6.14339C7.39827 6.25822 7.4655 6.39204 7.50762 6.54408C7.54973 6.69612 7.56998 6.85767 7.56998 7.02792C7.56998 7.29478 7.5392 7.50225 7.47684 7.64954C7.41447 7.79683 7.32861 7.92037 7.21764 8.01935C7.10748 8.11913 6.98841 8.18485 6.86205 8.21811C6.68872 8.26325 6.53158 8.28621 6.39145 8.28621H5.21777V5.78784V5.78705ZM6.00751 6.35324V7.71844H6.2011C6.36634 7.71844 6.48379 7.70022 6.55345 7.66459C6.62311 7.62896 6.67738 7.5664 6.71706 7.47691C6.75675 7.38743 6.77619 7.24331 6.77619 7.04297C6.77619 6.77848 6.73164 6.59714 6.64336 6.49895C6.55507 6.40075 6.40846 6.35245 6.20434 6.35245H6.00751V6.35324Z"
+                      fill="#F9FAFB" />
+                    <path
+                      d="M7.98828 5.78705H9.94117V6.32394H8.78207V6.76027H9.77269V7.26469H8.78207V8.28542H7.98909V5.78705H7.98828Z"
+                      fill="#F9FAFB" />
+                    <path
+                      d="M8.41111 23.4055C8.08711 23.4055 7.77689 23.2947 7.54523 23.0856C7.29494 22.8599 7.17344 22.5566 7.20179 22.232C7.23824 21.8178 7.52174 21.3846 7.92431 21.1305C8.51884 20.7535 9.41469 20.3829 10.0011 20.2071L10.5552 19.9759C10.982 19.1262 11.3846 18.2409 11.6891 17.3326C11.0079 16.4782 10.6191 15.4337 10.6248 14.3813C10.6264 14.1057 10.7196 13.8388 10.8872 13.6282C11.1124 13.3455 11.4243 13.2053 11.7677 13.2331C12.1492 13.2639 12.5178 13.5039 12.7073 13.8452C12.9138 14.2166 12.9122 14.6252 12.879 15.0108C12.8158 15.7496 12.6603 16.4758 12.444 17.1853C12.6903 17.4498 12.9705 17.6882 13.2816 17.8925C13.5375 18.0603 13.8186 18.2195 14.1134 18.3636L14.8683 17.993C15.3535 17.7951 15.9213 17.59 16.5248 17.6668C16.5888 17.6747 16.6568 17.6913 16.7265 17.7143C17.2789 17.9004 17.5648 18.4024 17.4231 18.9338C17.2926 19.42 16.7977 19.8476 16.1052 19.7249C15.4613 19.6108 14.7712 19.3907 14.1199 19.1001L12.7219 19.7882L11.0509 20.4867C10.8127 20.9539 10.5689 21.4092 10.3324 21.8519C10.0392 22.4014 9.67388 23.0848 8.83959 23.3406C8.69785 23.3841 8.55286 23.4055 8.41111 23.4055ZM10.0926 20.8707C9.48921 21.0639 8.73673 21.4021 8.29123 21.684C8.06443 21.8273 7.89272 22.076 7.87409 22.2882C7.86356 22.4117 7.90406 22.5115 8.00287 22.601C8.15596 22.7388 8.40463 22.7823 8.63629 22.711C9.16278 22.5495 9.42279 22.1258 9.73301 21.5462C9.85127 21.3245 9.97196 21.0996 10.0926 20.8707ZM12.2075 17.8925C11.9986 18.4682 11.7547 19.032 11.4956 19.5823L12.4457 19.1848L13.3763 18.7263C13.2135 18.6345 13.0556 18.5394 12.9049 18.4397C12.6555 18.2757 12.4222 18.092 12.2083 17.8917L12.2075 17.8925ZM14.9137 18.7081C15.3576 18.8736 15.8063 19.0011 16.2251 19.0755C16.5726 19.1373 16.7305 18.9108 16.7694 18.7667C16.7945 18.6733 16.8188 18.4436 16.5061 18.3383C16.4729 18.3272 16.4503 18.3225 16.4373 18.3209C16.0031 18.2662 15.5406 18.4333 15.1389 18.5972L14.9137 18.7081ZM11.6851 13.8895C11.5838 13.8895 11.4972 13.937 11.4202 14.0336C11.3425 14.131 11.3012 14.2522 11.3003 14.3844C11.2963 15.1288 11.5231 15.8692 11.9321 16.5194C12.0658 16.0038 12.1622 15.482 12.2067 14.9562C12.2351 14.6283 12.2294 14.3678 12.1144 14.1603C12.0342 14.0162 11.8649 13.903 11.7118 13.8903C11.7029 13.8903 11.694 13.8895 11.6851 13.8895Z"
+                      fill="#F8203D" />
+                  </g>
+                  <defs>
+                    <clipPath id="clip-cv">
+                      <rect width="24" height="28" fill="white" />
+                    </clipPath>
+                  </defs>
+                </svg>
+                <span>CV</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -91,11 +159,16 @@
     <!-- 2 / 2 — Trabajos -->
     <section id="trabajos" class="panel works" aria-labelledby="works-title">
       <div class="panel-inner">
+        <div class="works-header">
+          <div>
+            <p data-works-description>Ignacio Correa</p>
+            <h2 id="works-title" data-works-title>UX/UI + Frontend</h2>
+          </div>
+
+          <a class="btn btn-ghost" href="#inicio">Volver</a>
+        </div>
         <ul class="works-list" data-works></ul>
       </div>
-      <footer class="site-footer">
-        <p>© <span data-year></span> Nacho — Portfolio</p>
-      </footer>
     </section>
   </main>
 
@@ -115,6 +188,8 @@
       <div class="project-modal__visual" data-modal-visual>
         <div class="project-modal__slider" data-modal-slider>
           <div class="project-modal__slides" data-modal-slides></div>
+          <div class="project-modal__bullets" data-modal-bullets role="tablist" aria-label="Imágenes del proyecto">
+          </div>
           <button type="button" class="project-modal__nav project-modal__nav--prev" data-modal-prev
             aria-label="Imagen anterior">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">

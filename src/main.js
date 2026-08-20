@@ -1,7 +1,6 @@
 import { projects } from './data/projects.js';
 import { initAboutToggle } from './js/about.js';
 import { initAnimations } from './js/animations.js';
-import { initAtmosphereDrift } from './js/atmosphere.js';
 import { initPanelNav } from './js/panels.js';
 import { initProjectModal } from './js/project-modal.js';
 import { initTheme } from './js/theme.js';
@@ -80,7 +79,6 @@ function setYear() {
 initTheme();
 renderProjects();
 setYear();
-initAtmosphereDrift();
 const panelNav = initPanelNav();
 initProjectModal({ projects, panelNav });
 initAboutToggle();

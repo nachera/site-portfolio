@@ -16,12 +16,13 @@ const SLIDE_FACTOR = 1.3;
  */
 export function initAboutToggle() {
   const hero = document.querySelector('[data-hero]');
+  if (!hero) return;
   const inner = document.querySelector('[data-hero-inner]');
   const copy = document.querySelector('[data-hero-copy]');
   const cta = document.querySelector('[data-hero-cta]');
   const about = document.querySelector('[data-hero-about]');
-  const toggle = document.querySelector('[data-about-toggle]');
-  if (!hero || !inner || !copy || !cta || !about || !toggle) return;
+  const toggle = hero.querySelector('[data-about-toggle]');
+  if (!inner || !copy || !cta || !about || !toggle) return;
 
   let open = false;
   let animating = false;

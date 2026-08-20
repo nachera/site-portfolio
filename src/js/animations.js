@@ -43,9 +43,16 @@ export function initAnimations() {
  * - salir hacia abajo (Contacto) → cards se van hacia arriba
  * - salir hacia arriba (Hero) → cards se van hacia abajo
  * - entrar desde arriba/abajo → llegan desde el lado opuesto
+ * Header de Trabajos: aparece (desde arriba) cuando las cards quedan fijas.
  */
 export function initWorksReveal() {
+  const header = document.querySelector('.works-header');
+
   if (reducedMotion) {
+    gsap.utils.toArray('[data-work-item]').forEach((card) => {
+      card.classList.add('ready');
+    });
+    if (header) gsap.set(header, { autoAlpha: 1, y: 0 });
     return { sync() {} };
   }
 
@@ -56,16 +63,69 @@ export function initWorksReveal() {
 
   const ENTER_DELAY = 0.38;
   const TRAVEL = 72;
+  const HEADER_FROM_Y = -22;
+  /** Arranca el header antes de que termine el stagger de cards */
+  const HEADER_AFTER_CARDS_START = 0.52;
+
+  const setReady = (on) => {
+    cards.forEach((card) => card.classList.toggle('ready', on));
+  };
+
+  const showHeader = ({ instant = false } = {}) => {
+    if (!header) return;
+    gsap.killTweensOf(header);
+    if (instant) {
+      gsap.set(header, { autoAlpha: 1, y: 0 });
+      return;
+    }
+    gsap.fromTo(
+      header,
+      { autoAlpha: 0, y: HEADER_FROM_Y },
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.72,
+        ease: 'power3.out',
+        overwrite: 'auto',
+      }
+    );
+  };
+
+  const hideHeader = ({ instant = false } = {}) => {
+    if (!header) return;
+    gsap.killTweensOf(header);
+    if (instant) {
+      gsap.set(header, { autoAlpha: 0, y: HEADER_FROM_Y });
+      return;
+    }
+    gsap.to(header, {
+      autoAlpha: 0,
+      y: HEADER_FROM_Y * 0.6,
+      duration: 0.32,
+      ease: 'power2.in',
+      overwrite: 'auto',
+    });
+  };
 
   gsap.set(cards, { autoAlpha: 0, y: TRAVEL, force3D: true });
+  if (header) gsap.set(header, { autoAlpha: 0, y: HEADER_FROM_Y });
+  setReady(false);
 
   let visible = false;
   let enterDelay = null;
+  let headerDelay = null;
 
   const killEnterDelay = () => {
     if (enterDelay) {
       enterDelay.kill();
       enterDelay = null;
+    }
+  };
+
+  const killHeaderDelay = () => {
+    if (headerDelay) {
+      headerDelay.kill();
+      headerDelay = null;
     }
   };
 
@@ -87,7 +147,9 @@ export function initWorksReveal() {
       if (shouldShow === visible && !instant) return;
 
       killEnterDelay();
+      killHeaderDelay();
       killCardTweens();
+      if (header) gsap.killTweensOf(header);
 
       if (instant) {
         visible = shouldShow;
@@ -95,6 +157,9 @@ export function initWorksReveal() {
           autoAlpha: shouldShow ? 1 : 0,
           y: shouldShow ? 0 : TRAVEL,
         });
+        setReady(shouldShow);
+        if (shouldShow) showHeader({ instant: true });
+        else hideHeader({ instant: true });
         return;
       }
 
@@ -103,6 +168,8 @@ export function initWorksReveal() {
         const fromAbove = fromIndex < worksIndex;
         const startY = fromAbove ? TRAVEL : -TRAVEL;
         visible = true;
+        setReady(false);
+        hideHeader({ instant: true });
 
         gsap.set(cards, { autoAlpha: 0, y: startY });
         enterDelay = gsap.delayedCall(ENTER_DELAY, () => {
@@ -111,9 +178,20 @@ export function initWorksReveal() {
             autoAlpha: 1,
             y: 0,
             duration: 0.88,
-            stagger: { each: 0.1, from: 'start' },
+            stagger: {
+              each: 0.1,
+              from: 'start',
+              onComplete() {
+                this.targets()[0]?.classList.add('ready');
+              },
+            },
             ease: 'power3.out',
             overwrite: 'auto',
+          });
+
+          headerDelay = gsap.delayedCall(HEADER_AFTER_CARDS_START, () => {
+            headerDelay = null;
+            showHeader();
           });
         });
       } else {
@@ -121,6 +199,8 @@ export function initWorksReveal() {
         const goingDown = panelIndex > worksIndex;
         const endY = goingDown ? -TRAVEL : TRAVEL;
         visible = false;
+        setReady(false);
+        hideHeader();
 
         gsap.to(cards, {
           autoAlpha: 0,

@@ -4,13 +4,16 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 
 const FALLBACK_GALLERY = ['/projects/mac.webp', '/projects/iphone.webp'];
 const SLIDE_DURATION = 0.55;
-const GHOST_DURATION = 0.55;
+const GHOST_DURATION = 0.4;
 const VIEWPORT_SWAP = 0.5;
+/** false = modal clásico (fade/scale, sin morph de la card) */
+const USE_GHOST = false;
+const MODAL_DURATION = 0.5;
 
 /**
- * Opción 2 — Ghost / floating layer:
- * clone fijo de la card → anima al rect del modal → handoff al modal real.
- * La card original se oculta debajo del ghost (sin flash en blanco).
+ * Modal de proyecto.
+ * USE_GHOST: clone de la card vuela al panel (FLIP).
+ * Si no: apertura/cierre del modal sin involucrar la card.
  */
 export function initProjectModal({ projects, panelNav } = {}) {
   const list = document.querySelector('[data-works]');
@@ -22,6 +25,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
   const visualEl = modal.querySelector('[data-modal-visual]');
   const sliderEl = modal.querySelector('[data-modal-slider]');
   const slidesRoot = modal.querySelector('[data-modal-slides]');
+  const bulletsRoot = modal.querySelector('[data-modal-bullets]');
   const prevBtn = modal.querySelector('[data-modal-prev]');
   const nextBtn = modal.querySelector('[data-modal-next]');
   const titleEl = modal.querySelector('[data-modal-title]');
@@ -69,6 +73,12 @@ export function initProjectModal({ projects, panelNav } = {}) {
     event.stopPropagation();
     goToSlide(slideIndex + 1);
   });
+  bulletsRoot?.addEventListener('click', (event) => {
+    const bullet = event.target.closest('[data-bullet-index]');
+    if (!bullet) return;
+    event.stopPropagation();
+    goToSlide(Number(bullet.dataset.bulletIndex));
+  });
 
   viewportBtns.forEach((btn) => {
     btn.addEventListener('click', (event) => {
@@ -108,8 +118,6 @@ export function initProjectModal({ projects, panelNav } = {}) {
 
     populate(project);
 
-    const fromRect = card.getBoundingClientRect();
-
     modal.hidden = false;
     document.documentElement.classList.add('modal-open');
     modal.classList.add('is-open');
@@ -117,23 +125,11 @@ export function initProjectModal({ projects, panelNav } = {}) {
     panel.setAttribute('aria-hidden', 'false');
 
     void panel.offsetWidth;
-    const toRect = panel.getBoundingClientRect();
-
-    // Position pill before fade-in so it appears with the body, not after
     syncViewportThumb(viewportMode, true);
-
-    gsap.set(panel, { autoAlpha: 0 });
-    gsap.set(bodyEl, { opacity: 0, y: 20 });
-    gsap.set(visualEl, { opacity: 0, scale: 1.02, transformOrigin: '50% 50%' });
-    gsap.set(closeBtn, { opacity: 0 });
-    gsap.set([prevBtn, nextBtn].filter(Boolean), { opacity: 0 });
-
-    ghostEl = createGhost(card, fromRect);
-    card.classList.add('is-origin-hidden');
 
     const finishOpen = () => {
       destroyGhost();
-      gsap.set(panel, { autoAlpha: 1, clearProps: 'opacity,visibility' });
+      gsap.set(panel, { autoAlpha: 1, y: 0, scale: 1, clearProps: 'opacity,visibility,transform' });
       gsap.set(visualEl, { opacity: 1, scale: 1, clearProps: 'transform' });
       gsap.set(bodyEl, { opacity: 1, y: 0, clearProps: 'transform' });
       gsap.set([closeBtn, prevBtn, nextBtn].filter(Boolean), { opacity: 1 });
@@ -145,6 +141,62 @@ export function initProjectModal({ projects, panelNav } = {}) {
       closeBtn?.focus({ preventScroll: true });
       animating = false;
     };
+
+    if (!USE_GHOST) {
+      openPlain(finishOpen);
+      return;
+    }
+
+    openWithGhost(card, finishOpen);
+  }
+
+  function openPlain(finishOpen) {
+    gsap.set(panel, {
+      autoAlpha: 0,
+      y: 28,
+      scale: 0.97,
+      transformOrigin: '50% 50%',
+    });
+
+    if (reducedMotion) {
+      gsap.set(backdrop, { opacity: 1 });
+      finishOpen();
+      return;
+    }
+
+    gsap
+      .timeline({ onComplete: finishOpen })
+      .fromTo(
+        backdrop,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.42, ease: 'power1.out' },
+        0
+      )
+      .to(
+        panel,
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: MODAL_DURATION,
+          ease: 'power3.out',
+        },
+        0.05
+      );
+  }
+
+  function openWithGhost(card, finishOpen) {
+    const fromRect = card.getBoundingClientRect();
+    const toRect = panel.getBoundingClientRect();
+
+    gsap.set(panel, { autoAlpha: 0 });
+    gsap.set(bodyEl, { opacity: 0, y: 20 });
+    gsap.set(visualEl, { opacity: 0, scale: 1.02, transformOrigin: '50% 50%' });
+    gsap.set(closeBtn, { opacity: 0 });
+    gsap.set([prevBtn, nextBtn].filter(Boolean), { opacity: 0 });
+
+    ghostEl = createGhost(card, fromRect);
+    card.classList.add('is-origin-hidden');
 
     gsap.fromTo(
       backdrop,
@@ -178,7 +230,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
           borderRadius: panelRadius,
           opacity: 0,
           duration: GHOST_DURATION,
-          ease: 'power3.inOut',
+          ease: 'none',
         },
         0
       )
@@ -187,7 +239,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
         {
           autoAlpha: 1,
           duration: 0.42,
-          ease: 'power2.out',
+          ease: 'none',
         },
         0.08
       )
@@ -197,7 +249,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
           opacity: 1,
           scale: 1,
           duration: 0.4,
-          ease: 'power2.out',
+          ease: 'none',
         },
         0.12
       )
@@ -207,7 +259,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
           opacity: 1,
           y: 0,
           duration: 0.38,
-          ease: 'power2.out',
+          ease: 'none',
         },
         0.16
       )
@@ -216,7 +268,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
         {
           opacity: 1,
           duration: 0.32,
-          ease: 'power2.out',
+          ease: 'none',
         },
         0.2
       );
@@ -227,8 +279,6 @@ export function initProjectModal({ projects, panelNav } = {}) {
     animating = true;
 
     const card = activeCard;
-    const toRect = card.getBoundingClientRect();
-    const fromRect = panel.getBoundingClientRect();
 
     panel.classList.remove('is-scrollable');
     bodyEl?.classList.remove('is-scrollable');
@@ -264,6 +314,47 @@ export function initProjectModal({ projects, panelNav } = {}) {
       }
     };
 
+    if (!USE_GHOST) {
+      closePlain(finishClose);
+      return;
+    }
+
+    closeWithGhost(card, finishClose);
+  }
+
+  function closePlain(finishClose) {
+    if (reducedMotion) {
+      finishClose();
+      return;
+    }
+
+    gsap
+      .timeline({ onComplete: finishClose })
+      .to(
+        panel,
+        {
+          autoAlpha: 0,
+          y: 16,
+          scale: 0.98,
+          duration: MODAL_DURATION * 0.85,
+          ease: 'power3.in',
+        },
+        0
+      )
+      .to(
+        backdrop,
+        {
+          opacity: 0,
+          duration: 0.4,
+          ease: 'power1.in',
+        },
+        0.06
+      );
+  }
+
+  function closeWithGhost(card, finishClose) {
+    const toRect = card.getBoundingClientRect();
+    const fromRect = panel.getBoundingClientRect();
     const panelRadius = getComputedStyle(panel).borderRadius || '0.65rem';
     const cardRadius = getComputedStyle(card).borderRadius || '0.5rem';
 
@@ -287,7 +378,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
           borderRadius: cardRadius,
           opacity: 1,
           duration: GHOST_DURATION,
-          ease: 'power3.inOut',
+          ease: 'none',
         },
         0
       )
@@ -408,7 +499,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
     activeProject = project;
     titleEl.textContent = project.title;
     metaEl.textContent = `${project.role} · ${project.year}`;
-    summaryEl.textContent = project.summary || '';
+    summaryEl.innerHTML = formatSummary(project.summary || '');
     visualEl?.style.setProperty(
       '--modal-gradient',
       project.modalGradient ||
@@ -675,6 +766,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
 
     slides = gsap.utils.toArray('.project-modal__slide', slidesRoot);
     slideIndex = initial;
+    buildBullets(images.length, initial, project.title, mode);
 
     gsap.set(slides, { autoAlpha: 0, x: 0 });
     if (slides[initial]) gsap.set(slides[initial], { autoAlpha: 1, x: 0 });
@@ -686,6 +778,37 @@ export function initProjectModal({ projects, panelNav } = {}) {
     sliderEl?.toggleAttribute('data-single', single);
     if (prevBtn) prevBtn.disabled = single;
     if (nextBtn) nextBtn.disabled = single;
+  }
+
+  function buildBullets(count, active, title, mode) {
+    if (!bulletsRoot) return;
+    bulletsRoot.replaceChildren();
+    if (count <= 1) return;
+
+    const label = mode === 'mobile' ? 'mobile' : 'desktop';
+    for (let i = 0; i < count; i++) {
+      const bullet = document.createElement('button');
+      bullet.type = 'button';
+      bullet.className = 'project-modal__bullet';
+      bullet.dataset.bulletIndex = String(i);
+      bullet.setAttribute('role', 'tab');
+      bullet.setAttribute(
+        'aria-label',
+        `${title} — ${label} ${i + 1} de ${count}`
+      );
+      if (i === active) bullet.classList.add('is-active');
+      bullet.setAttribute('aria-selected', String(i === active));
+      bulletsRoot.appendChild(bullet);
+    }
+  }
+
+  function syncBullets(active) {
+    if (!bulletsRoot) return;
+    bulletsRoot.querySelectorAll('[data-bullet-index]').forEach((bullet) => {
+      const on = Number(bullet.dataset.bulletIndex) === active;
+      bullet.classList.toggle('is-active', on);
+      bullet.setAttribute('aria-selected', String(on));
+    });
   }
 
   function goToSlide(rawIndex) {
@@ -707,6 +830,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
 
     current.classList.remove('is-active');
     incoming.classList.add('is-active');
+    syncBullets(next);
 
     killSlideTween();
     slideTween = gsap
@@ -755,4 +879,12 @@ export function initProjectModal({ projects, panelNav } = {}) {
   }
 
   return { openFromCard, close };
+}
+
+function formatSummary(text) {
+  const escaped = String(text)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+  return escaped.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 }

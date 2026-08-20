@@ -4,7 +4,7 @@
  * gallery: [] — carousel desktop del modal (default)
  * galleryMobile: [] — carousel mobile (opcional; si vacío, se oculta el switch)
  * modalGradient: CSS gradient del fondo del carousel (por proyecto)
- * summary: texto del modal
+ * summary: texto del modal (`**palabra**` → bold)
  */
 const TEST_GALLERY = ['/projects/mac.webp', '/projects/iphone.webp'];
 const FALLBACK_MODAL_GRADIENT =
@@ -15,22 +15,24 @@ export const projects = [
     id: 'p01',
     title: 'GymApp',
     role: 'Diseño & desarrollo',
-    year: '2025',
+    year: '2026',
     url: null,
     cover: '/projects/gymapp/gymapp-desktop-1.webp',
     gallery: [
-      '/projects/gymapp/gymapp-desktop-1.webp',
-      '/projects/gymapp/gymapp-desktop-2.webp',
-      '/projects/gymapp/gymapp-desktop-3.webp',
+      '/projects/img/gymapp/gymapp-desktop-1.webp',
+      '/projects/img/gymapp/gymapp-desktop-2.webp',
+      '/projects/img/gymapp/gymapp-desktop-3.webp',
+      '/projects/img/gymapp/gymapp-desktop-4.webp',
     ],
     galleryMobile: [
       '/projects/gymapp/gymapp-mobile-1.webp',
       '/projects/gymapp/gymapp-mobile-2.webp',
       '/projects/gymapp/gymapp-mobile-3.webp',
+      '/projects/gymapp/gymapp-mobile-4.webp',
     ],
     modalGradient: 'radial-gradient(rgb(255 237 194), rgb(255 203 141))',
     summary:
-      'Rediseño completo de una experiencia web orientada a conversión. Defini sistema visual, componentes y motion sutil; luego lo implementé en front con foco en performance, accesibilidad y un flujo de lectura claro desde el primer viewport.',
+      'Trabajo realizado de manera independiente para GymApp, una aplicación de gestión de gimnasios. \n Consistió en el diseño e implementación de una Landing page institucional moderna y full responsive. \n Como punto de partida diseñé un mockup en **Figma**, seguido de un prototipo con componentes interactivos utilizando una paleta de colores acordes a la marca. \n Luego pasé a implementar el sitio utilizando **HTML**, **CSS** y **JavaScript**.',
   },
   {
     id: 'p02',
@@ -40,10 +42,10 @@ export const projects = [
     url: null,
     cover: '/projects/awacommerce/awacommerce-desktop-1.webp',
     gallery: [
-      '/projects/awacommerce/awacommerce-desktop-1.webp',
-      '/projects/awacommerce/awacommerce-desktop-2.webp',
-      '/projects/awacommerce/awacommerce-desktop-3.webp',
-      '/projects/awacommerce/awacommerce-desktop-4.webp'
+      '/projects/img/awacommerce/awacommerce-desktop-1.webp',
+      '/projects/img/awacommerce/awacommerce-desktop-2.webp',
+      '/projects/img/awacommerce/awacommerce-desktop-3.webp',
+      '/projects/img/awacommerce/awacommerce-desktop-4.webp'
     ],
     galleryMobile: [
       '/projects/awacommerce/awacommerce-mobile-1.webp',
@@ -57,22 +59,25 @@ export const projects = [
   },
   {
     id: 'p03',
-    title: 'Depatie',
+    title: 'Matter surfaces',
     role: 'Diseño web',
     year: '2024',
     url: null,
-    cover: '/projects/depatie/depatie-desktop-2.webp',
+    cover: '/projects/matter/matter-desktop-1.webp',
     gallery: [
-      '/projects/depatie/depatie-desktop-3.webp',
-      '/projects/depatie/depatie-desktop-2.webp',
-      '/projects/depatie/depatie-desktop-4.webp',
-      '/projects/depatie/depatie-desktop-1.webp',
+      '/projects/img/matter/matter-desktop-1.webp',
+      '/projects/img/matter/matter-desktop-2.webp',
+      '/projects/img/matter/matter-desktop-3.webp',
+      '/projects/img/matter/matter-desktop-4.webp',
+      '/projects/img/matter/matter-desktop-5.webp',
     ],
     galleryMobile: [
-      '/projects/depatie/depatie-mobile-3.webp',
-      '/projects/depatie/depatie-mobile-2.webp',
-      '/projects/depatie/depatie-mobile-4.webp',
-      '/projects/depatie/depatie-mobile-1.webp',
+      '/projects/matter/matter-mobile-1.webp',
+      '/projects/matter/matter-mobile-2.webp',
+      '/projects/matter/matter-mobile-3.webp',
+      '/projects/matter/matter-mobile-4.webp',
+      '/projects/matter/matter-mobile-5.webp',
+
     ],
     modalGradient: 'radial-gradient(rgb(255 255 255), rgb(237 207 91))',
     summary:
@@ -86,16 +91,16 @@ export const projects = [
     url: null,
     cover: '/projects/applejack/applejack-desktop-3.webp',
     gallery: [
-      '/projects/applejack/applejack-desktop-3.webp',
-      '/projects/applejack/applejack-desktop-2.webp',
-      '/projects/applejack/applejack-desktop-1.webp',
+      '/projects/img/applejack/applejack-desktop-1.webp',
+      '/projects/img/applejack/applejack-desktop-2.webp',
+      '/projects/img/applejack/applejack-desktop-3.webp',
     ],
     galleryMobile: [
       '/projects/applejack/applejack-mobile-3.webp',
       '/projects/applejack/applejack-mobile-2.webp',
       '/projects/applejack/applejack-mobile-1.webp',
     ],
-    modalGradient: 'radial-gradient(rgb(255 216 216), rgb(255 180 180))',
+    modalGradient: 'radial-gradient(rgb(255 230 230), rgb(255 190 208))',
     summary:
       'Implementación front de un case study interactivo. Monté animaciones con timelines coordinados, cuidando reduced-motion y peso de assets. El objetivo era que el motion refuerce el relato del producto, no que compita con él.',
   },
@@ -107,18 +112,20 @@ export const projects = [
     url: null,
     cover: '/projects/artemisa/artemisa-desktop-1.webp',
     gallery: [
-      '/projects/artemisa/artemisa-desktop-1.webp',
-      '/projects/artemisa/artemisa-desktop-2.webp',
-      '/projects/artemisa/artemisa-desktop-3.webp',
+      '/projects/img/artemisa/artemisa-desktop-1.webp',
+      '/projects/img/artemisa/artemisa-desktop-2.webp',
+      '/projects/img/artemisa/artemisa-desktop-3.webp',
+      '/projects/img/artemisa/artemisa-desktop-4.webp',
 
     ],
     galleryMobile: [
       '/projects/artemisa/artemisa-mobile-1.webp',
       '/projects/artemisa/artemisa-mobile-2.webp',
       '/projects/artemisa/artemisa-mobile-3.webp',
+      '/projects/artemisa/artemisa-mobile-4.webp',
 
     ],
-    modalGradient: 'radial-gradient(rgb(200 255 243), rgb(165 233 217))',
+    modalGradient: 'radial-gradient(rgb(215 255 246), rgb(125 210 203))',
     summary:
       'Campaña landing con hero tipográfico y transición entre estados de producto. Diseñé dirección de arte y prototipé las secuencias clave antes de producción, para alinear stakeholders alrededor del feeling final desde temprano.',
   },
