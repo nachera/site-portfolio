@@ -23,12 +23,14 @@ export const projects = [
       '/projects/img/gymapp/gymapp-desktop-2.webp',
       '/projects/img/gymapp/gymapp-desktop-3.webp',
       '/projects/img/gymapp/gymapp-desktop-4.webp',
+      '/projects/img/gymapp/gymapp-desktop-5.webp'
     ],
     galleryMobile: [
       '/projects/gymapp/gymapp-mobile-1.webp',
       '/projects/gymapp/gymapp-mobile-2.webp',
       '/projects/gymapp/gymapp-mobile-3.webp',
       '/projects/gymapp/gymapp-mobile-4.webp',
+      '/projects/gymapp/gymapp-mobile-5.webp'
     ],
     modalGradient: 'radial-gradient(rgb(255 237 194), rgb(255 203 141))',
     summary:
@@ -94,13 +96,15 @@ export const projects = [
       '/projects/img/applejack/applejack-desktop-1.webp',
       '/projects/img/applejack/applejack-desktop-2.webp',
       '/projects/img/applejack/applejack-desktop-3.webp',
+      '/projects/img/applejack/applejack-desktop-4.webp',
     ],
     galleryMobile: [
-      '/projects/applejack/applejack-mobile-3.webp',
-      '/projects/applejack/applejack-mobile-2.webp',
       '/projects/applejack/applejack-mobile-1.webp',
+      '/projects/applejack/applejack-mobile-2.webp',
+      '/projects/applejack/applejack-mobile-3.webp',
+      '/projects/applejack/applejack-mobile-4.webp',
     ],
-    modalGradient: 'radial-gradient(rgb(255 230 230), rgb(255 190 208))',
+    modalGradient: 'radial-gradient(rgb(255 232 232), rgb(255 167 167))',
     summary:
       'Implementación front de un case study interactivo. Monté animaciones con timelines coordinados, cuidando reduced-motion y peso de assets. El objetivo era que el motion refuerce el relato del producto, no que compita con él.',
   },
@@ -125,7 +129,7 @@ export const projects = [
       '/projects/artemisa/artemisa-mobile-4.webp',
 
     ],
-    modalGradient: 'radial-gradient(rgb(215 255 246), rgb(125 210 203))',
+    modalGradient: 'radial-gradient(rgb(242 255 252), rgb(125 210 203))',
     summary:
       'Campaña landing con hero tipográfico y transición entre estados de producto. Diseñé dirección de arte y prototipé las secuencias clave antes de producción, para alinear stakeholders alrededor del feeling final desde temprano.',
   },

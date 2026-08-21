@@ -238,7 +238,7 @@ body {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: radial-gradient(#00e0ff21, #00ffaf21, #7136a624);
+  background: rgb(0 218 255 / 12%);
   transition: background-color var(--theme-duration) var(--ease);
 }
 
@@ -581,7 +581,7 @@ a {
 .hero-about__copy p {
   margin: 0;
   font-size: 1.05rem;
-  line-height: 1.55;
+  line-height: 1.45;
   color: var(--fg);
 }
 
@@ -1123,7 +1123,7 @@ html.modal-open {
 }
 
 [data-theme="light"] .project-modal__backdrop {
-  background: color-mix(in srgb, var(--neutral-900) 28%, transparent);
+  background: color-mix(in srgb, var(--neutral-900) 38%, transparent);
 }
 
 .project-modal__panel {
