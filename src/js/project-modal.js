@@ -31,6 +31,8 @@ export function initProjectModal({ projects, panelNav } = {}) {
   const titleEl = modal.querySelector('[data-modal-title]');
   const metaEl = modal.querySelector('[data-modal-meta]');
   const summaryEl = modal.querySelector('[data-modal-summary]');
+  const linkEl = modal.querySelector('[data-modal-link]');
+  const linkLabelEl = modal.querySelector('[data-modal-link-label]');
   const closeBtn = modal.querySelector('[data-modal-close]');
   const bodyEl = modal.querySelector('[data-modal-body]');
   const viewportEl = modal.querySelector('[data-modal-viewport]');
@@ -500,6 +502,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
     titleEl.textContent = project.title;
     metaEl.textContent = `${project.role} · ${project.year}`;
     summaryEl.innerHTML = formatSummary(project.summary || '');
+    syncProjectLink(project);
     visualEl?.style.setProperty(
       '--modal-gradient',
       project.modalGradient ||
@@ -512,6 +515,29 @@ export function initProjectModal({ projects, panelNav } = {}) {
 
   function hasMobileGallery(project) {
     return Array.isArray(project?.galleryMobile) && project.galleryMobile.length > 0;
+  }
+
+  function syncProjectLink(project) {
+    if (!linkEl || !linkLabelEl) return;
+
+    const url = typeof project?.url === 'string' ? project.url.trim() : '';
+    if (!url) {
+      linkEl.hidden = true;
+      linkEl.removeAttribute('href');
+      return;
+    }
+
+    let label = 'Ver sitio en vivo';
+    try {
+      label = new URL(url).hostname.replace(/^www\./i, '');
+    } catch {
+      /* keep default label */
+    }
+
+    linkEl.href = url;
+    linkEl.hidden = false;
+    linkLabelEl.textContent = label;
+    linkEl.setAttribute('aria-label', `Ver sitio en vivo: ${label}`);
   }
 
   function syncViewportControls(project) {

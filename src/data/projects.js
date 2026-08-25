@@ -4,7 +4,7 @@
  * gallery: [] — carousel desktop del modal (default)
  * galleryMobile: [] — carousel mobile (opcional; si vacío, se oculta el switch)
  * modalGradient: CSS gradient del fondo del carousel (por proyecto)
- * summary: texto del modal (`**palabra**` → bold)
+ * url: null | string — link externo bajo el summary del modal
  */
 const TEST_GALLERY = ['/projects/mac.webp', '/projects/iphone.webp'];
 const FALLBACK_MODAL_GRADIENT =
@@ -14,7 +14,7 @@ export const projects = [
   {
     id: 'p01',
     title: 'GymApp',
-    role: 'Diseño & desarrollo',
+    role: 'Product Landing Page',
     year: '2026',
     url: null,
     cover: '/projects/img/gymapp/gymapp-desktop-1.webp',
@@ -26,11 +26,11 @@ export const projects = [
       '/projects/img/gymapp/gymapp-desktop-5.webp'
     ],
     galleryMobile: [
-      '/projects/gymapp/gymapp-mobile-1.webp',
-      '/projects/gymapp/gymapp-mobile-2.webp',
-      '/projects/gymapp/gymapp-mobile-3.webp',
-      '/projects/gymapp/gymapp-mobile-4.webp',
-      '/projects/gymapp/gymapp-mobile-5.webp'
+      '/projects/img/gymapp/gymapp-mobile-1.webp',
+      '/projects/img/gymapp/gymapp-mobile-2.webp',
+      '/projects/img/gymapp/gymapp-mobile-3.webp',
+      '/projects/img/gymapp/gymapp-mobile-4.webp',
+      '/projects/img/gymapp/gymapp-mobile-5.webp'
     ],
     modalGradient: 'radial-gradient(rgb(255 237 194), rgb(255 203 141))',
     summary:
@@ -39,9 +39,9 @@ export const projects = [
   {
     id: 'p02',
     title: 'AwaCommerce',
-    role: 'UI / front-end',
+    role: 'E-commerce',
     year: '2025',
-    url: null,
+    url: 'https://demo.awacommerce.com/',
     cover: '/projects/img/awacommerce/awacommerce-desktop-1.webp',
     gallery: [
       '/projects/img/awacommerce/awacommerce-desktop-1.webp',
@@ -57,7 +57,7 @@ export const projects = [
     ],
     modalGradient: 'radial-gradient(rgb(223 252 255), rgb(110 204 229))',
     summary:
-      'Interfaz de producto para un dashboard denso. Prioricé jerarquía tipográfica, estados vacíos útiles y microinteracciones que confirman acciones sin distraer. El resultado es una UI más rápida de escanear y más segura de usar bajo presión.',
+      'Awacommerce es una plataforma de e-commerce diseñada y desarrollada desde cero para Awalabs, utiliza **Netsuite** como backend y **React** como frontend. \n Como parte del equipo de desarrollo, estuve a cargo del diseño integral del producto así como de gran parte de su implementación.',
   },
   {
     id: 'p03',
@@ -99,10 +99,10 @@ export const projects = [
       '/projects/img/applejack/applejack-desktop-4.webp',
     ],
     galleryMobile: [
-      '/projects/applejack/applejack-mobile-1.webp',
-      '/projects/applejack/applejack-mobile-2.webp',
-      '/projects/applejack/applejack-mobile-3.webp',
-      '/projects/applejack/applejack-mobile-4.webp',
+      '/projects/img/applejack/applejack-mobile-1.webp',
+      '/projects/img/applejack/applejack-mobile-2.webp',
+      '/projects/img/applejack/applejack-mobile-3.webp',
+      '/projects/img/applejack/applejack-mobile-4.webp',
     ],
     modalGradient: 'radial-gradient(rgb(255 232 232), rgb(255 167 167))',
     summary:
@@ -136,15 +136,17 @@ export const projects = [
   {
     id: 'p06',
     title: 'Seguros App',
-    role: 'Diseño & motion',
-    year: '2024',
-    url: null,
+    role: 'Product Website',
+    year: '2026',
+    url: 'https://segurosapp.com/',
     cover: '/projects/img/segurosapp/segurosapp-desktop-1.webp',
     gallery: [
-      '/projects/segurosapp/segurosapp-desktop-1.webp'
+      '/projects/img/segurosapp/segurosapp-desktop-1.webp',
+      '/projects/img/segurosapp/segurosapp-desktop-2.webp',
     ],
     galleryMobile: [
-      '/projects/segurosapp/segurosapp-mobile-1.webp'
+      '/projects/segurosapp/segurosapp-mobile-1.webp',
+      '/projects/segurosapp/segurosapp-mobile-2.webp'
     ],
     modalGradient: 'radial-gradient(rgb(215 236 255), rgb(143 194 240))',
     summary:

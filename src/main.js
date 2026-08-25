@@ -1,4 +1,5 @@
 import { projects } from './data/projects.js';
+import { initGhostButtonSpotlight } from './js/ghost-button.js';
 import { initAboutToggle } from './js/about.js';
 import { initAnimations } from './js/animations.js';
 import { initPanelNav } from './js/panels.js';
@@ -82,4 +83,5 @@ setYear();
 const panelNav = initPanelNav();
 initProjectModal({ projects, panelNav });
 initAboutToggle();
+initGhostButtonSpotlight();
 initAnimations();
