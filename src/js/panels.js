@@ -5,16 +5,15 @@ import { initWorksReveal } from './animations.js';
 
 gsap.registerPlugin(Observer, ScrollToPlugin);
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mobileNativeScrollMq = window.matchMedia('(max-width: 47.99rem)');
+const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const DURATION = 0.95;
 const EASE = 'power3.inOut';
 
 /**
  * Navegación por paneles full-viewport:
- * - Desktop: wheel/touch/teclado → un gesto cambia de sección (panel-snap)
- * - Mobile / reduced-motion: scroll nativo de página (opción 1)
+ * - Panel snap: wheel / touch / teclado → un gesto cambia de sección (sin scrollbar)
+ * - prefers-reduced-motion: scroll nativo de página
  */
 export function initPanelNav() {
   const panels = gsap.utils.toArray('.panel');
@@ -29,7 +28,7 @@ export function initPanelNav() {
     cleanup();
     document.documentElement.classList.remove('panel-snap');
 
-    if (reducedMotion || mobileNativeScrollMq.matches) {
+    if (reducedMotionMq.matches) {
       const native = setupNativeScroll(panels, worksReveal);
       api = native.api;
       cleanup = native.cleanup;
@@ -41,7 +40,7 @@ export function initPanelNav() {
   };
 
   applyMode();
-  mobileNativeScrollMq.addEventListener('change', applyMode);
+  reducedMotionMq.addEventListener('change', applyMode);
 
   return {
     goTo: (i, opts) => api?.goTo(i, opts),
@@ -51,7 +50,7 @@ export function initPanelNav() {
   };
 }
 
-/** Scroll nativo (mobile + reduced motion) */
+/** Scroll nativo (prefers-reduced-motion) */
 function setupNativeScroll(panels, worksReveal) {
   let lastIndex = nearestIndex(panels);
 
@@ -80,7 +79,6 @@ function setupNativeScroll(panels, worksReveal) {
   };
   document.addEventListener('click', onClick);
 
-  // Hash inicial
   const fromHash = resolveHash(panels, window.location.hash);
   if (fromHash > 0) {
     panels[fromHash]?.scrollIntoView({ behavior: 'auto' });
@@ -105,7 +103,7 @@ function setupNativeScroll(panels, worksReveal) {
   };
 }
 
-/** Panel snap desktop */
+/** Panel snap (desktop + mobile) */
 function setupPanelSnap(panels, worksReveal) {
   document.documentElement.classList.add('panel-snap');
 
@@ -155,18 +153,18 @@ function setupPanelSnap(panels, worksReveal) {
     wheelSpeed: -1,
     tolerance: 36,
     preventDefault: true,
-    onDown: () => {
-      if (locked || shouldIgnoreGesture()) return;
+    onDown: (self) => {
+      if (locked || shouldIgnorePanelGesture(self)) return;
       goTo(index - 1);
     },
-    onUp: () => {
-      if (locked || shouldIgnoreGesture()) return;
+    onUp: (self) => {
+      if (locked || shouldIgnorePanelGesture(self)) return;
       goTo(index + 1);
     },
   });
 
   const onKeydown = (event) => {
-    if (locked || shouldIgnoreGesture()) return;
+    if (locked || shouldIgnorePanelGesture()) return;
 
     const next =
       event.code === 'ArrowDown' ||
@@ -309,4 +307,32 @@ function shouldIgnoreGesture() {
     tag === 'SELECT' ||
     el.isContentEditable
   );
+}
+
+/**
+ * Evita que el snap compita con modal, about, carousel horizontal, etc.
+ */
+function shouldIgnorePanelGesture(self) {
+  if (shouldIgnoreGesture()) return true;
+  if (document.documentElement.classList.contains('modal-open')) return true;
+  if (document.querySelector('[data-hero]')?.classList.contains('is-about-open')) {
+    return true;
+  }
+
+  const carousel = document.querySelector('[data-works-carousel]');
+  if (carousel?.classList.contains('is-dragging')) return true;
+
+  const target = self?.event?.target ?? self?.target;
+  if (!target?.closest) return false;
+
+  const inCarouselZone = target.closest(
+    '[data-works-viewport], [data-works-controls], [data-works-carousel]'
+  );
+  if (!inCarouselZone) return false;
+
+  const dx = Math.abs(self?.deltaX ?? 0);
+  const dy = Math.abs(self?.deltaY ?? 0);
+  if (dx === 0 && dy === 0) return true;
+
+  return dx >= dy;
 }

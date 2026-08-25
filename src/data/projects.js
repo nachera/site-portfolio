@@ -50,10 +50,10 @@ export const projects = [
       '/projects/img/awacommerce/awacommerce-desktop-4.webp'
     ],
     galleryMobile: [
-      '/projects/awacommerce/awacommerce-mobile-1.webp',
-      '/projects/awacommerce/awacommerce-mobile-2.webp',
-      '/projects/awacommerce/awacommerce-mobile-3.webp',
-      '/projects/awacommerce/awacommerce-mobile-4.webp'
+      '/projects/img/awacommerce/awacommerce-mobile-1.webp',
+      '/projects/img/awacommerce/awacommerce-mobile-2.webp',
+      '/projects/img/awacommerce/awacommerce-mobile-3.webp',
+      '/projects/img/awacommerce/awacommerce-mobile-4.webp'
     ],
     modalGradient: 'radial-gradient(rgb(223 252 255), rgb(110 204 229))',
     summary:
@@ -74,11 +74,11 @@ export const projects = [
       '/projects/img/matter/matter-desktop-5.webp',
     ],
     galleryMobile: [
-      '/projects/matter/matter-mobile-1.webp',
-      '/projects/matter/matter-mobile-2.webp',
-      '/projects/matter/matter-mobile-3.webp',
-      '/projects/matter/matter-mobile-4.webp',
-      '/projects/matter/matter-mobile-5.webp',
+      '/projects/img/matter/matter-mobile-1.webp',
+      '/projects/img/matter/matter-mobile-2.webp',
+      '/projects/img/matter/matter-mobile-3.webp',
+      '/projects/img/matter/matter-mobile-4.webp',
+      '/projects/img/matter/matter-mobile-5.webp',
 
     ],
     modalGradient: 'radial-gradient(rgb(255 255 255), rgb(237 207 91))',
@@ -123,10 +123,10 @@ export const projects = [
 
     ],
     galleryMobile: [
-      '/projects/artemisa/artemisa-mobile-1.webp',
-      '/projects/artemisa/artemisa-mobile-2.webp',
-      '/projects/artemisa/artemisa-mobile-3.webp',
-      '/projects/artemisa/artemisa-mobile-4.webp',
+      '/projects/img/artemisa/artemisa-mobile-1.webp',
+      '/projects/img/artemisa/artemisa-mobile-2.webp',
+      '/projects/img/artemisa/artemisa-mobile-3.webp',
+      '/projects/img/artemisa/artemisa-mobile-4.webp',
 
     ],
     modalGradient: 'radial-gradient(rgb(242 255 252), rgb(125 210 203))',

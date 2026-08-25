@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobileRevealMq = window.matchMedia('(max-width: 47.99rem)');
 
 export function initAnimations() {
   if (reducedMotion) return;
@@ -48,18 +49,69 @@ export function initAnimations() {
 export function initWorksReveal() {
   const header = document.querySelector('.works-header');
 
-  if (reducedMotion) {
-    gsap.utils.toArray('[data-work-item]').forEach((card) => {
-      card.classList.add('ready');
-    });
+  const getCards = () =>
+    gsap.utils
+      .toArray('[data-work-item]')
+      .filter((card) => !card.hasAttribute('data-carousel-clone'));
+
+  const getClones = () =>
+    gsap.utils.toArray('[data-work-item][data-carousel-clone]');
+
+  const keepWorksVisible = () => {
+    const cards = getCards();
+    const clones = getClones();
+    gsap.killTweensOf([...cards, ...clones, header].filter(Boolean));
+
+    gsap.set(cards, { autoAlpha: 1, y: 0, clearProps: 'transform' });
+    if (clones.length) gsap.set(clones, { autoAlpha: 1, y: 0 });
+    cards.forEach((card) => card.classList.add('ready'));
     if (header) gsap.set(header, { autoAlpha: 1, y: 0 });
-    return { sync() {} };
+  };
+
+  const applyInstant = (shouldShow) => {
+    const cards = getCards();
+    const clones = getClones();
+    gsap.killTweensOf([...cards, ...clones, header].filter(Boolean));
+
+    gsap.set(cards, {
+      autoAlpha: shouldShow ? 1 : 0,
+      y: 0,
+      clearProps: 'transform',
+    });
+    if (clones.length) {
+      gsap.set(clones, { autoAlpha: shouldShow ? 1 : 0, y: 0 });
+    }
+    cards.forEach((card) => card.classList.toggle('ready', shouldShow));
+    if (header) gsap.set(header, { autoAlpha: shouldShow ? 1 : 0, y: 0 });
+  };
+
+  if (reducedMotion) {
+    getCards().forEach((card) => card.classList.add('ready'));
+    if (header) gsap.set(header, { autoAlpha: 1, y: 0 });
+    return {
+      sync(panelIndex, panels) {
+        const worksIndex = panels.findIndex((panel) => panel.id === 'trabajos');
+        if (worksIndex < 0) return;
+        applyInstant(panelIndex === worksIndex);
+      },
+    };
   }
 
-  const cards = gsap.utils.toArray('[data-work-item]');
+  const cards = getCards();
   if (!cards.length) {
     return { sync() {} };
   }
+
+  const cloneCards = getClones;
+
+  const syncClonesFromCards = () => {
+    const clones = cloneCards();
+    if (!clones.length || !cards.length) return;
+    const sample = cards[0];
+    const autoAlpha = gsap.getProperty(sample, 'autoAlpha');
+    const y = gsap.getProperty(sample, 'y');
+    gsap.set(clones, { autoAlpha, y });
+  };
 
   const ENTER_DELAY = 0.38;
   const TRAVEL = 72;
@@ -108,8 +160,13 @@ export function initWorksReveal() {
   };
 
   gsap.set(cards, { autoAlpha: 0, y: TRAVEL, force3D: true });
+  syncClonesFromCards();
   if (header) gsap.set(header, { autoAlpha: 0, y: HEADER_FROM_Y });
   setReady(false);
+
+  if (mobileRevealMq.matches) {
+    keepWorksVisible();
+  }
 
   let visible = false;
   let enterDelay = null;
@@ -131,6 +188,7 @@ export function initWorksReveal() {
 
   const killCardTweens = () => {
     gsap.killTweensOf(cards);
+    gsap.killTweensOf(cloneCards());
   };
 
   return {
@@ -144,6 +202,13 @@ export function initWorksReveal() {
       if (worksIndex < 0) return;
 
       const shouldShow = panelIndex === worksIndex;
+
+      if (mobileRevealMq.matches) {
+        keepWorksVisible();
+        visible = shouldShow;
+        return;
+      }
+
       if (shouldShow === visible && !instant) return;
 
       killEnterDelay();
@@ -157,6 +222,7 @@ export function initWorksReveal() {
           autoAlpha: shouldShow ? 1 : 0,
           y: shouldShow ? 0 : TRAVEL,
         });
+        syncClonesFromCards();
         setReady(shouldShow);
         if (shouldShow) showHeader({ instant: true });
         else hideHeader({ instant: true });
@@ -172,8 +238,10 @@ export function initWorksReveal() {
         hideHeader({ instant: true });
 
         gsap.set(cards, { autoAlpha: 0, y: startY });
+        syncClonesFromCards();
         enterDelay = gsap.delayedCall(ENTER_DELAY, () => {
           enterDelay = null;
+          const clones = cloneCards();
           gsap.to(cards, {
             autoAlpha: 1,
             y: 0,
@@ -188,6 +256,15 @@ export function initWorksReveal() {
             ease: 'power3.out',
             overwrite: 'auto',
           });
+          if (clones.length) {
+            gsap.to(clones, {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.88,
+              ease: 'power3.out',
+              overwrite: 'auto',
+            });
+          }
 
           headerDelay = gsap.delayedCall(HEADER_AFTER_CARDS_START, () => {
             headerDelay = null;
@@ -202,6 +279,7 @@ export function initWorksReveal() {
         setReady(false);
         hideHeader();
 
+        const clones = cloneCards();
         gsap.to(cards, {
           autoAlpha: 0,
           y: endY,
@@ -213,6 +291,15 @@ export function initWorksReveal() {
           ease: 'power2.in',
           overwrite: 'auto',
         });
+        if (clones.length) {
+          gsap.to(clones, {
+            autoAlpha: 0,
+            y: endY,
+            duration: 0.55,
+            ease: 'power2.in',
+            overwrite: 'auto',
+          });
+        }
       }
     },
   };

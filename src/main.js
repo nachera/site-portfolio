@@ -4,6 +4,7 @@ import { initAboutToggle } from './js/about.js';
 import { initAnimations } from './js/animations.js';
 import { initPanelNav } from './js/panels.js';
 import { initProjectModal } from './js/project-modal.js';
+import { initWorksCarousel } from './js/works-carousel.js';
 import { initTheme } from './js/theme.js';
 
 function renderProjects() {
@@ -81,6 +82,7 @@ initTheme();
 renderProjects();
 setYear();
 const panelNav = initPanelNav();
+initWorksCarousel();
 initProjectModal({ projects, panelNav });
 initAboutToggle();
 initGhostButtonSpotlight();
