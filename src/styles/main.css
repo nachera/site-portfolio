@@ -71,6 +71,9 @@
   --atm-a: #7298c2;
   --atm-b: #6eb3b5;
   --atm-c: #a39bc9;
+  --atm-a: #d2b1df;
+  --atm-b: #839ad4;
+  --atm-c: #8dd3dc;
   /* Opción previa: 4 colores (tealy / sage / honey / rose)
   --atm-a: #5e9eb8;
   --atm-b: #7faf8a;
@@ -245,7 +248,7 @@ body {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: rgb(0 218 255 / 12%);
+  background: rgb(0 255 245 / 10%);
   transition: background-color var(--theme-duration) var(--ease);
 }
 
@@ -810,11 +813,12 @@ a {
   background: linear-gradient(to right, #5436a8, #1c3a86, #0692a4);
   color: var(--accent-fg);
   outline: 1px solid transparent;
-  transition: transform 0.2s ease-in-out;
+  transition: transform 0.2s linear;
 }
 
 .btn-primary:hover {
   background-color: #ffffff45;
+  transform: translateY(-1px);
 }
 
 .btn-primary::after {
@@ -849,6 +853,7 @@ a {
   transition:
     outline 0.2s linear,
     color 0.2s linear,
+    transform 0.2s linear,
     background-color 0.2s linear;
 }
 
@@ -856,6 +861,7 @@ a {
 .btn-ghost:focus-visible {
   color: #25479c;
   background-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
 }
 
 .btn-ghost::before,
@@ -878,15 +884,15 @@ a {
 
 .btn-ghost::before {
   z-index: -2;
-  background: linear-gradient(to right, #5436a8, #1c3a86, #0692a4);
+  background: linear-gradient(to right, #8436a8, #2348a5, #0692a4);
 }
 
 .btn-ghost::after {
   z-index: -1;
   opacity: 0;
   background: radial-gradient(circle 260px at var(--mouse-x) var(--mouse-y),
-      rgb(255 255 255 / 0.7),
-      rgba(255, 255, 255, 0.25) 25%,
+      rgb(255 255 255 / 0.8),
+      rgba(255, 255, 255, 0.35) 25%,
       transparent 68%);
   mix-blend-mode: overlay;
   transition: opacity 0.2s ease;
@@ -995,6 +1001,7 @@ a {
   .works-carousel.is-carousel .works-list>li {
     margin: 0;
     min-width: 0;
+    padding: 15px 0;
   }
 
   .works-carousel.is-carousel .work-card {
@@ -1079,7 +1086,7 @@ a {
   padding: 0;
   border: none;
   border-radius: var(--card-radius);
-  background-color: rgb(255 255 255 / 49%);
+  background-color: rgb(255 255 255 / 60%);
   color: inherit;
   font: inherit;
   text-align: left;
@@ -1096,7 +1103,7 @@ a {
 }
 
 .work-card.ready:hover {
-  background-color: rgb(255 255 255 / 80%);
+  background-color: rgb(255 255 255 / 88%);
   transform: translateY(-2px) !important;
   box-shadow: 0 2px 15px 0 rgb(0 0 0 / 12%);
 }
@@ -1711,14 +1718,14 @@ html.modal-open {
 .project-modal__meta {
   margin: 0 0 1.15rem;
   color: var(--fg-muted);
-  font-size: 1rem;
+  font-size: 1.1rem;
 }
 
 .project-modal__summary {
   margin: 0;
   max-width: none;
   color: var(--fg);
-  font-size: 1.1rem;
+  font-size: 1.0rem;
   line-height: 1.65;
   white-space: pre-line;
 }
@@ -1733,13 +1740,11 @@ html.modal-open {
   gap: 0.45rem;
   width: fit-content;
   margin-top: 1.35rem;
-  padding: 0.55rem 0.95rem 0.55rem 1.05rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
-  background: color-mix(in srgb, var(--fg) 4%, transparent);
+  border: 1px solid transparent;
+  background-color: transparent;
   color: var(--fg);
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   transition:
@@ -1747,6 +1752,7 @@ html.modal-open {
     background-color 0.22s var(--ease),
     border-color 0.22s var(--ease),
     color var(--theme-duration) var(--ease);
+  color: #25479c;
 }
 
 .project-modal__link[hidden] {
@@ -1755,7 +1761,10 @@ html.modal-open {
 
 .project-modal__link svg {
   flex-shrink: 0;
-  opacity: 0.72;
+  opacity: 1;
+  transform: translateY(-2px);
+  width: 18px;
+  height: 18px;
   transition:
     transform 0.22s var(--ease),
     opacity 0.22s var(--ease);
@@ -1763,15 +1772,12 @@ html.modal-open {
 
 .project-modal__link:hover,
 .project-modal__link:focus-visible {
-  transform: translateY(-1px);
-  background: color-mix(in srgb, var(--fg) 8%, transparent);
-  border-color: color-mix(in srgb, var(--fg) 22%, transparent);
+  border-bottom: 1px solid #25479c;
 }
 
 .project-modal__link:hover svg,
 .project-modal__link:focus-visible svg {
   opacity: 1;
-  transform: translate(1px, -1px);
 }
 
 .project-modal__link:focus-visible {

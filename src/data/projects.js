@@ -16,7 +16,7 @@ export const projects = [
     title: 'GymApp',
     role: 'Product Landing Page',
     year: '2026',
-    url: null,
+    url: 'https://gymapp.live/',
     cover: '/projects/img/gymapp/gymapp-desktop-1.webp',
     gallery: [
       '/projects/img/gymapp/gymapp-desktop-1.webp',
@@ -34,7 +34,7 @@ export const projects = [
     ],
     modalGradient: 'radial-gradient(rgb(255 237 194), rgb(255 203 141))',
     summary:
-      'Trabajo realizado de manera independiente para GymApp, una aplicación de gestión de gimnasios. \n Consistió en el diseño e implementación de una Landing page institucional moderna y full responsive. \n Como punto de partida diseñé un mockup en **Figma**, seguido de un prototipo con componentes interactivos utilizando una paleta de colores acordes a la marca. \n Luego pasé a implementar el sitio utilizando **HTML**, **CSS** y **JavaScript**.',
+      'Proyecto realizado de manera independiente para **GymApp**, una aplicación orientada a la gestión de gimnasios. \n Mi trabajo abarcó el **diseño UX/UI y desarrollo frontend de una landing page institucional**, con especial foco en jerarquía visual, claridad de contenidos y experiencia responsive. \n El proceso incluyó la creación de **mockups** y un **prototipo interactivo en Figma**, definiendo componentes, estilos y una paleta de colores alineada con la identidad de la marca. Finalmente, implementé la interfaz utilizando **HTML, CSS y JavaScript**.',
   },
   {
     id: 'p02',
@@ -57,14 +57,14 @@ export const projects = [
     ],
     modalGradient: 'radial-gradient(rgb(223 252 255), rgb(110 204 229))',
     summary:
-      'Awacommerce es una plataforma de e-commerce diseñada y desarrollada desde cero para Awalabs, utiliza **Netsuite** como backend y **React** como frontend. \n Como parte del equipo de desarrollo, estuve a cargo del diseño integral del producto así como de gran parte de su implementación.',
+      '**Awacommerce** es una plataforma de e-commerce diseñada y desarrollada desde cero para **Awalabs**, empresa en la que trabajé durante mas de 7 años. Utiliza **Netsuite** como backend y **React** como frontend. \n Como parte del equipo de desarrollo, estuve a cargo del **diseño integral del producto** realizando diferentes **wireframes y mockups** así como de gran parte de su implementación.',
   },
   {
     id: 'p03',
     title: 'Matter surfaces',
-    role: 'Diseño web',
+    role: 'E-commerce',
     year: '2024',
-    url: null,
+    url: 'https://www.mattersurfaces.com/',
     cover: '/projects/img/matter/matter-desktop-1.webp',
     gallery: [
       '/projects/img/matter/matter-desktop-1.webp',
@@ -83,12 +83,12 @@ export const projects = [
     ],
     modalGradient: 'radial-gradient(rgb(255 255 255), rgb(237 207 91))',
     summary:
-      'Sitio editorial one-page con narrativa por secciones. El diseño equilibra marca fuerte y contenido extensible: tipografía expresiva, ritmo vertical controlado y una grilla que aguanta crecimiento sin perder el carácter de la pieza.',
+      'En 2024 me incorporé al proyecto de **Matter Surfaces**, empresa especializada en la fabricación de alfombras y tapizados, como parte del equipo de **Awalabs**. \n El e- commerce ya contaba con varios años de desarrollo y requería una actualización tanto visual como funcional. \n Comencé trabajando en el **rediseño de distintas áreas de la plataforma**, mejorando su apariencia, estructura y experiencia de usuario. \n Durante 2025 realizamos una migración completa a una nueva versión de SuiteCommerce. En esta etapa nos enfocamos especialmente en **responsive design, performance y usabilidad**. \n Mi participación abarcó desde la **concepción y diseño de interfaces hasta su implementación en frontend**, trabajando con tecnologías como **Handlebars, Sass y Backbone.js**.',
   },
   {
     id: 'p04',
     title: 'Applejack',
-    role: 'Desarrollo',
+    role: 'E-commerce',
     year: '2024',
     url: null,
     cover: '/projects/img/applejack/applejack-desktop-1.webp',
@@ -106,7 +106,7 @@ export const projects = [
     ],
     modalGradient: 'radial-gradient(rgb(255 232 232), rgb(255 167 167))',
     summary:
-      'Implementación front de un case study interactivo. Monté animaciones con timelines coordinados, cuidando reduced-motion y peso de assets. El objetivo era que el motion refuerce el relato del producto, no que compita con él.',
+      'Como parte del equipo de **Awalabs**, participé durante varios años en la evolución del e-commerce de **Applejack**, una empresa estadounidense especializada en la venta de bebidas alcohólicas. \n La plataforma, desarrollada sobre **NetSuite / SuiteCommerce**, tenía una extensa trayectoria y requería mejoras y actualizaciones continuas. A lo largo del proyecto participé en diferentes **rediseños, mejoras visuales y desarrollo de nuevas secciones y funcionalidades**. \n Mi trabajo incluyó la creación de mockups en Figma, adaptación de diseños proporcionados por el cliente y su posterior implementación frontend. \n Fue un proyecto de largo plazo que me permitió trabajar de manera integral en diferentes etapas del producto, combinando **diseño de interfaces, UX/UI y desarrollo frontend**.',
   },
   {
     id: 'p05',
