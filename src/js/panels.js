@@ -223,9 +223,11 @@ function setupPanelSnap(panels, worksReveal) {
       getIndex: () => index,
       lock: () => {
         locked = true;
+        observer.disable();
       },
       unlock: () => {
         locked = false;
+        observer.enable();
       },
     },
     cleanup: () => {

@@ -1411,8 +1411,8 @@ html.modal-open {
   position: relative;
   z-index: 1;
   display: block;
-  width: calc(90% + 1.25rem);
-  height: calc(90% + 1.25rem);
+  width: calc(94% + 1.25rem);
+  height: calc(94% + 1.25rem);
   margin: 0;
   overflow: hidden;
   border-radius: 0.65rem;
@@ -1677,10 +1677,9 @@ html.modal-open {
   flex-direction: column;
   width: 33.333%;
   height: 100%;
-  overflow: auto;
+  min-height: 0;
+  overflow: hidden;
   padding: 3.2rem 3rem;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
   /* Grilla de líneas (antes en el visual) — colores ajustables */
   --modal-grid-line: color-mix(in srgb, var(--neutral-600) 4%, transparent);
   --modal-grid-size: 40px;
@@ -1694,40 +1693,60 @@ html.modal-open {
       transparent 1px var(--modal-grid-size));
 }
 
-
-.project-modal__body::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-  display: none;
-}
-
 .project-modal__copy {
+  display: flex;
+  flex-direction: column;
   flex: 1 1 auto;
   min-width: 0;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .project-modal__body h2 {
+  flex-shrink: 0;
   margin: 0 0 0.4rem;
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.8vw, 2.5rem);
   font-weight: 600;
   letter-spacing: -0.02em;
   padding-right: 0.5rem;
+  line-height: normal;
 }
 
 .project-modal__meta {
+  flex-shrink: 0;
   margin: 0 0 1.15rem;
   color: var(--fg-muted);
   font-size: 1.1rem;
 }
 
 .project-modal__summary {
+  flex: 1 1 auto;
+  min-height: 0;
   margin: 0;
   max-width: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   color: var(--fg);
   font-size: 1.0rem;
   line-height: 1.65;
   white-space: pre-line;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--fg) 28%, transparent) transparent;
+  padding-right: 0.35rem;
+}
+
+.project-modal__summary::-webkit-scrollbar {
+  width: 6px;
+}
+
+.project-modal__summary::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.project-modal__summary::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fg) 28%, transparent);
 }
 
 .project-modal__summary strong {
@@ -1735,6 +1754,7 @@ html.modal-open {
 }
 
 .project-modal__link {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -1879,7 +1899,7 @@ html.modal-open {
   margin-top: 1.5rem;
 }
 
-@media (max-width: 47.99rem) {
+@media (max-width: 990.98px) {
   .project-modal {
     --modal-inset: 30px;
     padding: var(--modal-inset);
@@ -1900,7 +1920,12 @@ html.modal-open {
   .project-modal__body {
     width: 100%;
     height: 58%;
+    min-height: 0;
     padding: 2rem;
+  }
+
+  .project-modal__copy {
+    min-height: 0;
   }
 
 

@@ -90,7 +90,7 @@ export const projects = [
     title: 'Applejack',
     role: 'E-commerce',
     year: '2024',
-    url: null,
+    url: 'https://applejack.com/',
     cover: '/projects/img/applejack/applejack-desktop-1.webp',
     gallery: [
       '/projects/img/applejack/applejack-desktop-1.webp',
@@ -135,21 +135,27 @@ export const projects = [
   },
   {
     id: 'p06',
-    title: 'Seguros App',
-    role: 'Product Website',
-    year: '2026',
-    url: 'https://segurosapp.com/',
-    cover: '/projects/img/segurosapp/segurosapp-desktop-1.webp',
+    title: 'Hammer Nutrition',
+    role: 'E-commerce',
+    year: '2024',
+    url: 'https://hammernutrition.com/',
+    cover: '/projects/img/hammer/hammer-desktop-1.webp',
     gallery: [
-      '/projects/img/segurosapp/segurosapp-desktop-1.webp',
-      '/projects/img/segurosapp/segurosapp-desktop-2.webp',
+      '/projects/img/hammer/hammer-desktop-1.webp',
+      '/projects/img/hammer/hammer-desktop-2.webp',
+      '/projects/img/hammer/hammer-desktop-3.webp',
+      '/projects/img/hammer/hammer-desktop-4.webp',
+      '/projects/img/hammer/hammer-desktop-5.webp'
     ],
     galleryMobile: [
-      '/projects/segurosapp/segurosapp-mobile-1.webp',
-      '/projects/segurosapp/segurosapp-mobile-2.webp'
+      '/projects/img/hammer/hammer-mobile-1.webp',
+      '/projects/img/hammer/hammer-mobile-2.webp',
+      '/projects/img/hammer/hammer-mobile-3.webp',
+      '/projects/img/hammer/hammer-mobile-4.webp',
+      '/projects/img/hammer/hammer-mobile-5.webp'
     ],
-    modalGradient: 'radial-gradient(rgb(215 236 255), rgb(143 194 240))',
+    modalGradient: 'radial-gradient(rgb(255 141 161), rgb(228 44 69))',
     summary:
-      'Exploración de identidad digital para una marca de servicios creativos. Combiné sistema de color, type pairing y un set de motion tokens reutilizables, de modo que el sitio se sienta propio sin depender de efectos genéricos.',
+      'Como parte del equipo de **Awalabs**, participé en el **rediseño y posterior implementación** del e-commerce de **Hammer Nutrition**, empresa estadounidense especializada en productos de nutrición y suplementos deportivos. \n El objetivo principal del proyecto fue **actualizar visualmente una plataforma que contaba con varios años**, mejorando al mismo tiempo su estructura y experiencia de usuario. Trabajé en el diseño de la mayoría de las secciones, creando **mockups** a partir de los lineamientos visuales proporcionados por el cliente, incluyendo **colores y tipografías**. \n Uno de los principales desafíos fue el **rediseño completo de la navegación**, que incluyó la creación e implementación de un **mega menu** para organizar y facilitar el acceso a las distintas categorías y contenidos del e-commerce.',
   },
 ];
