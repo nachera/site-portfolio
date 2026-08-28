@@ -10,6 +10,38 @@ const VIEWPORT_SWAP = 0.5;
 const USE_GHOST = false;
 const MODAL_DURATION = 0.5;
 
+function waitStableLayout() {
+  return new Promise((resolve) => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(resolve);
+    });
+  });
+}
+
+function measureRectInStage(rect, stageRect) {
+  return {
+    width: rect.width,
+    height: rect.height,
+    centerX: rect.left + rect.width / 2 - stageRect.left,
+    centerY: rect.top + rect.height / 2 - stageRect.top,
+  };
+}
+
+function setSwapLayer(el, layout, extra = {}) {
+  gsap.set(el, {
+    left: layout.centerX,
+    top: layout.centerY,
+    xPercent: -50,
+    yPercent: -50,
+    width: layout.width,
+    height: layout.height,
+    margin: 0,
+    transformPerspective: 1100,
+    transformOrigin: '50% 50%',
+    ...extra,
+  });
+}
+
 /**
  * Modal de proyecto.
  * USE_GHOST: clone de la card vuela al panel (FLIP).
@@ -648,12 +680,11 @@ export function initProjectModal({ projects, panelNav } = {}) {
     visualEl.appendChild(stage);
     swapEl = stage;
 
-    gsap.set(layerOut, {
-      width: outRect.width,
-      height: outRect.height,
+    const stageRect = stage.getBoundingClientRect();
+    const outLayout = measureRectInStage(outRect, stageRect);
+
+    setSwapLayer(layerOut, outLayout, {
       borderRadius: fromRadius,
-      transformPerspective: 1100,
-      transformOrigin: '50% 50%',
       x: 0,
       rotationY: 0,
       autoAlpha: 1,
@@ -681,32 +712,38 @@ export function initProjectModal({ projects, panelNav } = {}) {
     const measureTarget = () => {
       void slidesRoot.offsetWidth;
       void targetImg?.offsetWidth;
+      const currentStageRect = stage.getBoundingClientRect();
       const rect = targetImg?.getBoundingClientRect();
-      if (rect && rect.width > 2 && rect.height > 2) {
-        return { width: rect.width, height: rect.height };
-      }
+      if (!rect || rect.width <= 2 || rect.height <= 2) return null;
+      return measureRectInStage(rect, currentStageRect);
+    };
+
+    const fallbackTarget = () => {
+      const currentStageRect = stage.getBoundingClientRect();
+      const ratioW = mode === 'mobile' ? 0.42 : 2.1;
+      const ratioH = mode === 'mobile' ? 1.35 : 0.85;
+      const width =
+        mode === 'mobile'
+          ? outLayout.width * ratioW
+          : Math.min(outLayout.width * ratioW, visualEl.clientWidth * 0.86);
+      const height =
+        mode === 'mobile'
+          ? outLayout.height * ratioH
+          : Math.min(outLayout.height * ratioH, visualEl.clientHeight * 0.78);
       return {
-        width:
-          mode === 'mobile'
-            ? outRect.width * 0.42
-            : Math.min(outRect.width * 2.1, visualEl.clientWidth * 0.86),
-        height:
-          mode === 'mobile'
-            ? outRect.height * 1.35
-            : Math.min(outRect.height * 0.85, visualEl.clientHeight * 0.78),
+        width,
+        height,
+        centerX: currentStageRect.width / 2,
+        centerY: currentStageRect.height / 2,
       };
     };
 
     const runSwap = () => {
-      const target = measureTarget();
+      const target = measureTarget() ?? fallbackTarget();
       const slideX = Math.min(visualEl.clientWidth * 0.28, 160);
 
-      gsap.set(layerIn, {
-        width: target.width,
-        height: target.height,
+      setSwapLayer(layerIn, target, {
         borderRadius: toRadius,
-        transformPerspective: 1100,
-        transformOrigin: '50% 50%',
         x: slideX * dir,
         rotationY: -14 * dir,
         autoAlpha: 0,
@@ -754,7 +791,9 @@ export function initProjectModal({ projects, panelNav } = {}) {
         img.onerror = () => resolve();
       });
 
-    Promise.all([waitImg(layerIn), waitImg(targetImg)]).then(runSwap);
+    Promise.all([waitImg(layerIn), waitImg(targetImg)])
+      .then(waitStableLayout)
+      .then(runSwap);
   }
 
   function destroySwap() {

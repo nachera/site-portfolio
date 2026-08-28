@@ -104,7 +104,7 @@ export const projects = [
       '/projects/img/applejack/applejack-mobile-3.webp',
       '/projects/img/applejack/applejack-mobile-4.webp',
     ],
-    modalGradient: 'radial-gradient(rgb(255 232 232), rgb(255 167 167))',
+    modalGradient: 'radial-gradient(rgb(255 232 232), rgb(20 131 130))',
     summary:
       'Como parte del equipo de **Awalabs**, participé durante varios años en la evolución del e-commerce de **Applejack**, una empresa estadounidense especializada en la venta de bebidas alcohólicas. \n La plataforma, desarrollada sobre **NetSuite / SuiteCommerce**, tenía una extensa trayectoria y requería mejoras y actualizaciones continuas. A lo largo del proyecto participé en diferentes **rediseños, mejoras visuales y desarrollo de nuevas secciones y funcionalidades**. \n Mi trabajo incluyó la creación de mockups en Figma, adaptación de diseños proporcionados por el cliente y su posterior implementación frontend. \n Fue un proyecto de largo plazo que me permitió trabajar de manera integral en diferentes etapas del producto, combinando **diseño de interfaces, UX/UI y desarrollo frontend**.',
   },
@@ -156,6 +156,6 @@ export const projects = [
     ],
     modalGradient: 'radial-gradient(rgb(255 141 161), rgb(228 44 69))',
     summary:
-      'Como parte del equipo de **Awalabs**, participé en el **rediseño y posterior implementación** del e-commerce de **Hammer Nutrition**, empresa estadounidense especializada en productos de nutrición y suplementos deportivos. \n El objetivo principal del proyecto fue **actualizar visualmente una plataforma que contaba con varios años**, mejorando al mismo tiempo su estructura y experiencia de usuario. Trabajé en el diseño de la mayoría de las secciones, creando **mockups** a partir de los lineamientos visuales proporcionados por el cliente, incluyendo **colores y tipografías**. \n Uno de los principales desafíos fue el **rediseño completo de la navegación**, que incluyó la creación e implementación de un **mega menu** para organizar y facilitar el acceso a las distintas categorías y contenidos del e-commerce.',
+      'Como parte del equipo de **Awalabs**, participé en el **rediseño y posterior implementación** del e-commerce de **Hammer Nutrition**, empresa estadounidense especializada en productos de nutrición y suplementos deportivos. \n El objetivo principal del proyecto fue **actualizar visualmente** una plataforma que contaba con varios años, mejorando al mismo tiempo su estructura y experiencia de usuario. Trabajé en el diseño de la mayoría de las secciones, creando **mockups** a partir de los lineamientos visuales proporcionados por el cliente, incluyendo **colores y tipografías**. \n Uno de los principales desafíos fue el **rediseño completo de la navegación**, que incluyó la creación e implementación de un **mega menu** para organizar y facilitar el acceso a las distintas categorías y contenidos del e-commerce.',
   },
 ];

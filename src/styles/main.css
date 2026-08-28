@@ -1513,6 +1513,7 @@ html.modal-open {
   position: absolute;
   object-fit: contain;
   display: block;
+  box-sizing: border-box;
   border: 8px solid #18181b29;
   box-shadow: 0px 0px 0px 1px #00000036;
   transform-style: preserve-3d;
@@ -1538,6 +1539,7 @@ html.modal-open {
 }
 
 .project-modal__slide img {
+  box-sizing: border-box;
   max-width: 100%;
   max-height: 100%;
   width: auto;
@@ -1901,13 +1903,14 @@ html.modal-open {
 
 @media (max-width: 990.98px) {
   .project-modal {
-    --modal-inset: 30px;
-    padding: var(--modal-inset);
+    --modal-inset: 0;
+    padding: 0;
   }
 
   .project-modal__panel {
     width: 100%;
     height: 100%;
+    border-radius: 0;
   }
 
   .project-modal__visual {
@@ -1915,6 +1918,10 @@ html.modal-open {
     inset: auto;
     width: 100%;
     height: 42%;
+  }
+
+  .project-modal__device-swap {
+    padding: 1.75rem;
   }
 
   .project-modal__body {
@@ -1952,6 +1959,12 @@ html.modal-open {
 
   .project-modal__nav {
     --nav-size: 2.4rem;
+  }
+
+  .project-modal__slide--desktop img,
+  .project-modal__slide--mobile img,
+  .project-modal__device-swap-img {
+    border-width: 4px;
   }
 }
 
