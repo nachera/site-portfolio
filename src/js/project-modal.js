@@ -155,6 +155,9 @@ export function initProjectModal({ projects, panelNav } = {}) {
     modal.hidden = false;
     document.documentElement.classList.add('modal-open');
     modal.classList.add('is-open');
+    if (window.scrollX) {
+      window.scrollTo(0, window.scrollY);
+    }
     panel.classList.remove('is-scrollable');
     panel.setAttribute('aria-hidden', 'false');
 

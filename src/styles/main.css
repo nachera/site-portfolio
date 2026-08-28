@@ -172,6 +172,8 @@ html.panel-snap {
   scrollbar-width: none;
   -ms-overflow-style: none;
   overscroll-behavior: none;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 html.panel-snap::-webkit-scrollbar {
@@ -182,6 +184,8 @@ html.panel-snap::-webkit-scrollbar {
 
 html.panel-snap body {
   overscroll-behavior: none;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -966,6 +970,11 @@ a {
 
 /* Carousel infinito — solo mobile (< 40rem) */
 @media (max-width: 39.99rem) {
+  .panel.works {
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
   .works-carousel.is-carousel {
     display: flex;
     flex-direction: column;
@@ -973,6 +982,8 @@ a {
     /* Peek: el viewport deja ver ~15% a cada lado */
     margin-inline: calc(var(--space) * -1);
     width: calc(100% + var(--space) * 2);
+    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .works-carousel.is-carousel .works-carousel__viewport {
@@ -1385,6 +1396,8 @@ html.modal-open {
   /* Mismo inset arriba/abajo → centro óptico real del viewport */
   padding: var(--modal-inset) var(--space);
   pointer-events: none;
+  overflow: hidden;
+  min-width: 0;
 }
 
 .project-modal.is-open {
@@ -1413,6 +1426,9 @@ html.modal-open {
   display: block;
   width: calc(94% + 1.25rem);
   height: calc(94% + 1.25rem);
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
   margin: 0;
   overflow: hidden;
   border-radius: 0.65rem;
@@ -1910,6 +1926,9 @@ html.modal-open {
   .project-modal__panel {
     width: 100%;
     height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    min-width: 0;
     border-radius: 0;
   }
 
