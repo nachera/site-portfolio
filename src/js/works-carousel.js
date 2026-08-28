@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 
-const MOBILE_MQ = '(max-width: 39.99rem)';
+const MOBILE_MQ = '(max-width: 767px)';
 const SLIDE_RATIO = 0.7;
 const GAP = 24;
 const AXIS_LOCK = 8;
@@ -47,11 +47,53 @@ export function initWorksCarousel() {
   let lastDx = 0;
   let lastT = 0;
   let velocity = 0;
+  const warmedMobileSrcs = new Set();
 
   const originals = () =>
     Array.from(list.children).filter((li) => !li.hasAttribute('data-carousel-clone'));
 
   const allItems = () => Array.from(list.children);
+
+  /** Precarga thumbs mobile (lazy + peek no las alcanza a tiempo al hacer swipe). */
+  const warmMobileThumb = (img) => {
+    if (!img) return;
+    const src = img.currentSrc || img.getAttribute('src');
+    if (!src) return;
+
+    img.loading = 'eager';
+    img.fetchPriority = 'high';
+
+    if (warmedMobileSrcs.has(src)) return;
+    warmedMobileSrcs.add(src);
+
+    const probe = new Image();
+    probe.decoding = 'async';
+    probe.src = src;
+  };
+
+  const warmAllMobileThumbs = () => {
+    list.querySelectorAll('.work-card__thumb--mobile').forEach(warmMobileThumb);
+  };
+
+  const warmNearbyMobileThumbs = () => {
+    if (!active) return;
+    const items = allItems();
+    [trackIndex - 1, trackIndex, trackIndex + 1].forEach((i) => {
+      warmMobileThumb(items[i]?.querySelector('.work-card__thumb--mobile'));
+    });
+  };
+
+  const syncActiveCard = () => {
+    list.querySelectorAll('[data-work-item].is-carousel-active').forEach((card) => {
+      card.classList.remove('is-carousel-active');
+    });
+    if (!active) return;
+
+    const activeItem = allItems()[trackIndex];
+    const card = activeItem?.querySelector('[data-work-item]');
+    if (!card || card.hasAttribute('data-carousel-clone')) return;
+    card.classList.add('is-carousel-active');
+  };
 
   const xForIndex = (i) => {
     const peek = (viewport.clientWidth - slideW) / 2;
@@ -98,14 +140,20 @@ export function initWorksCarousel() {
       trackIndex = 1;
       gsap.set(list, { x: xForIndex(trackIndex) });
     }
+    syncActiveCard();
   };
 
   const goTo = (nextIndex, { animate = true } = {}) => {
     if (!active || realCount < 2) return;
     trackIndex = nextIndex;
+    syncActiveCard();
+    warmNearbyMobileThumbs();
     setTrackX(xForIndex(trackIndex), {
       animate,
-      onComplete: normalizeIndex,
+      onComplete: () => {
+        normalizeIndex();
+        warmNearbyMobileThumbs();
+      },
     });
   };
 
@@ -183,6 +231,9 @@ export function initWorksCarousel() {
     applySlideSizes();
     syncCloneVisibility();
     gsap.set(list, { x: xForIndex(trackIndex) });
+    warmAllMobileThumbs();
+    warmNearbyMobileThumbs();
+    syncActiveCard();
   };
 
   const disable = () => {
@@ -194,6 +245,7 @@ export function initWorksCarousel() {
     pointerId = null;
     root.classList.remove('is-carousel', 'is-dragging');
     controls.hidden = true;
+    syncActiveCard();
     clearClones();
     clearInlineSizes();
   };
@@ -209,6 +261,8 @@ export function initWorksCarousel() {
     }
     applySlideSizes();
     gsap.set(list, { x: xForIndex(trackIndex) });
+    warmNearbyMobileThumbs();
+    syncActiveCard();
   };
 
   const onPointerDown = (event) => {

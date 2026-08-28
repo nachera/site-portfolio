@@ -15,8 +15,8 @@ export const projects = [
     id: 'p01',
     title: 'GymApp',
     role: 'Product Landing Page',
-    year: '2026',
-    url: 'https://gymapp.live/',
+    year: '',
+    url: 'https://gymapp.live',
     cover: '/projects/img/gymapp/gymapp-desktop-1.webp',
     gallery: [
       '/projects/img/gymapp/gymapp-desktop-1.webp',
@@ -40,8 +40,8 @@ export const projects = [
     id: 'p02',
     title: 'AwaCommerce',
     role: 'E-commerce',
-    year: '2025',
-    url: 'https://demo.awacommerce.com/',
+    year: '',
+    url: 'https://demo.awacommerce.com',
     cover: '/projects/img/awacommerce/awacommerce-desktop-1.webp',
     gallery: [
       '/projects/img/awacommerce/awacommerce-desktop-1.webp',
@@ -57,14 +57,14 @@ export const projects = [
     ],
     modalGradient: 'radial-gradient(rgb(223 252 255), rgb(110 204 229))',
     summary:
-      '**Awacommerce** es una plataforma de e-commerce diseñada y desarrollada desde cero para **Awalabs**, empresa en la que trabajé durante mas de 7 años. Utiliza **Netsuite** como backend y **React** como frontend. \n Como parte del equipo de desarrollo, estuve a cargo del **diseño integral del producto** realizando diferentes **wireframes y mockups** así como de gran parte de su implementación.',
+      '**Awacommerce** es una plataforma de e-commerce diseñada y desarrollada desde cero para **Awalabs**, empresa en la que trabajé durante más de 7 años. Utiliza **NetSuite** como backend y **React** para el desarrollo del frontend. \n Tuve a mi cargo el **diseño integral del producto**, definiendo su estructura, flujos e interfaces y desarrollando los **wireframes y mockups** de la plataforma. También participé activamente en su implementación frontend, llevando los diseños a una interfaz funcional. \n Este proyecto fue especialmente significativo al representar mi **primer trabajo con React**, combinando por primera vez de manera integral el diseño de producto con el desarrollo frontend dentro de una plataforma creada desde cero.',
   },
   {
     id: 'p03',
     title: 'Matter surfaces',
     role: 'E-commerce',
-    year: '2024',
-    url: 'https://www.mattersurfaces.com/',
+    year: '',
+    url: 'https://www.mattersurfaces.com',
     cover: '/projects/img/matter/matter-desktop-1.webp',
     gallery: [
       '/projects/img/matter/matter-desktop-1.webp',
@@ -89,8 +89,8 @@ export const projects = [
     id: 'p04',
     title: 'Applejack',
     role: 'E-commerce',
-    year: '2024',
-    url: 'https://applejack.com/',
+    year: '',
+    url: 'https://applejack.com',
     cover: '/projects/img/applejack/applejack-desktop-1.webp',
     gallery: [
       '/projects/img/applejack/applejack-desktop-1.webp',
@@ -104,16 +104,16 @@ export const projects = [
       '/projects/img/applejack/applejack-mobile-3.webp',
       '/projects/img/applejack/applejack-mobile-4.webp',
     ],
-    modalGradient: 'radial-gradient(rgb(255 232 232), rgb(20 131 130))',
+    modalGradient: 'radial-gradient(rgb(171 255 254), rgb(20 131 130))',
     summary:
       'Como parte del equipo de **Awalabs**, participé durante varios años en la evolución del e-commerce de **Applejack**, una empresa estadounidense especializada en la venta de bebidas alcohólicas. \n La plataforma, desarrollada sobre **NetSuite / SuiteCommerce**, tenía una extensa trayectoria y requería mejoras y actualizaciones continuas. A lo largo del proyecto participé en diferentes **rediseños, mejoras visuales y desarrollo de nuevas secciones y funcionalidades**. \n Mi trabajo incluyó la creación de mockups en Figma, adaptación de diseños proporcionados por el cliente y su posterior implementación frontend. \n Fue un proyecto de largo plazo que me permitió trabajar de manera integral en diferentes etapas del producto, combinando **diseño de interfaces, UX/UI y desarrollo frontend**.',
   },
   {
     id: 'p05',
     title: 'Artemisa',
-    role: 'UX & motion',
-    year: '2024',
-    url: null,
+    role: 'Institutional Website',
+    year: '',
+    url: 'https://artemisapde.com.uy',
     cover: '/projects/img/artemisa/artemisa-desktop-1.webp',
     gallery: [
       '/projects/img/artemisa/artemisa-desktop-1.webp',
@@ -131,14 +131,14 @@ export const projects = [
     ],
     modalGradient: 'radial-gradient(rgb(242 255 252), rgb(125 210 203))',
     summary:
-      'Campaña landing con hero tipográfico y transición entre estados de producto. Diseñé dirección de arte y prototipé las secuencias clave antes de producción, para alinear stakeholders alrededor del feeling final desde temprano.',
+      'Artemisa es un residencial para adultos mayores para el cual desarrollé de manera independiente el **rediseño y desarrollo completo de su sitio web institucional**. \n El desafío principal fue modernizar una web existente y construir una identidad que transmitiera calidez, confianza y una sensación de cuidado, a través de una **interfaz limpia, liviana y visualmente equilibrada**. \n Como punto de partida, realicé el **diseño en Figma**, desarrollando posteriormente un **prototipo interactivo** para presentar la propuesta al cliente y realizar los ajustes necesarios a partir de su feedback. Una vez aprobada la propuesta, llevé adelante la **implementación completa del sitio**, con especial foco en **responsive design**, asegurando una experiencia consistente en diferentes dispositivos',
   },
   {
     id: 'p06',
     title: 'Hammer Nutrition',
     role: 'E-commerce',
-    year: '2024',
-    url: 'https://hammernutrition.com/',
+    year: '',
+    url: 'https://hammernutrition.com',
     cover: '/projects/img/hammer/hammer-desktop-1.webp',
     gallery: [
       '/projects/img/hammer/hammer-desktop-1.webp',

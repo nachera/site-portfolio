@@ -9,6 +9,9 @@ const VIEWPORT_SWAP = 0.5;
 /** false = modal clásico (fade/scale, sin morph de la card) */
 const USE_GHOST = false;
 const MODAL_DURATION = 0.5;
+const NARROW_MQ = '(max-width: 580px)';
+const SLIDE_SWIPE_AXIS_LOCK = 8;
+const SLIDE_SWIPE_MIN_PX = 52;
 
 function waitStableLayout() {
   return new Promise((resolve) => {
@@ -64,7 +67,6 @@ export function initProjectModal({ projects, panelNav } = {}) {
   const metaEl = modal.querySelector('[data-modal-meta]');
   const summaryEl = modal.querySelector('[data-modal-summary]');
   const linkEl = modal.querySelector('[data-modal-link]');
-  const linkLabelEl = modal.querySelector('[data-modal-link-label]');
   const closeBtn = modal.querySelector('[data-modal-close]');
   const bodyEl = modal.querySelector('[data-modal-body]');
   const viewportEl = modal.querySelector('[data-modal-viewport]');
@@ -90,9 +92,25 @@ export function initProjectModal({ projects, panelNav } = {}) {
   let viewportTween = null;
   let swapEl = null;
 
+  const narrowMq = window.matchMedia(NARROW_MQ);
+  let slideSwipePointerId = null;
+  let slideSwipeStartX = 0;
+  let slideSwipeStartY = 0;
+  let slideSwipeAxis = null;
+
   list.addEventListener('click', (event) => {
     const card = event.target.closest('[data-work-item]');
     if (!card || animating) return;
+    if (card.hasAttribute('data-carousel-clone')) return;
+
+    const carousel = document.querySelector('[data-works-carousel]');
+    if (
+      carousel?.classList.contains('is-carousel') &&
+      !card.classList.contains('is-carousel-active')
+    ) {
+      return;
+    }
+
     event.preventDefault();
     openFromCard(card);
   });
@@ -139,6 +157,81 @@ export function initProjectModal({ projects, panelNav } = {}) {
       goToSlide(slideIndex + 1);
     }
   });
+
+  function canSwipeSlides() {
+    return (
+      narrowMq.matches &&
+      isOpen &&
+      !animating &&
+      !switchingViewport &&
+      !sliding &&
+      slides.length > 1 &&
+      !sliderEl?.hasAttribute('data-single')
+    );
+  }
+
+  function onSlideSwipeDown(event) {
+    if (!canSwipeSlides() || event.button > 0) return;
+    if (event.target.closest('.project-modal__bullet')) return;
+
+    slideSwipePointerId = event.pointerId;
+    slideSwipeStartX = event.clientX;
+    slideSwipeStartY = event.clientY;
+    slideSwipeAxis = null;
+  }
+
+  function onSlideSwipeMove(event) {
+    if (slideSwipePointerId !== event.pointerId || !canSwipeSlides()) return;
+
+    const dx = event.clientX - slideSwipeStartX;
+    const dy = event.clientY - slideSwipeStartY;
+
+    if (slideSwipeAxis === null) {
+      if (
+        Math.abs(dx) < SLIDE_SWIPE_AXIS_LOCK &&
+        Math.abs(dy) < SLIDE_SWIPE_AXIS_LOCK
+      ) {
+        return;
+      }
+      slideSwipeAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (slideSwipeAxis === 'y') {
+        slideSwipePointerId = null;
+        return;
+      }
+      sliderEl?.classList.add('is-swipe-dragging');
+      sliderEl?.setPointerCapture?.(slideSwipePointerId);
+    }
+
+    if (slideSwipeAxis === 'x') event.preventDefault();
+  }
+
+  function onSlideSwipeUp(event) {
+    if (slideSwipePointerId !== event.pointerId) return;
+
+    const dx = event.clientX - slideSwipeStartX;
+
+    try {
+      sliderEl?.releasePointerCapture?.(slideSwipePointerId);
+    } catch {
+      /* ignore */
+    }
+
+    const wasHorizontal = slideSwipeAxis === 'x';
+    slideSwipePointerId = null;
+    slideSwipeAxis = null;
+    sliderEl?.classList.remove('is-swipe-dragging');
+
+    if (!wasHorizontal || !canSwipeSlides()) return;
+    if (Math.abs(dx) < SLIDE_SWIPE_MIN_PX) return;
+
+    if (dx < 0) goToSlide(slideIndex + 1);
+    else goToSlide(slideIndex - 1);
+  }
+
+  sliderEl?.addEventListener('pointerdown', onSlideSwipeDown);
+  sliderEl?.addEventListener('pointermove', onSlideSwipeMove, { passive: false });
+  sliderEl?.addEventListener('pointerup', onSlideSwipeUp);
+  sliderEl?.addEventListener('pointercancel', onSlideSwipeUp);
 
   function openFromCard(card) {
     const project = byId[card.dataset.projectId];
@@ -535,9 +628,8 @@ export function initProjectModal({ projects, panelNav } = {}) {
   function populate(project) {
     activeProject = project;
     titleEl.textContent = project.title;
-    metaEl.textContent = `${project.role} · ${project.year}`;
+    metaEl.textContent = [project.role, project.year].filter(Boolean).join(' · ');
     summaryEl.innerHTML = formatSummary(project.summary || '');
-    syncProjectLink(project);
     visualEl?.style.setProperty(
       '--modal-gradient',
       project.modalGradient ||
@@ -553,33 +645,43 @@ export function initProjectModal({ projects, panelNav } = {}) {
   }
 
   function syncProjectLink(project) {
-    if (!linkEl || !linkLabelEl) return;
+    if (!linkEl) return;
 
     const url = typeof project?.url === 'string' ? project.url.trim() : '';
     if (!url) {
       linkEl.hidden = true;
       linkEl.removeAttribute('href');
+      linkEl.removeAttribute('data-tooltip');
       return;
     }
 
     let label = 'Ver sitio en vivo';
     try {
-      label = new URL(url).hostname.replace(/^www\./i, '');
+      const host = new URL(url).hostname.replace(/^www\./i, '');
+      label = `Ver sitio en vivo: ${host}`;
     } catch {
       /* keep default label */
     }
 
     linkEl.href = url;
     linkEl.hidden = false;
-    linkLabelEl.textContent = label;
-    linkEl.setAttribute('aria-label', `Ver sitio en vivo: ${label}`);
+    linkEl.setAttribute('aria-label', label);
+    linkEl.setAttribute('data-tooltip', url.replace(/^https?:\/\//i, ''));
   }
 
   function syncViewportControls(project) {
-    const show = hasMobileGallery(project);
+    const hasMobile = hasMobileGallery(project);
+    const hasLink =
+      typeof project?.url === 'string' && project.url.trim().length > 0;
+
+    syncProjectLink(project);
+
     if (viewportEl) {
-      viewportEl.hidden = !show;
-      bodyEl?.classList.toggle('has-viewport-switch', show);
+      viewportEl.hidden = !(hasMobile || hasLink);
+      bodyEl?.classList.toggle('has-viewport-actions', hasMobile || hasLink);
+    }
+    if (viewportSwitch) {
+      viewportSwitch.hidden = !hasMobile;
     }
     updateViewportButtons('desktop', { skipThumb: true });
   }
@@ -594,7 +696,14 @@ export function initProjectModal({ projects, panelNav } = {}) {
   }
 
   function syncViewportThumb(mode = viewportMode, instant = false) {
-    if (!viewportSwitch || !viewportThumb || viewportEl?.hidden) return;
+    if (
+      !viewportSwitch ||
+      !viewportThumb ||
+      viewportEl?.hidden ||
+      viewportSwitch.hidden
+    ) {
+      return;
+    }
 
     const activeBtn =
       viewportSwitch.querySelector(`.viewport-switch__btn[data-viewport="${mode}"]`) ||

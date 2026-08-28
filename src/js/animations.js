@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mobileRevealMq = window.matchMedia('(max-width: 47.99rem)');
+const mobileRevealMq = window.matchMedia('(max-width: 767px)');
 
 export function initAnimations() {
   if (reducedMotion) return;

@@ -105,6 +105,8 @@
   --max: 1340px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --theme-duration: 220ms;
+
+  /* Breakpoint mobile: ≤767px · desktop: ≥768px */
 }
 
 [data-theme="dark"] {
@@ -696,7 +698,7 @@ a {
   outline-offset: 2px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .hero-about {
     flex-direction: column;
     text-align: center;
@@ -751,7 +753,7 @@ a {
   animation: hero-title-shine 4s ease-in-out infinite;
 }
 
-@media (max-width: 47.99rem) {
+@media (max-width: 767px) {
   .hero h1 {
     letter-spacing: -2px;
   }
@@ -955,21 +957,21 @@ a {
   display: none;
 }
 
-@media (min-width: 40rem) {
+@media (min-width: 768px) {
   .works-list {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2.6rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
   }
 }
 
 @media (min-width: 64rem) {
   .works-list {
-    grid-template-columns: repeat(3, 1fr);
+    gap: 2.6rem;
   }
 }
 
-/* Carousel infinito — solo mobile (< 40rem) */
-@media (max-width: 39.99rem) {
+/* Carousel infinito — solo mobile (≤767px) */
+@media (max-width: 767px) {
   .panel.works {
     overflow-x: hidden;
     overflow-x: clip;
@@ -1019,6 +1021,10 @@ a {
     width: 100%;
     height: auto;
     aspect-ratio: 10 / 8.8;
+  }
+
+  .works-carousel.is-carousel .work-card:not(.is-carousel-active) {
+    pointer-events: none;
   }
 
   .works-carousel.is-carousel .works-carousel__controls {
@@ -1080,6 +1086,12 @@ a {
   }
 }
 
+@media (max-width: 499px) {
+  .works-carousel.is-carousel .work-card {
+    aspect-ratio: 10 / 10;
+  }
+}
+
 
 
 .work-card {
@@ -1110,6 +1122,13 @@ a {
       background-color 0.22s linear,
       box-shadow 0.22s ease-in,
       transform 0.22s ease-in;
+  }
+}
+
+/* Tablet 3 cols (768–1023px): cards más altas que desktop */
+@media (min-width: 768px) and (max-width: 63.99rem) {
+  .work-card {
+    aspect-ratio: 10 / 10;
   }
 }
 
@@ -1373,6 +1392,12 @@ a {
   font-size: clamp(1.4rem, 2vw, 1.5rem);
   font-weight: 600;
   transition: color var(--theme-duration) var(--ease);
+}
+
+@media (min-width: 768px) and (max-width: 63.99rem) {
+  .work-title {
+    font-size: 1.2rem;
+  }
 }
 
 .work-meta {
@@ -1771,63 +1796,135 @@ html.modal-open {
   font-weight: 600;
 }
 
-.project-modal__link {
+.project-modal__viewport {
   flex-shrink: 0;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.45rem;
-  width: fit-content;
-  margin-top: 1.35rem;
-  border: 1px solid transparent;
-  background-color: transparent;
-  color: var(--fg);
-  text-decoration: none;
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  transition:
-    transform 0.22s var(--ease),
-    background-color 0.22s var(--ease),
-    border-color 0.22s var(--ease),
-    color var(--theme-duration) var(--ease);
-  color: #25479c;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+  overflow: visible;
+  z-index: 2;
 }
 
-.project-modal__link[hidden] {
+.project-modal__viewport[hidden] {
   display: none !important;
 }
 
-.project-modal__link svg {
+.project-modal__site-link {
   flex-shrink: 0;
-  opacity: 1;
-  transform: translateY(-2px);
-  width: 18px;
-  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--neutral-200);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+  color: var(--fg-muted);
+  text-decoration: none;
+  backdrop-filter: blur(15px);
   transition:
-    transform 0.22s var(--ease),
-    opacity 0.22s var(--ease);
+    color var(--theme-duration) var(--ease),
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    transform 0.22s var(--ease);
 }
 
-.project-modal__link:hover,
-.project-modal__link:focus-visible {
-  border-bottom: 1px solid #25479c;
+.project-modal__site-link[hidden] {
+  display: none !important;
 }
 
-.project-modal__link:hover svg,
-.project-modal__link:focus-visible svg {
-  opacity: 1;
+.project-modal__site-link svg {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
 }
 
-.project-modal__link:focus-visible {
+.project-modal__site-link svg path {
+  stroke-width: 1px;
+}
+
+.project-modal__site-link:hover,
+.project-modal__site-link:focus-visible {
+  color: var(--fg);
+  border-color: color-mix(in srgb, var(--neutral-400) 70%, var(--neutral-200));
+  background: color-mix(in srgb, var(--bg-elevated) 96%, transparent);
+  transform: translateY(-1px);
+}
+
+.project-modal__site-link:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-.project-modal__viewport {
-  text-align: right;
+@media (min-width: 768px) {
+  .project-modal__site-link {
+    --tooltip-bg: color-mix(in srgb, var(--fg) 94%, var(--bg) 6%);
+    --tooltip-fg: var(--bg);
+    position: relative;
+    z-index: 1;
+  }
+
+  .project-modal__site-link::before,
+  .project-modal__site-link::after {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.22s var(--ease),
+      transform 0.22s var(--ease);
+  }
+
+  .project-modal__site-link::after {
+    content: attr(data-tooltip);
+    left: calc(100% + 12px);
+    bottom: 50%;
+    z-index: 5;
+    width: max-content;
+    max-width: 16rem;
+    transform: translateY(calc(50% + 4px));
+    padding: 0.45rem 0.7rem;
+    border-radius: 8px;
+    background: var(--tooltip-bg);
+    color: var(--tooltip-fg);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow:
+      0 8px 24px color-mix(in srgb, var(--fg) 12%, transparent),
+      0 1px 2px color-mix(in srgb, var(--fg) 8%, transparent);
+  }
+
+  .project-modal__site-link::before {
+    content: "";
+    left: calc(100% + 4px);
+    bottom: 50%;
+    z-index: 4;
+    width: 0;
+    height: 0;
+    transform: translateY(calc(50% + 4px));
+    border-style: solid;
+    border-width: 7px 8px 7px 0;
+    border-color: transparent var(--tooltip-bg) transparent transparent;
+  }
+
+  .project-modal__site-link:hover::before,
+  .project-modal__site-link:hover::after,
+  .project-modal__site-link:focus-visible::before,
+  .project-modal__site-link:focus-visible::after {
+    opacity: 1;
+    transform: translateY(50%);
+  }
 }
 
-.project-modal__viewport[hidden] {
+.viewport-switch[hidden] {
   display: none !important;
 }
 
@@ -1837,6 +1934,7 @@ html.modal-open {
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
+  margin-left: auto;
   padding: var(--viewport-pad);
   border: 1px solid var(--neutral-200);
   border-radius: 999px;
@@ -1917,7 +2015,7 @@ html.modal-open {
   margin-top: 1.5rem;
 }
 
-@media (max-width: 990.98px) {
+@media (max-width: 767px) {
   .project-modal {
     --modal-inset: 0;
     padding: 0;
@@ -1956,8 +2054,12 @@ html.modal-open {
 
 
   .project-modal__viewport {
-    right: 1rem;
-    bottom: 1rem;
+    margin-top: 1rem;
+  }
+
+  .project-modal__site-link {
+    width: 2.65rem;
+    height: 2.65rem;
   }
 
   .viewport-switch__btn span {
@@ -1987,6 +2089,31 @@ html.modal-open {
   }
 }
 
+@media (max-width: 580px) {
+  .project-modal__nav {
+    display: none !important;
+  }
+
+  .project-modal__slide,
+  .project-modal__slider[data-viewport-mode="mobile"] .project-modal__slide {
+    padding: 25px 30px;
+  }
+
+  .project-modal__device-swap {
+    padding: 25px 30px;
+  }
+
+  .project-modal__slider {
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  .project-modal__slider.is-swipe-dragging {
+    cursor: grabbing;
+    touch-action: none;
+  }
+}
+
 .stack-list {
   display: flex;
   flex-wrap: wrap;
@@ -2013,7 +2140,7 @@ html.modal-open {
   align-items: start;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 768px) {
   .contact-layout {
     grid-template-columns: 1fr 1fr;
     gap: 3rem;
@@ -2088,7 +2215,7 @@ html.modal-open {
 }
 
 /* Mobile — Trabajos centrado en viewport (panel snap) */
-@media (max-width: 47.99rem) {
+@media (max-width: 767px) {
   .panel.works {
     justify-content: center;
     padding-block: var(--space);
@@ -2108,7 +2235,7 @@ html.modal-open {
 }
 
 /* Mobile + reduced motion: scroll nativo (sin panel-snap) */
-@media (max-width: 47.99rem) and (prefers-reduced-motion: reduce) {
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
   html:not(.panel-snap) .panel.works {
     height: auto;
     min-height: 100svh;
