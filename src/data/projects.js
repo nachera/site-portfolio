@@ -32,7 +32,7 @@ export const projects = [
       '/projects/img/gymapp/gymapp-mobile-4.webp',
       '/projects/img/gymapp/gymapp-mobile-5.webp'
     ],
-    modalGradient: 'radial-gradient(rgb(255 237 194), rgb(255 203 141))',
+    modalGradient: 'radial-gradient(rgb(255 237 194), rgb(255 180 90))',
     summary:
       'Proyecto realizado de manera independiente para **GymApp**, una aplicación orientada a la gestión de gimnasios. \n Mi trabajo abarcó el **diseño UX/UI y desarrollo frontend de una landing page institucional**, con especial foco en jerarquía visual, claridad de contenidos y experiencia responsive. \n El proceso incluyó la creación de **mockups** y un **prototipo interactivo en Figma**, definiendo componentes, estilos y una paleta de colores alineada con la identidad de la marca. Finalmente, implementé la interfaz utilizando **HTML, CSS y JavaScript**.',
   },
@@ -154,7 +154,7 @@ export const projects = [
       '/projects/img/hammer/hammer-mobile-4.webp',
       '/projects/img/hammer/hammer-mobile-5.webp'
     ],
-    modalGradient: 'radial-gradient(rgb(255 141 161), rgb(228 44 69))',
+    modalGradient: 'radial-gradient(rgb(255 141 161), rgb(206 33 48))',
     summary:
       'Como parte del equipo de **Awalabs**, participé en el **rediseño y posterior implementación** del e-commerce de **Hammer Nutrition**, empresa estadounidense especializada en productos de nutrición y suplementos deportivos. \n El objetivo principal del proyecto fue **actualizar visualmente** una plataforma que contaba con varios años, mejorando al mismo tiempo su estructura y experiencia de usuario. Trabajé en el diseño de la mayoría de las secciones, creando **mockups** a partir de los lineamientos visuales proporcionados por el cliente, incluyendo **colores y tipografías**. \n Uno de los principales desafíos fue el **rediseño completo de la navegación**, que incluyó la creación e implementación de un **mega menu** para organizar y facilitar el acceso a las distintas categorías y contenidos del e-commerce.',
   },

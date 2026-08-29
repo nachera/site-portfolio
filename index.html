@@ -16,15 +16,8 @@
   <script>
     (function () {
       try {
-        var key = 'portfolio-theme';
-        var stored = localStorage.getItem(key);
-        var theme =
-          stored === 'light' || stored === 'dark'
-            ? stored
-            : window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light';
-        document.documentElement.setAttribute('data-theme', theme);
+        /* FOUC: light fijo mientras ENABLE_THEME_TOGGLE es false (theme.js) */
+        document.documentElement.setAttribute('data-theme', 'light');
       } catch (e) { }
     })();
   </script>
@@ -47,7 +40,8 @@
 
   <a class="skip-link" href="#trabajos">Saltar al contenido</a>
 
-  <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Cambiar a tema oscuro">
+  <button type="button" class="theme-toggle" data-theme-toggle hidden aria-pressed="false"
+    aria-label="Cambiar a tema oscuro">
     <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" fill="none"
       stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="4" />

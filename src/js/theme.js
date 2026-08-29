@@ -1,6 +1,12 @@
+/** Activa el botón de theme y preferencia del sistema / localStorage */
+export const ENABLE_THEME_TOGGLE = false;
+
 const STORAGE_KEY = 'portfolio-theme';
+const DEFAULT_THEME = 'light';
 
 function getPreferredTheme() {
+  if (!ENABLE_THEME_TOGGLE) return DEFAULT_THEME;
+
   const stored = localStorage.getItem(STORAGE_KEY);
   if (stored === 'light' || stored === 'dark') return stored;
   return window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -22,11 +28,14 @@ function applyTheme(theme) {
 }
 
 export function initTheme() {
-  const theme = getPreferredTheme();
-  applyTheme(theme);
+  applyTheme(getPreferredTheme());
+
+  if (!ENABLE_THEME_TOGGLE) return;
 
   const toggle = document.querySelector('[data-theme-toggle]');
   if (!toggle) return;
+
+  toggle.hidden = false;
 
   toggle.addEventListener('click', () => {
     const next =

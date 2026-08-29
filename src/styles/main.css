@@ -453,6 +453,7 @@ a {
   padding: 0;
   flex-shrink: 0;
   backdrop-filter: blur(10px);
+  visibility: hidden;
   transition:
     background-color var(--theme-duration) var(--ease),
     border-color var(--theme-duration) var(--ease),
@@ -1754,6 +1755,7 @@ html.modal-open {
   letter-spacing: -0.02em;
   padding-right: 0.5rem;
   line-height: normal;
+  letter-spacing: -1px;
 }
 
 .project-modal__meta {
