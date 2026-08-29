@@ -1344,9 +1344,8 @@ a {
   height: auto;
   translate: 0 -50%;
   border-radius: 6px;
-  border: 1px solid rgb(0 0 0 / 30%);
-  box-shadow:
-    0 4px 18px color-mix(in srgb, var(--neutral-900) 28%, transparent);
+  border: 0px solid rgb(0 0 0 / 30%);
+  box-shadow: 0px 0px 10px color-mix(in srgb, var(--neutral-900) 28%, #0000005e);
   transform: none;
   transition:
     box-shadow 0.26s ease-out;
@@ -1476,30 +1475,42 @@ html.modal-open {
 }
 
 .project-modal__close {
+  --nav-size: 2.3rem;
   position: absolute;
   top: 0.65rem;
   right: 0.65rem;
   z-index: 3;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: var(--nav-size);
+  height: var(--nav-size);
   border: 1px solid transparent;
   border-radius: 999px;
   background: none;
-  color: var(--neutral-800);
+  color: var(--neutral-50);
   cursor: pointer;
   display: grid;
   place-items: center;
   padding: 0;
   backdrop-filter: blur(8px);
+  border-radius: 999px;
+  background-color: rgb(0 0 0 / 15%);
   transition:
     background-color var(--theme-duration) var(--ease),
     border-color var(--theme-duration) var(--ease),
     transform var(--theme-duration) var(--ease);
 }
 
+.project-modal__close svg {
+  width: 1.0rem;
+  height: 1.0rem;
+  opacity: 0.8;
+}
+
+.project-modal__close svg path {
+  stroke-width: 1px;
+}
 
 .project-modal__close:hover {
-  transform: rotate(90deg);
+  background: rgb(0 0 0 / 20%);
 }
 
 .project-modal__close:focus-visible {
