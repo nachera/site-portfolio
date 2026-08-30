@@ -1,4 +1,5 @@
 import gsap from 'gsap';
+import { localized, t, tf } from '../i18n/index.js';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -628,8 +629,10 @@ export function initProjectModal({ projects, panelNav } = {}) {
   function populate(project) {
     activeProject = project;
     titleEl.textContent = project.title;
-    metaEl.textContent = [project.role, project.year].filter(Boolean).join(' · ');
-    summaryEl.innerHTML = formatSummary(project.summary || '');
+    metaEl.textContent = [localized(project.role), project.year]
+      .filter(Boolean)
+      .join(' · ');
+    summaryEl.innerHTML = formatSummary(localized(project.summary) || '');
     visualEl?.style.setProperty(
       '--modal-gradient',
       project.modalGradient ||
@@ -655,10 +658,10 @@ export function initProjectModal({ projects, panelNav } = {}) {
       return;
     }
 
-    let label = 'Ver sitio en vivo';
+    let label = t('modal.liveSite');
     try {
       const host = new URL(url).hostname.replace(/^www\./i, '');
-      label = `Ver sitio en vivo: ${host}`;
+      label = tf('modal.liveSiteNamed', { host });
     } catch {
       /* keep default label */
     }
@@ -934,7 +937,13 @@ export function initProjectModal({ projects, panelNav } = {}) {
 
       const img = document.createElement('img');
       img.src = src;
-      img.alt = `${project.title} — ${mode} ${i + 1}`;
+      const viewLabel =
+        mode === 'mobile' ? t('modal.mobile') : t('modal.desktop');
+      img.alt = tf('modal.slideAlt', {
+        title: project.title,
+        view: viewLabel,
+        index: i + 1,
+      });
       img.loading = i === initial ? 'eager' : 'lazy';
       img.decoding = 'async';
       slide.appendChild(img);
@@ -962,7 +971,8 @@ export function initProjectModal({ projects, panelNav } = {}) {
     bulletsRoot.replaceChildren();
     if (count <= 1) return;
 
-    const label = mode === 'mobile' ? 'mobile' : 'desktop';
+    const viewLabel =
+      mode === 'mobile' ? t('modal.mobile') : t('modal.desktop');
     for (let i = 0; i < count; i++) {
       const bullet = document.createElement('button');
       bullet.type = 'button';
@@ -971,7 +981,12 @@ export function initProjectModal({ projects, panelNav } = {}) {
       bullet.setAttribute('role', 'tab');
       bullet.setAttribute(
         'aria-label',
-        `${title} — ${label} ${i + 1} de ${count}`
+        tf('modal.bullet', {
+          title,
+          view: viewLabel,
+          current: i + 1,
+          total: count,
+        })
       );
       if (i === active) bullet.classList.add('is-active');
       bullet.setAttribute('aria-selected', String(i === active));
@@ -1054,6 +1069,10 @@ export function initProjectModal({ projects, panelNav } = {}) {
       gsap.set(slidesRoot, { clearProps: 'opacity,visibility' });
     }
   }
+
+  document.addEventListener('portfolio:locale', () => {
+    if (activeProject && isOpen) populate(activeProject);
+  });
 
   return { openFromCard, close };
 }

@@ -18,6 +18,10 @@
       try {
         /* FOUC: light fijo mientras ENABLE_THEME_TOGGLE es false (theme.js) */
         document.documentElement.setAttribute('data-theme', 'light');
+        var loc = localStorage.getItem('portfolio-locale');
+        if (loc === 'en' || loc === 'es') {
+          document.documentElement.lang = loc;
+        }
       } catch (e) { }
     })();
   </script>
@@ -38,7 +42,7 @@
     <div class="site-atmosphere__pattern"></div>
   </div>
 
-  <a class="skip-link" href="#trabajos">Saltar al contenido</a>
+  <a class="skip-link" href="#trabajos" data-i18n="skipLink">Saltar al contenido</a>
 
   <button type="button" class="theme-toggle" data-theme-toggle hidden aria-pressed="false"
     aria-label="Cambiar a tema oscuro">
@@ -54,22 +58,28 @@
     </svg>
   </button>
 
+  <div class="lang-switch" data-lang-switch role="group" aria-label="Idioma del sitio">
+    <span class="lang-switch__thumb" data-lang-thumb aria-hidden="true"></span>
+    <button type="button" class="lang-switch__btn is-active" data-locale="es" aria-pressed="true">ES</button>
+    <button type="button" class="lang-switch__btn" data-locale="en" aria-pressed="false">EN</button>
+  </div>
+
   <main id="top">
     <!-- 1 / 2 — Hero -->
     <section id="inicio" class="panel hero" data-hero aria-labelledby="hero-title">
       <div class="panel-inner" data-hero-inner>
         <div class="hero-copy" data-hero-copy>
           <p class="hero-brand" data-animate="hero">Ignacio Correa</p>
-          <h1 id="hero-title" data-animate="hero">
+          <h1 id="hero-title" data-animate="hero" data-i18n="hero.headline">
             UX/UI + Frontend
           </h1>
 
         </div>
 
         <div class="hero-cta" data-hero-cta data-animate="hero">
-          <a class="btn btn-primary" href="#trabajos">Ver proyectos</a>
-          <button type="button" class="btn btn-ghost" data-about-toggle aria-expanded="false"
-            aria-controls="hero-about">
+          <a class="btn btn-primary" href="#trabajos" data-i18n="hero.ctaProjects">Ver proyectos</a>
+          <button type="button" class="btn btn-ghost" data-about-toggle aria-expanded="false" aria-controls="hero-about"
+            data-i18n="hero.aboutToggle">
             Sobre mí
           </button>
         </div>
@@ -79,7 +89,7 @@
         <div class="hero-copy-container">
           <div class="hero-about__photo" aria-hidden="true"></div>
           <div class="hero-about__copy">
-            <p>
+            <p data-i18n-html="hero.aboutBody">
               Apasionado por el diseño y el desarrollo web, trabajo como UX/UI Designer y Web Developer desde hace más
               de 10 años, combinando diseño de interfaces y desarrollo frontend para crear experiencias digitales
               modernas, funcionales y responsivas.
@@ -102,8 +112,8 @@
                 </svg>
                 <span>LinkedIn</span>
               </a>
-              <a class="hero-about__action" href="/cv.pdf" download data-tooltip="Curriculum vitae"
-                aria-label="Curriculum vitae">
+              <a class="hero-about__action" href="/cv.pdf" download data-cv-link data-i18n-tooltip="hero.cvTooltip"
+                data-i18n-attr="aria-label:hero.cvLabel" aria-label="Curriculum vitae">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
                   aria-hidden="true">
                   <path
@@ -135,24 +145,26 @@
         <div class="works-header">
           <div class="works-header__title">
             <p data-works-description>Ignacio Correa</p>
-            <h2 id="works-title" data-works-title>UX/UI + Frontend</h2>
+            <h2 id="works-title" data-works-title data-i18n="works.headline">UX/UI + Frontend</h2>
           </div>
 
-          <a class="btn btn-ghost" href="#inicio">Volver</a>
+          <a class="btn btn-ghost" href="#inicio" data-i18n="works.back">Volver</a>
         </div>
         <div class="works-carousel" data-works-carousel>
           <div class="works-carousel__viewport" data-works-viewport>
             <ul class="works-list" data-works></ul>
           </div>
           <div class="works-carousel__controls" data-works-controls hidden>
-            <button type="button" class="works-carousel__btn" data-works-prev aria-label="Proyecto anterior">
+            <button type="button" class="works-carousel__btn" data-works-prev
+              data-i18n-attr="aria-label:works.prevProject" aria-label="Proyecto anterior">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
                 aria-hidden="true">
                 <path d="M8.44444 4.55556L3 10L8.44444 15.4444M3 10H17" stroke="currentColor" stroke-width="1.5"
                   stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </button>
-            <button type="button" class="works-carousel__btn" data-works-next aria-label="Proyecto siguiente">
+            <button type="button" class="works-carousel__btn" data-works-next
+              data-i18n-attr="aria-label:works.nextProject" aria-label="Proyecto siguiente">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
                 aria-hidden="true">
                 <path d="M11.5556 15.4444L17 10L11.5556 4.55556M17 10H3" stroke="currentColor" stroke-width="1.5"
@@ -170,7 +182,8 @@
     <div class="project-modal__backdrop" data-modal-backdrop></div>
     <div class="project-modal__panel" data-modal-panel role="dialog" aria-modal="true"
       aria-labelledby="project-modal-title" aria-hidden="true">
-      <button type="button" class="project-modal__close" data-modal-close aria-label="Cerrar proyecto">
+      <button type="button" class="project-modal__close" data-modal-close data-i18n-attr="aria-label:modal.close"
+        aria-label="Cerrar proyecto">
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 12 12" fill="none"
           aria-hidden="true">
           <path d="M0.75 10.75L10.75 0.75M0.75 0.75L10.75 10.75" stroke="currentColor" stroke-width="1.5"
@@ -181,17 +194,18 @@
       <div class="project-modal__visual" data-modal-visual>
         <div class="project-modal__slider" data-modal-slider>
           <div class="project-modal__slides" data-modal-slides></div>
-          <div class="project-modal__bullets" data-modal-bullets role="tablist" aria-label="Imágenes del proyecto">
+          <div class="project-modal__bullets" data-modal-bullets role="tablist"
+            data-i18n-attr="aria-label:modal.galleryLabel" aria-label="Imágenes del proyecto">
           </div>
           <button type="button" class="project-modal__nav project-modal__nav--prev" data-modal-prev
-            aria-label="Imagen anterior">
+            data-i18n-attr="aria-label:modal.prevImage" aria-label="Imagen anterior">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
               <path d="M8.44444 4.55554L3 9.99999L8.44444 15.4444M3 9.99999L17 9.99999" stroke-width="1.5"
                 stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
           <button type="button" class="project-modal__nav project-modal__nav--next" data-modal-next
-            aria-label="Imagen siguiente">
+            data-i18n-attr="aria-label:modal.nextImage" aria-label="Imagen siguiente">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
               <path d="M11.5556 15.4444L17 9.99999L11.5556 4.55554M17 9.99999L3 9.99999" stroke-width="1.5"
                 stroke-linecap="round" stroke-linejoin="round" />
@@ -206,8 +220,8 @@
           <p class="project-modal__summary" data-modal-summary></p>
         </div>
         <div class="project-modal__viewport" data-modal-viewport hidden>
-          <a class="project-modal__site-link" data-modal-link href="#" target="_blank" rel="noopener noreferrer"
-            hidden aria-label="Ver sitio en vivo">
+          <a class="project-modal__site-link" data-modal-link href="#" target="_blank" rel="noopener noreferrer" hidden
+            aria-label="Ver sitio en vivo">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
               aria-hidden="true">
               <path
@@ -215,8 +229,8 @@
                 stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </a>
-          <div class="viewport-switch" role="radiogroup" aria-label="Tipo de vista del proyecto" data-viewport-switch
-            hidden>
+          <div class="viewport-switch" role="radiogroup" data-viewport-switch hidden
+            data-i18n-attr="aria-label:modal.viewportLabel" aria-label="Tipo de vista del proyecto">
             <span class="viewport-switch__thumb" data-viewport-thumb aria-hidden="true"></span>
             <button type="button" class="viewport-switch__btn is-active" role="radio" aria-checked="true"
               data-viewport="desktop">
@@ -225,7 +239,7 @@
                 <rect x="2.5" y="4" width="19" height="13" rx="1.5" />
                 <path d="M8 20h8M12 17v3" />
               </svg>
-              <span>Desktop</span>
+              <span data-i18n="modal.desktop">Desktop</span>
             </button>
             <button type="button" class="viewport-switch__btn" role="radio" aria-checked="false" data-viewport="mobile">
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"
@@ -233,7 +247,7 @@
                 <rect x="7" y="2.5" width="10" height="19" rx="2" />
                 <path d="M11 18.5h2" />
               </svg>
-              <span>Mobile</span>
+              <span data-i18n="modal.mobile">Mobile</span>
             </button>
           </div>
         </div>

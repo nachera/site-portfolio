@@ -1,4 +1,5 @@
 import { projects } from './data/projects.js';
+import { initLocale, localized, onLocaleChange } from './i18n/index.js';
 import { initGhostButtonSpotlight } from './js/ghost-button.js';
 import { initAboutToggle } from './js/about.js';
 import { initAnimations } from './js/animations.js';
@@ -47,7 +48,7 @@ function renderProjects() {
             </div>
             <div class="work-card__info">
               <h3 class="work-title">${escapeHtml(project.title)}</h3>
-              <p class="work-meta">${escapeHtml(project.role)}</p>
+              <p class="work-meta">${escapeHtml(localized(project.role))}</p>
             </div>
           </button>
         </li>
@@ -79,6 +80,8 @@ function setYear() {
 }
 
 initTheme();
+initLocale();
+onLocaleChange(() => renderProjects());
 renderProjects();
 setYear();
 const panelNav = initPanelNav();

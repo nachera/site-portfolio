@@ -379,5 +379,7 @@ export function initWorksCarousel() {
   };
   window.addEventListener('resize', onResize);
 
+  document.addEventListener('portfolio:locale', () => refresh());
+
   refresh();
 }
