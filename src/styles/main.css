@@ -973,10 +973,10 @@ a {
   font: inherit;
   cursor: pointer;
   font-weight: 500;
-  min-width: 170px;
+  min-width: 190px;
   transition: all 0.2s ease-in-out;
   letter-spacing: 0.4px;
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .btn-small {
