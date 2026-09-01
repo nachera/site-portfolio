@@ -312,14 +312,11 @@ function shouldIgnoreGesture() {
 }
 
 /**
- * Evita que el snap compita con modal, about, carousel horizontal, etc.
+ * Evita que el snap compita con modal, carousel horizontal, etc.
  */
 function shouldIgnorePanelGesture(self) {
   if (shouldIgnoreGesture()) return true;
   if (document.documentElement.classList.contains('modal-open')) return true;
-  if (document.querySelector('[data-hero]')?.classList.contains('is-about-open')) {
-    return true;
-  }
 
   const carousel = document.querySelector('[data-works-carousel]');
   if (carousel?.classList.contains('is-dragging')) return true;

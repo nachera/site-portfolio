@@ -1,7 +1,6 @@
 import { projects } from './data/projects.js';
 import { initLocale, localized, onLocaleChange } from './i18n/index.js';
 import { initGhostButtonSpotlight } from './js/ghost-button.js';
-import { initAboutToggle } from './js/about.js';
 import { initAnimations } from './js/animations.js';
 import { initPanelNav } from './js/panels.js';
 import { initProjectModal } from './js/project-modal.js';
@@ -87,6 +86,5 @@ setYear();
 const panelNav = initPanelNav();
 initWorksCarousel();
 initProjectModal({ projects, panelNav });
-initAboutToggle();
 initGhostButtonSpotlight();
 initAnimations();
