@@ -56,6 +56,14 @@ function renderProjects() {
     .join('');
 }
 
+function updateProjectRoles() {
+  document.querySelectorAll('[data-work-item]').forEach((card) => {
+    const project = projects.find((p) => p.id === card.dataset.projectId);
+    const meta = card.querySelector('.work-meta');
+    if (project && meta) meta.textContent = localized(project.role);
+  });
+}
+
 function toneFromId(id) {
   const n = Number(String(id).replace(/\D/g, '')) || 1;
   return String(((n - 1) % 4) + 1);
@@ -80,7 +88,7 @@ function setYear() {
 
 initTheme();
 initLocale();
-onLocaleChange(() => renderProjects());
+onLocaleChange(() => updateProjectRoles());
 renderProjects();
 setYear();
 const panelNav = initPanelNav();

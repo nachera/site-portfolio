@@ -22,6 +22,17 @@ function waitStableLayout() {
   });
 }
 
+/** Prefetch gallery URLs so slide changes don't flash empty frames. */
+function preloadGallery(urls) {
+  if (!Array.isArray(urls)) return;
+  urls.forEach((src) => {
+    if (!src) return;
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = src;
+  });
+}
+
 function measureRectInStage(rect, stageRect) {
   return {
     width: rect.width,
@@ -928,6 +939,8 @@ export function initProjectModal({ projects, panelNav } = {}) {
       Math.max(0, images.length - 1)
     );
 
+    preloadGallery(images);
+
     slidesRoot.replaceChildren();
     images.forEach((src, i) => {
       const slide = document.createElement('div');
@@ -944,8 +957,9 @@ export function initProjectModal({ projects, panelNav } = {}) {
         view: viewLabel,
         index: i + 1,
       });
-      img.loading = i === initial ? 'eager' : 'lazy';
+      img.loading = 'eager';
       img.decoding = 'async';
+      if (i === initial) img.fetchPriority = 'high';
       slide.appendChild(img);
       slidesRoot.appendChild(slide);
     });
