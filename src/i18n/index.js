@@ -97,19 +97,19 @@ function syncLangThumb({ instant = true } = {}) {
   const activeBtn = root.querySelector('.lang-switch__btn.is-active');
   if (!activeBtn) return;
 
-  const pad = parseFloat(getComputedStyle(root).paddingLeft) || 0;
-  const x = activeBtn.offsetLeft - pad;
+  const pad = parseFloat(getComputedStyle(root).paddingTop) || 0;
+  const y = activeBtn.offsetTop - pad;
 
   if (instant || reducedMotionMq.matches) {
     const prev = thumb.style.transition;
     thumb.style.transition = 'none';
-    thumb.style.transform = `translateX(${x}px)`;
+    thumb.style.transform = `translateY(${y}px)`;
     void thumb.offsetWidth;
     thumb.style.transition = prev;
     return;
   }
 
-  thumb.style.transform = `translateX(${x}px)`;
+  thumb.style.transform = `translateY(${y}px)`;
 }
 
 function syncLangSwitch({ instant = true } = {}) {

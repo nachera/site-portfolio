@@ -27,6 +27,12 @@
         if (loc === 'en' || loc === 'es') {
           document.documentElement.lang = loc;
         }
+        document.documentElement.classList.add('is-booting');
+        // Failsafe: never leave the page blank if the app bundle fails to boot
+        setTimeout(function () {
+          document.documentElement.classList.remove('is-booting');
+          document.documentElement.classList.add('is-ready');
+        }, 2800);
       } catch (e) { }
     })();
   </script>
@@ -49,7 +55,13 @@
 
   <a class="skip-link" href="#trabajos" data-i18n="skipLink">Saltar al contenido</a>
 
-  <div class="site-controls">
+  <div class="site-controls site-reveal">
+    <div class="lang-switch" data-lang-switch role="group" aria-label="Idioma del sitio">
+      <span class="lang-switch__thumb" data-lang-thumb aria-hidden="true"></span>
+      <button type="button" class="lang-switch__btn is-active" data-locale="es" aria-pressed="true">ES</button>
+      <button type="button" class="lang-switch__btn" data-locale="en" aria-pressed="false">EN</button>
+    </div>
+
     <button type="button" class="theme-toggle" data-theme-toggle hidden aria-pressed="false"
       aria-label="Cambiar a tema oscuro">
       <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -63,15 +75,9 @@
         <path d="M21 14.5A8.5 8.5 0 1 1 9.5 3a7 7 0 0 0 11.5 11.5z" />
       </svg>
     </button>
-
-    <div class="lang-switch" data-lang-switch role="group" aria-label="Idioma del sitio">
-      <span class="lang-switch__thumb" data-lang-thumb aria-hidden="true"></span>
-      <button type="button" class="lang-switch__btn is-active" data-locale="es" aria-pressed="true">ES</button>
-      <button type="button" class="lang-switch__btn" data-locale="en" aria-pressed="false">EN</button>
-    </div>
   </div>
 
-  <main id="top">
+  <main id="top" class="site-reveal">
     <!-- 1 / 2 — Hero -->
     <section id="inicio" class="panel hero" data-hero aria-labelledby="hero-title">
       <div class="panel-inner" data-hero-inner>
@@ -82,7 +88,7 @@
           </h1>
         </div>
 
-        <div class="hero-about" id="hero-about" data-hero-about>
+        <div class="hero-about" id="hero-about" data-hero-about data-animate="hero">
           <div class="hero-copy-container">
             <div class="hero-about__profile">
               <div class="hero-about__photo">
@@ -165,7 +171,14 @@
             <h2 id="works-title" data-works-title data-i18n="works.headline">UX/UI + Frontend</h2>
           </div>
 
-          <a class="btn btn-ghost btn-small" href="#inicio" data-i18n="works.back">Volver</a>
+          <a class="btn btn-primary btn-small" href="#inicio" data-works-back>
+            <span data-i18n="works.back">Volver</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none"
+              aria-hidden="true">
+              <path d="M14 9.16667L10 5L6 9.16667M10 5V15" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
         </div>
         <div class="works-carousel" data-works-carousel>
           <div class="works-carousel__viewport" data-works-viewport>
