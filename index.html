@@ -24,9 +24,15 @@
         }
         document.documentElement.setAttribute('data-theme', theme);
         var loc = localStorage.getItem('portfolio-locale');
-        if (loc === 'en' || loc === 'es') {
-          document.documentElement.lang = loc;
+        if (loc !== 'en' && loc !== 'es') {
+          var langs = navigator.languages && navigator.languages.length
+            ? navigator.languages
+            : [navigator.language];
+          loc = langs.some(function (l) {
+            return String(l).toLowerCase().indexOf('en') === 0;
+          }) ? 'en' : 'es';
         }
+        document.documentElement.lang = loc;
         document.documentElement.classList.add('is-booting');
         // Failsafe: never leave the page blank if the app bundle fails to boot
         setTimeout(function () {
@@ -38,7 +44,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="/src/styles/main.css" />
 </head>
 
@@ -90,7 +97,7 @@
           <div class="hero-copy-container">
             <div class="hero-about__profile">
               <div class="hero-about__photo">
-                <img src="/profile.webp" alt="Ignacio Correa" width="200" height="200" loading="lazy"
+                <img src="/profile-11.webp" alt="Ignacio Correa" width="200" height="200" loading="lazy"
                   decoding="async" />
               </div>
             </div>

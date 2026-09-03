@@ -11,6 +11,18 @@ const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let currentLocale = DEFAULT_LOCALE;
 
+function localeFromBrowser() {
+  try {
+    const langs = navigator.languages?.length
+      ? navigator.languages
+      : [navigator.language];
+    const isEn = langs.some((l) => String(l).toLowerCase().startsWith('en'));
+    return isEn ? 'en' : DEFAULT_LOCALE;
+  } catch {
+    return DEFAULT_LOCALE;
+  }
+}
+
 function readStoredLocale() {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
@@ -18,7 +30,7 @@ function readStoredLocale() {
   } catch {
     /* ignore */
   }
-  return DEFAULT_LOCALE;
+  return localeFromBrowser();
 }
 
 function getByPath(obj, path) {
