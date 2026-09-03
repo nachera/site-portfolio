@@ -84,7 +84,7 @@ export const projects = [
       '/projects/img/matter/matter-mobile-4.webp',
       '/projects/img/matter/matter-mobile-5.webp',
     ],
-    modalGradient: 'radial-gradient(rgb(255 255 255), rgb(237 207 91))',
+    modalGradient: 'radial-gradient(rgb(201 246 255), rgb(63 83 90))',
     summary: {
       es: 'En 2024 me incorporé al proyecto de **Matter Surfaces**, empresa especializada en la fabricación de alfombras y tapizados, como parte del equipo de **Awalabs**. \n El e- commerce ya contaba con varios años de desarrollo y requería una actualización tanto visual como funcional. \n Comencé trabajando en el **rediseño de distintas áreas de la plataforma**, mejorando su apariencia, estructura y experiencia de usuario. \n Durante 2025 realizamos una migración completa a una nueva versión de SuiteCommerce. En esta etapa nos enfocamos especialmente en **responsive design, performance y usabilidad**. \n Mi participación abarcó desde la **concepción y diseño de interfaces hasta su implementación en frontend**, trabajando con tecnologías como **Handlebars, Sass y Backbone.js**.',
       en: 'In 2024 I joined the **Matter Surfaces** project—a company specializing in carpets and upholstery—as part of the **Awalabs** team. \n The e-commerce site had several years of development behind it and needed both visual and functional updates. \n I began by **redesigning key areas of the platform**, improving appearance, structure, and user experience. \n In 2025 we completed a full migration to a new SuiteCommerce version, with a focus on **responsive design, performance, and usability**. \n My work ranged from **interface design to frontend implementation**, using **Handlebars, Sass, and Backbone.js**.',
@@ -109,7 +109,7 @@ export const projects = [
       '/projects/img/applejack/applejack-mobile-3.webp',
       '/projects/img/applejack/applejack-mobile-4.webp',
     ],
-    modalGradient: 'radial-gradient(rgb(171 255 254), rgb(20 131 130))',
+    modalGradient: 'radial-gradient(rgb(255 240 206), rgb(226 189 0))',
     summary: {
       es: 'Como parte del equipo de **Awalabs**, participé durante varios años en la evolución del e-commerce de **Applejack**, una empresa estadounidense especializada en la venta de bebidas alcohólicas. \n La plataforma, desarrollada sobre **NetSuite / SuiteCommerce**, tenía una extensa trayectoria y requería mejoras y actualizaciones continuas. A lo largo del proyecto participé en diferentes **rediseños, mejoras visuales y desarrollo de nuevas secciones y funcionalidades**. \n Mi trabajo incluyó la creación de mockups en Figma, adaptación de diseños proporcionados por el cliente y su posterior implementación frontend. \n Fue un proyecto de largo plazo que me permitió trabajar de manera integral en diferentes etapas del producto, combinando **diseño de interfaces, UX/UI y desarrollo frontend**.',
       en: 'As part of the **Awalabs** team, I spent several years evolving the **Applejack** e-commerce site—a US retailer specializing in alcoholic beverages. \n Built on **NetSuite / SuiteCommerce**, the platform had a long history and required ongoing improvements and updates. I contributed to multiple **redesigns, visual enhancements, and new sections and features**. \n My work included Figma mockups, adapting client-provided designs, and frontend implementation. \n It was a long-term project that let me work across product stages, combining **interface design, UX/UI, and frontend development**.',
@@ -134,7 +134,7 @@ export const projects = [
       '/projects/img/artemisa/artemisa-mobile-3.webp',
       '/projects/img/artemisa/artemisa-mobile-4.webp',
     ],
-    modalGradient: 'radial-gradient(rgb(242 255 252), rgb(125 210 203))',
+    modalGradient: 'radial-gradient(rgb(183 255 254), rgb(0 166 152))',
     summary: {
       es: 'Artemisa es un residencial para adultos mayores para el cual desarrollé de manera independiente el **rediseño y desarrollo completo de su sitio web institucional**. \n El desafío principal fue modernizar una web existente y construir una identidad que transmitiera calidez, confianza y una sensación de cuidado, a través de una **interfaz limpia, liviana y visualmente equilibrada**. \n Como punto de partida, realicé el **diseño en Figma**, desarrollando posteriormente un **prototipo interactivo** para presentar la propuesta al cliente y realizar los ajustes necesarios a partir de su feedback. Una vez aprobada la propuesta, llevé adelante la **implementación completa del sitio**, con especial foco en **responsive design**, asegurando una experiencia consistente en diferentes dispositivos',
       en: '**Artemisa** is a senior living residence for which I independently **redesigned and fully developed the institutional website**. \n The main challenge was modernizing an existing site and building an identity that conveyed warmth, trust, and care through a **clean, light, and visually balanced interface**. \n I started with **Figma design**, then built an **interactive prototype** to present the proposal to the client and iterate based on feedback. Once approved, I handled **full site implementation** with a strong focus on **responsive design**, ensuring a consistent experience across devices.',

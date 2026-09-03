@@ -888,7 +888,40 @@ a {
   }
 
   .hero-copy-container {
-    gap: 1.3rem;
+    gap: 1.1rem !important;
+  }
+
+  .hero .panel-inner {
+    gap: clamp(1rem, 1.8vh, 2.5rem);
+  }
+
+  .panel-inner {
+    padding: 0 10px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1rem, 1.05rem + 3.3vw, 7.5rem) !important;
+  }
+
+  .hero-about__actions {
+    margin-top: clamp(0.65rem, 2vh, 2.5rem) !important;
+  }
+
+  .btn-primary {
+    padding: 0.8rem 1.0rem !important;
+    font-size: 14px !important;
+    min-width: 150px !important;
+  }
+
+  .hero-brand {
+    font-size: clamp(1.02rem, 2.25vh, 1.445rem) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-about__photo {
+    width: 100px;
+    height: 100px;
   }
 }
 
