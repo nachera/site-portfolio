@@ -1,7 +1,26 @@
 /* =============================================================================
-   Design tokens — escalas + semánticos (light default / dark via data-theme)
-   Tipografía: pendiente (Fase 1)
+   Web Fonts — self-hosted (WOFF2)
    ============================================================================= */
+
+/* figtree-regular - latin */
+@font-face {
+  font-display: swap;
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/fonts/figtree-v9-latin-regular.woff2') format('woff2');
+}
+
+/* figtree-500 - latin */
+@font-face {
+  font-display: swap;
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 500;
+  src: url('/fonts/figtree-v9-latin-500.woff2') format('woff2');
+}
+
+
 
 :root {
   /* --- Neutral (grises) --- */
@@ -779,7 +798,7 @@ a {
 }
 
 [data-theme="dark"] .project-modal__panel {
-  box-shadow: 0 0 14px 0px color-mix(in srgb, #ffffff91 22%, transparent);
+  box-shadow: 0 0 10px 0px color-mix(in srgb, #ffffff91 18%, transparent);
 }
 
 /* --- Full-viewport panels (Hero · Trabajos) --- */
@@ -913,6 +932,13 @@ a {
     min-width: 150px !important;
   }
 
+  .btn-small {
+    min-width: auto !important;
+    padding: 10px 14px !important;
+    font-size: 14px !important;
+    gap: 0.20rem !important;
+  }
+
   .hero-brand {
     font-size: clamp(1.02rem, 2.25vh, 1.445rem) !important;
   }
@@ -985,7 +1011,7 @@ a {
 }
 
 .hero-about__copy strong {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .hero-about__actions {
@@ -1561,7 +1587,7 @@ a {
     transition:
       background-color 0.22s linear,
       box-shadow 0.22s ease-in,
-      transform 0.22s linear;
+      transform 0.22s ease-in-out;
   }
 }
 
@@ -2292,7 +2318,7 @@ html.modal-open {
 }
 
 .project-modal__summary strong {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .project-modal__viewport {
