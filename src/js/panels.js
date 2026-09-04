@@ -34,7 +34,7 @@ function shouldUseNativeScroll() {
 }
 
 const DURATION = 0.95;
-const EASE = 'power2.Out';
+const EASE = 'power1.inOut';
 
 /**
  * Navegación por paneles full-viewport:

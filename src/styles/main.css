@@ -280,10 +280,11 @@ body {
 }
 
 /* --- Fondo unificado: morph CSS por data-scene (0 hero / 1 works)
-   Timing alineado con panels.js: DURATION 0.95 + power3.inOut */
+   Timing alineado con panels.js: DURATION 0.95 + power1.inOut */
 .site-atmosphere {
-  --atm-duration: 1s;
-  --atm-ease: cubic-bezier(0.37, 0, 0.63, 1);
+  --atm-duration: 0.95s;
+  /* ≈ GSAP power1.inOut */
+  --atm-ease: cubic-bezier(0.45, 0.05, 0.55, 0.95);
   position: fixed;
   inset: 0;
   z-index: 0;
@@ -1077,10 +1078,6 @@ a {
   stroke: var(--fg) !important;
 }
 
-.hero-about__action span {
-  display: none;
-}
-
 
 .hero-about__action:hover,
 .hero-about__action:focus-visible {
@@ -1106,15 +1103,7 @@ a {
   }
 
   .hero-about__action {
-    padding: 0.4rem 0.75rem;
-  }
-
-  .hero-about__action span {
-    display: inline;
-    display: inline;
-    font-size: 14px;
-    transform: translateY(1px);
-    padding-left: 6px;
+    padding: 0.46rem 0.46rem;
   }
 
   .hero-about__action-wrap.has-tooltip::before,

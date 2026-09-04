@@ -99,7 +99,7 @@ export function initWorksReveal() {
     Boolean(document.querySelector('.works-carousel.is-carousel'));
 
   const HEADER_FROM_Y = -22;
-  const BACK_FROM_Y = 28;
+  const BACK_FROM_Y = 18;
   const ENTER_DELAY = 0.38;
   const TRAVEL = 72;
   const CARD_DURATION = 0.88;
@@ -109,6 +109,7 @@ export function initWorksReveal() {
   const HEADER_AFTER_CARDS_START = 0.52;
   /** Match panels.js scroll duration so leave reverse is visible in-flight */
   const PANEL_SCROLL_DURATION = 0.95;
+  const REVEAL_EASE = 'power1.out';
 
   const headerParts = () => [headerTitle, backBtn].filter(Boolean);
 
@@ -214,7 +215,7 @@ export function initWorksReveal() {
     const carousel = isCarouselLayout();
     const tl = gsap.timeline({
       paused: true,
-      defaults: { ease: 'power3.out' },
+      defaults: { ease: REVEAL_EASE },
       onComplete() {
         setReady(true);
       },
@@ -283,6 +284,7 @@ export function initWorksReveal() {
           y: 0,
           duration: HEADER_DURATION,
           immediateRender: false,
+          ease: REVEAL_EASE,
         },
         headerAt
       );
