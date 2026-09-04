@@ -12,7 +12,7 @@ export default {
     en: 'English',
   },
   hero: {
-    headline: 'UX/UI + Frontend',
+    headline: 'Ignacio Correa',
     ctaProjects: 'Ver proyectos',
     aboutBody: {
       p1: 'Apasionado por el diseño y el desarrollo web, trabajo como <strong>UX/UI Designer</strong> y <strong>Web Developer</strong> desde hace más de 10 años, combinando diseño de interfaces y desarrollo frontend para crear experiencias digitales modernas, funcionales y responsivas.',
@@ -26,7 +26,7 @@ export default {
     locationCountry: 'Uruguay',
   },
   works: {
-    headline: 'UX/UI + Frontend',
+    headline: 'Ignacio Correa',
     back: 'Volver',
     prevProject: 'Proyecto anterior',
     nextProject: 'Proyecto siguiente',

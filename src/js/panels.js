@@ -7,13 +7,39 @@ gsap.registerPlugin(Observer, ScrollToPlugin);
 
 const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+/** Histéresis: evita flip native↔snap al maximizar (el alto cruza el umbral varias veces). */
+const SHORT_ENTER_MAX = 880;
+const SHORT_EXIT_MIN = 940;
+const MODE_DEBOUNCE_MS = 160;
+
+let shortDesktopActive =
+  window.innerWidth >= 768 && window.innerHeight <= SHORT_ENTER_MAX;
+
+function isShortDesktop() {
+  if (window.innerWidth < 768) {
+    shortDesktopActive = false;
+    return false;
+  }
+  const h = window.innerHeight;
+  if (shortDesktopActive) {
+    if (h >= SHORT_EXIT_MIN) shortDesktopActive = false;
+  } else if (h <= SHORT_ENTER_MAX) {
+    shortDesktopActive = true;
+  }
+  return shortDesktopActive;
+}
+
+function shouldUseNativeScroll() {
+  return reducedMotionMq.matches || isShortDesktop();
+}
+
 const DURATION = 0.95;
-const EASE = 'power3.inOut';
+const EASE = 'power2.Out';
 
 /**
  * Navegación por paneles full-viewport:
  * - Panel snap: wheel / touch / teclado → un gesto cambia de sección (sin scrollbar)
- * - prefers-reduced-motion: scroll nativo de página
+ * - prefers-reduced-motion o desktop bajo (histéresis ~880–940px): scroll nativo + barra
  */
 export function initPanelNav() {
   const panels = gsap.utils.toArray('.panel');
@@ -22,13 +48,19 @@ export function initPanelNav() {
   const worksReveal = initWorksReveal();
 
   let api = null;
-  let cleanup = () => {};
+  let cleanup = () => { };
+  let currentMode = null;
+  let modeTimer = null;
 
   const applyMode = () => {
+    const next = shouldUseNativeScroll() ? 'native' : 'snap';
+    if (next === currentMode) return;
+
     cleanup();
     document.documentElement.classList.remove('panel-snap');
+    currentMode = next;
 
-    if (reducedMotionMq.matches) {
+    if (next === 'native') {
       const native = setupNativeScroll(panels, worksReveal);
       api = native.api;
       cleanup = native.cleanup;
@@ -39,8 +71,14 @@ export function initPanelNav() {
     }
   };
 
+  const scheduleApplyMode = () => {
+    clearTimeout(modeTimer);
+    modeTimer = setTimeout(applyMode, MODE_DEBOUNCE_MS);
+  };
+
   applyMode();
   reducedMotionMq.addEventListener('change', applyMode);
+  window.addEventListener('resize', scheduleApplyMode);
 
   return {
     goTo: (i, opts) => api?.goTo(i, opts),
@@ -50,7 +88,7 @@ export function initPanelNav() {
   };
 }
 
-/** Scroll nativo (prefers-reduced-motion) */
+/** Scroll nativo (reduced-motion o desktop con viewport bajo) */
 function setupNativeScroll(panels, worksReveal) {
   let lastIndex = nearestIndex(panels);
 
@@ -93,8 +131,8 @@ function setupNativeScroll(panels, worksReveal) {
         panel?.scrollIntoView({ behavior: 'smooth' });
       },
       getIndex: () => nearestIndex(panels),
-      lock: () => {},
-      unlock: () => {},
+      lock: () => { },
+      unlock: () => { },
     },
     cleanup: () => {
       window.removeEventListener('scroll', syncScene);
@@ -103,12 +141,17 @@ function setupNativeScroll(panels, worksReveal) {
   };
 }
 
-/** Panel snap (desktop + mobile) */
+/** Panel snap (desktop alto + mobile) */
 function setupPanelSnap(panels, worksReveal) {
   document.documentElement.classList.add('panel-snap');
 
-  let index = resolveHash(panels, window.location.hash);
-  if (index < 0) index = 0;
+  const hashIndex = resolveHash(panels, window.location.hash);
+  let index =
+    window.scrollY > window.innerHeight * 0.25
+      ? nearestIndex(panels)
+      : hashIndex >= 0
+        ? hashIndex
+        : 0;
   let animating = false;
   let locked = false;
 

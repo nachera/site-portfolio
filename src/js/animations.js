@@ -4,7 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mobileRevealMq = window.matchMedia('(max-width: 767px)');
 
 export function initAnimations() {
   runPageIntro();
@@ -15,8 +14,8 @@ export function initAnimations() {
     gsap.from(el, {
       y: 40,
       opacity: 0,
-      duration: 0.9,
-      ease: 'power3.out',
+      duration: 0.95,
+      ease: 'power2.out',
       scrollTrigger: {
         trigger: el,
         start: 'top 85%',
@@ -150,20 +149,6 @@ export function initWorksReveal() {
     }
   };
 
-  const keepWorksVisible = () => {
-    const cards = getCards();
-    const clones = getClones();
-    killLooseHeaderTweens();
-    gsap.killTweensOf([...cards, ...clones].filter(Boolean));
-
-    gsap.set(cards, { autoAlpha: 1, y: 0, clearProps: 'transform' });
-    if (clones.length) gsap.set(clones, { autoAlpha: 1, y: 0 });
-    cards.forEach((card) => card.classList.add('ready'));
-    if (header) gsap.set(header, { autoAlpha: 1, y: 0 });
-    if (headerTitle) gsap.set(headerTitle, { autoAlpha: 1, y: 0 });
-    if (backBtn) gsap.set(backBtn, { autoAlpha: 1, y: 0 });
-  };
-
   const applyInstant = (shouldShow) => {
     const cards = getCards();
     const clones = getClones();
@@ -196,7 +181,7 @@ export function initWorksReveal() {
 
   const cards = getCards();
   if (!cards.length) {
-    return { sync() {} };
+    return { sync() { } };
   }
 
   const syncClonesFromCards = () => {
@@ -213,63 +198,9 @@ export function initWorksReveal() {
     cards.forEach((card) => card.classList.toggle('ready', on));
   };
 
-  /** Mobile-only header chrome (no full reveal timeline). */
-  const showHeader = ({ instant = false } = {}) => {
-    const carousel = isCarouselLayout();
-    killLooseHeaderTweens();
-
-    if (carousel && headerTitle && backBtn) {
-      if (instant) {
-        setHeaderVisible(true, { carousel: true });
-        return;
-      }
-      gsap.fromTo(
-        headerTitle,
-        { autoAlpha: 0, y: HEADER_FROM_Y },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: HEADER_DURATION,
-          ease: 'power3.out',
-          overwrite: 'auto',
-        }
-      );
-      gsap.fromTo(
-        backBtn,
-        { autoAlpha: 0, y: BACK_FROM_Y },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: HEADER_DURATION,
-          ease: 'power3.out',
-          overwrite: 'auto',
-        }
-      );
-      return;
-    }
-
-    if (!header) return;
-    if (headerTitle) gsap.set(headerTitle, { clearProps: 'opacity,visibility,transform' });
-    if (backBtn) gsap.set(backBtn, { clearProps: 'opacity,visibility,transform' });
-    if (instant) {
-      gsap.set(header, { autoAlpha: 1, y: 0 });
-      return;
-    }
-    gsap.fromTo(
-      header,
-      { autoAlpha: 0, y: HEADER_FROM_Y },
-      {
-        autoAlpha: 1,
-        y: 0,
-        duration: HEADER_DURATION,
-        ease: 'power3.out',
-        overwrite: 'auto',
-      }
-    );
-  };
-
   let revealTl = null;
   let revealTravelY = TRAVEL;
+  let revealWasCarousel = false;
   let visible = false;
 
   const killRevealTl = () => {
@@ -293,6 +224,9 @@ export function initWorksReveal() {
     });
 
     // fromTo so reverse always has explicit endpoints (not lazy-recorded `to` starts)
+    // Mobile carousel: less stagger so the peek doesn't "pop" card-by-card
+    const cardStagger = carousel ? CARD_STAGGER * 0.45 : CARD_STAGGER;
+
     tl.fromTo(
       cards,
       { autoAlpha: 0, y: travelY },
@@ -301,7 +235,7 @@ export function initWorksReveal() {
         y: 0,
         duration: CARD_DURATION,
         stagger: {
-          each: CARD_STAGGER,
+          each: cardStagger,
           from: 'start',
           onComplete() {
             this.targets()[0]?.classList.add('ready');
@@ -372,9 +306,13 @@ export function initWorksReveal() {
   };
 
   const ensureRevealTimeline = (travelY) => {
-    if (revealTl && revealTravelY === travelY) return revealTl;
+    const carousel = isCarouselLayout();
+    if (revealTl && revealTravelY === travelY && revealWasCarousel === carousel) {
+      return revealTl;
+    }
     killRevealTl();
     revealTravelY = travelY;
+    revealWasCarousel = carousel;
     gsap.set(cards, { autoAlpha: 0, y: travelY, force3D: true });
     syncClonesFromCards();
     setHeaderVisible(false);
@@ -387,6 +325,7 @@ export function initWorksReveal() {
   const seatRevealTimeline = (travelY = TRAVEL) => {
     killRevealTl();
     revealTravelY = travelY;
+    revealWasCarousel = isCarouselLayout();
     revealTl = buildRevealTimeline(travelY);
     revealTl.progress(1).pause();
     setReady(true);
@@ -395,16 +334,12 @@ export function initWorksReveal() {
 
   gsap.set(cards, { autoAlpha: 0, y: TRAVEL, force3D: true });
   syncClonesFromCards();
-  setHeaderVisible(false, { carousel: false });
+  setHeaderVisible(false, { carousel: isCarouselLayout() });
   if (headerTitle && backBtn) {
     gsap.set(headerTitle, { autoAlpha: 0, y: HEADER_FROM_Y });
     gsap.set(backBtn, { autoAlpha: 0, y: BACK_FROM_Y });
   }
   setReady(false);
-
-  if (mobileRevealMq.matches) {
-    keepWorksVisible();
-  }
 
   return {
     /**
@@ -418,20 +353,25 @@ export function initWorksReveal() {
 
       const shouldShow = panelIndex === worksIndex;
 
-      if (mobileRevealMq.matches) {
-        killRevealTl();
-        keepWorksVisible();
-        if (shouldShow && !visible && !instant) {
-          setHeaderVisible(false);
-          showHeader();
-        }
-        visible = shouldShow;
-        return;
-      }
-
       if (shouldShow === visible && !instant) return;
 
       if (instant) {
+        // Mode switch / resize: no rebuild si el estado visual ya coincide
+        if (shouldShow === visible) {
+          if (
+            shouldShow &&
+            revealTl &&
+            !revealTl.isActive() &&
+            revealTl.progress() === 1
+          ) {
+            setReady(true);
+            return;
+          }
+          if (!shouldShow && (!revealTl || revealTl.progress() === 0)) {
+            return;
+          }
+        }
+
         visible = shouldShow;
         if (shouldShow) {
           // Cold start on #trabajos: show final state + timeline ready to reverse
@@ -454,12 +394,16 @@ export function initWorksReveal() {
         setReady(false);
 
         // Same direction timeline still running/reversed → resume forward
-        if (revealTl && revealTravelY === travelY) {
+        if (
+          revealTl &&
+          revealTravelY === travelY &&
+          revealWasCarousel === isCarouselLayout()
+        ) {
           revealTl.timeScale(1).reversed(false).play();
           return;
         }
 
-        // Direction changed or first enter → rebuild at hidden state, then play
+        // Direction changed, layout changed, or first enter → rebuild, then play
         ensureRevealTimeline(travelY).timeScale(1).play();
         return;
       }

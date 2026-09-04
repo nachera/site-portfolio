@@ -198,7 +198,12 @@ export function initWorksCarousel() {
       li.style.flex = '';
       li.style.width = '';
     });
+    gsap.killTweensOf(list);
     gsap.set(list, { clearProps: 'x,transform' });
+
+    const cards = list.querySelectorAll('[data-work-item]');
+    gsap.killTweensOf(cards);
+    gsap.set(cards, { clearProps: 'transform,opacity,visibility' });
   };
 
   const syncCloneVisibility = () => {

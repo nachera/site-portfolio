@@ -21,7 +21,7 @@ function renderProjects() {
           ? project.galleryMobile[0]
           : null;
       const thumbDesktop = project.cover
-        ? `<img class="work-card__thumb work-card__thumb--desktop" src="${escapeAttr(project.cover)}" alt="" loading="lazy" decoding="async" />`
+        ? `<img class="work-card__thumb work-card__thumb--desktop" src="${escapeAttr(project.cover)}" alt="" loading="eager" decoding="async" />`
         : '';
       const thumbMobile = coverMobile
         ? `<img class="work-card__thumb work-card__thumb--mobile" src="${escapeAttr(coverMobile)}" alt="" loading="lazy" decoding="async" />`
@@ -92,7 +92,47 @@ onLocaleChange(() => updateProjectRoles());
 renderProjects();
 setYear();
 initWorksCarousel();
+initDesktopLayoutReload();
 const panelNav = initPanelNav();
 initProjectModal({ projects, panelNav });
 initGhostButtonSpotlight();
 initAnimations();
+
+/**
+ * Al volver de mobile (carousel) a desktop, el reveal GSAP de works puede
+ * quedar inconsistente. Reload limpio preserva hash + localStorage (theme/lang).
+ * Espera a que el carousel haga disable (~80ms) antes de recargar.
+ */
+function initDesktopLayoutReload() {
+  const desktopMq = window.matchMedia('(min-width: 768px)');
+  let wasDesktop = desktopMq.matches;
+  let timer = null;
+
+  const reloadFromMobile = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      window.location.reload();
+    }, 120);
+  };
+
+  desktopMq.addEventListener('change', () => {
+    const nowDesktop = desktopMq.matches;
+    if (nowDesktop && !wasDesktop) reloadFromMobile();
+    wasDesktop = nowDesktop;
+  });
+
+  // Backup: algunos device-toolbars no disparan matchMedia de forma fiable
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const nowDesktop = window.innerWidth >= 768;
+      if (nowDesktop && !wasDesktop) {
+        wasDesktop = true;
+        reloadFromMobile();
+      } else {
+        wasDesktop = nowDesktop;
+      }
+    }, 100);
+  });
+}
