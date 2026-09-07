@@ -33,8 +33,14 @@ function shouldUseNativeScroll() {
   return reducedMotionMq.matches || isShortDesktop();
 }
 
-const DURATION = 0.95;
+const DURATION_DESKTOP = 0.95;
+const DURATION_MOBILE = 0.8;
 const EASE = 'ease.inOut';
+const mobilePanelMq = window.matchMedia('(max-width: 767px)');
+
+function panelDuration() {
+  return mobilePanelMq.matches ? DURATION_MOBILE : DURATION_DESKTOP;
+}
 
 /**
  * Navegación por paneles full-viewport:
@@ -181,7 +187,7 @@ function setupPanelSnap(panels, worksReveal) {
     }
 
     gsap.to(window, {
-      duration: DURATION,
+      duration: panelDuration(),
       ease: EASE,
       scrollTo: { y: panels[index], autoKill: false },
       overwrite: 'auto',

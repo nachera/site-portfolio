@@ -220,6 +220,18 @@ export function initWorksCarousel() {
       });
   };
 
+  const clearWorksHeadChrome = () => {
+    /* Desktop GSAP deja transform en .works-head; en mobile eso atrapa
+       al Volver absolute y lo pega encima del título. */
+    const head = document.querySelector('.works-head');
+    const title = document.querySelector('.works-header__title');
+    const back = document.querySelector('[data-works-back]');
+    const targets = [head, title, back].filter(Boolean);
+    if (!targets.length) return;
+    gsap.killTweensOf(targets);
+    gsap.set(targets, { clearProps: 'transform,opacity,visibility' });
+  };
+
   const enable = () => {
     if (active) return;
     buildClones();
@@ -236,6 +248,7 @@ export function initWorksCarousel() {
     applySlideSizes();
     syncCloneVisibility();
     gsap.set(list, { x: xForIndex(trackIndex) });
+    clearWorksHeadChrome();
     warmAllMobileThumbs();
     warmNearbyMobileThumbs();
     syncActiveCard();

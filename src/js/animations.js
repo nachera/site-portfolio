@@ -83,7 +83,7 @@ function runPageIntro() {
  * Header: entra con offset sobre el stagger de cards.
  */
 export function initWorksReveal() {
-  const header = document.querySelector('.works-header');
+  const header = document.querySelector('.works-head') || document.querySelector('.works-header');
   const headerTitle = document.querySelector('.works-header__title');
   const backBtn = document.querySelector('[data-works-back]');
 
@@ -107,7 +107,8 @@ export function initWorksReveal() {
   /** Header arranca antes de que termine el stagger de cards */
   const HEADER_AFTER_CARDS_START = 0.52;
   /** Match panels.js scroll duration so leave reverse is visible in-flight */
-  const PANEL_SCROLL_DURATION = 0.95;
+  const panelScrollDuration = () =>
+    window.matchMedia('(max-width: 767px)').matches ? 0.8 : 0.95;
   const REVEAL_EASE = 'ease.inOut';
   /** false = al salir quedan visibles/quietas; al re-entrar desde inicio se re-animan */
   const ENABLE_WORKS_LEAVE_REVERSE = false;
@@ -437,7 +438,7 @@ export function initWorksReveal() {
       }
 
       const dur = Math.max(revealTl.duration(), 0.01);
-      revealTl.timeScale(dur / PANEL_SCROLL_DURATION).reverse();
+      revealTl.timeScale(dur / panelScrollDuration()).reverse();
     },
   };
 }
