@@ -1220,6 +1220,11 @@ a {
   height: 40px;
 }
 
+.btn-small svg {
+  flex-shrink: 0;
+  display: block;
+}
+
 .btn-small:hover {
   box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
   transform: translateY(-1px);
@@ -1228,10 +1233,12 @@ a {
 [data-theme="dark"] .btn-small {
   border-color: var(--border);
   background-color: color(srgb 0 0 0 / 0.29);
+  color: #e2e2e2;
 }
 
 [data-theme="dark"] .btn-small:hover {
   box-shadow: 0 0 0 3px rgb(255 255 255 / 10%);
+  color: #e2e2e2;
 }
 
 .btn-primary {
@@ -1730,7 +1737,7 @@ a {
   align-items: center;
   margin-bottom: 35px;
   margin-top: -30px;
-  gap: 20px;
+  gap: 10px;
   /* Reserva altura: los hijos se animan con opacity/y sin colapsar el layout */
   min-height: 3.25rem;
 
@@ -1987,7 +1994,6 @@ html.modal-open {
   margin: 0;
   overflow: hidden;
   border-radius: 0.65rem;
-  background: var(--bg);
   box-shadow: 0 24px 64px color-mix(in srgb, var(--neutral-900) 22%, transparent);
   will-change: transform;
   scrollbar-width: none;
@@ -2026,25 +2032,22 @@ html.modal-open {
   padding: 0;
   backdrop-filter: blur(8px);
   border-radius: 999px;
-  background-color: rgb(0 0 0 / 15%);
+  box-shadow: none;
   transition:
-    background-color var(--theme-duration) var(--ease),
+    box-shadow var(--theme-duration) var(--ease),
     border-color var(--theme-duration) var(--ease),
     transform var(--theme-duration) var(--ease);
 }
 
 .project-modal__close svg {
-  width: 1.0rem;
-  height: 1.0rem;
-  opacity: 0.8;
+  width: 1.1rem;
+  height: 1.1rem;
+  opacity: 1;
 }
 
-.project-modal__close svg path {
-  stroke-width: 1px;
-}
 
 .project-modal__close:hover {
-  background: rgb(0 0 0 / 20%);
+  box-shadow: 0 0 5px white;
 }
 
 .project-modal__close:focus-visible {
@@ -2592,7 +2595,7 @@ html.modal-open {
   margin-top: 1.5rem;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1129px) {
   .project-modal {
     --modal-inset: 0;
     padding: 0;
