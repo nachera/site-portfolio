@@ -34,8 +34,8 @@ function shouldUseNativeScroll() {
 }
 
 const DURATION_DESKTOP = 0.95;
-const DURATION_MOBILE = 0.8;
-const EASE = 'ease.inOut';
+const DURATION_MOBILE = 0.7;
+const EASE = 'ease.out';
 const mobilePanelMq = window.matchMedia('(max-width: 767px)');
 
 function panelDuration() {

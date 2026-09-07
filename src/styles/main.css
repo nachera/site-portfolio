@@ -2663,6 +2663,12 @@ html.modal-open {
     min-height: 0;
     padding: 2rem;
   }
+}
+
+@media (max-width: 767px) {
+  .project-modal__body {
+    padding: 1.6rem;
+  }
 
   .project-modal__copy {
     min-height: 0;
@@ -2699,6 +2705,12 @@ html.modal-open {
   .project-modal__slide--mobile img,
   .project-modal__device-swap-img {
     border-width: 4px;
+  }
+}
+
+@media (max-width: 767px) {
+  .project-modal__body {
+    padding: 1.6rem;
   }
 }
 
