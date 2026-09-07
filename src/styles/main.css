@@ -1838,7 +1838,7 @@ a {
 
   .works [data-works-back] {
     position: absolute;
-    top: 15px;
+    top: 20px;
     left: 0;
     right: 0;
     width: fit-content;
@@ -2328,6 +2328,12 @@ html.modal-open {
   padding-right: 0.5rem;
   line-height: normal;
   letter-spacing: -1px;
+}
+
+@media (max-width: 767px) {
+  .project-modal__body h2 {
+    margin: 0 0 0.2rem;
+  }
 }
 
 .project-modal__meta {

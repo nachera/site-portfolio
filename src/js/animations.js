@@ -286,7 +286,7 @@ export function initWorksReveal() {
           y: 0,
           duration: HEADER_DURATION,
           immediateRender: false,
-          ease: REVEAL_EASE,
+          ease: 'none',
         },
         headerAt
       );

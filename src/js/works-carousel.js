@@ -222,14 +222,12 @@ export function initWorksCarousel() {
 
   const clearWorksHeadChrome = () => {
     /* Desktop GSAP deja transform en .works-head; en mobile eso atrapa
-       al Volver absolute y lo pega encima del título. */
+       al Volver absolute. Solo limpiamos transform — no opacity/visibility,
+       para no revelar el botón antes del fade-in de Trabajos. */
     const head = document.querySelector('.works-head');
-    const title = document.querySelector('.works-header__title');
-    const back = document.querySelector('[data-works-back]');
-    const targets = [head, title, back].filter(Boolean);
-    if (!targets.length) return;
-    gsap.killTweensOf(targets);
-    gsap.set(targets, { clearProps: 'transform,opacity,visibility' });
+    if (!head) return;
+    gsap.killTweensOf(head);
+    gsap.set(head, { clearProps: 'transform' });
   };
 
   const enable = () => {
