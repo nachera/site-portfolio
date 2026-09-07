@@ -280,11 +280,10 @@ body {
 }
 
 /* --- Fondo unificado: morph CSS por data-scene (0 hero / 1 works)
-   Timing alineado con panels.js: DURATION 0.95 + power1.inOut */
+   Blobs: linear más lento que el scroll del panel (1s) */
 .site-atmosphere {
-  --atm-duration: 0.95s;
-  /* ≈ GSAP power1.inOut */
-  --atm-ease: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  --atm-duration: 1.4s;
+  --atm-ease: linear;
   position: fixed;
   inset: 0;
   z-index: 0;
@@ -941,7 +940,7 @@ a {
   .btn-small {
     min-width: auto !important;
     padding: 10px 14px !important;
-    font-size: 14px !important;
+    font-size: 0.72rem !important;
     gap: 0.20rem !important;
   }
 
@@ -1229,6 +1228,10 @@ a {
 [data-theme="dark"] .btn-small {
   border-color: var(--border);
   background-color: color(srgb 0 0 0 / 0.29);
+}
+
+[data-theme="dark"] .btn-small:hover {
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 10%);
 }
 
 .btn-primary {
@@ -1529,8 +1532,8 @@ a {
     margin: 0;
     padding: 0;
     border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
-    background: color-mix(in srgb, var(--fg) 4%, transparent);
+    border: 1px solid var(--neutral-300);
+    background: color-mix(in srgb, var(--bg-elevated) 60%, transparent);
     color: var(--fg);
     cursor: pointer;
     transition:
@@ -1546,8 +1549,12 @@ a {
   .works-carousel__btn:hover,
   .works-carousel__btn:focus-visible {
     transform: translateY(-1px);
-    background: color-mix(in srgb, var(--fg) 8%, transparent);
-    border-color: color-mix(in srgb, var(--fg) 24%, transparent);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+  }
+
+  [data-theme="dark"] .works-carousel__btn {
+    border-color: var(--border);
+    background-color: color(srgb 0 0 0 / 0.29);
   }
 
   .works-carousel__btn:focus-visible {
@@ -1747,7 +1754,7 @@ a {
   p {
     margin: 0;
     color: var(--fg);
-    font-size: clamp(1.0rem, 5vw, 1.3rem);
+    font-size: clamp(1.0rem, 5vw, 1.2rem);
     font-weight: 300;
     letter-spacing: -0.02em;
     margin-bottom: -5px;
@@ -1756,12 +1763,12 @@ a {
 
 @media (min-width: 768px) and (max-width: 1920px) {
   .works-header h2 {
-    font-size: 1.9rem;
+    font-size: 1.8rem;
     /* +15% vs mobile 2rem */
   }
 
   .works-header p {
-    margin-bottom: -6px;
+    margin-bottom: -7px;
   }
 }
 

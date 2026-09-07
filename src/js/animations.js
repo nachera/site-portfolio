@@ -99,7 +99,6 @@ export function initWorksReveal() {
     Boolean(document.querySelector('.works-carousel.is-carousel'));
 
   const HEADER_FROM_Y = -22;
-  const BACK_FROM_Y = 18;
   const ENTER_DELAY = 0.38;
   const TRAVEL = 72;
   const CARD_DURATION = 0.88;
@@ -109,7 +108,9 @@ export function initWorksReveal() {
   const HEADER_AFTER_CARDS_START = 0.52;
   /** Match panels.js scroll duration so leave reverse is visible in-flight */
   const PANEL_SCROLL_DURATION = 0.95;
-  const REVEAL_EASE = 'power1.out';
+  const REVEAL_EASE = 'ease.inOut';
+  /** false = al salir quedan visibles/quietas; al re-entrar desde inicio se re-animan */
+  const ENABLE_WORKS_LEAVE_REVERSE = false;
 
   const headerParts = () => [headerTitle, backBtn].filter(Boolean);
 
@@ -125,7 +126,7 @@ export function initWorksReveal() {
       });
       gsap.set(backBtn, {
         autoAlpha: shouldShow ? 1 : 0,
-        y: shouldShow ? 0 : BACK_FROM_Y,
+        y: 0,
       });
       if (header) gsap.set(header, { clearProps: 'opacity,visibility,transform' });
       return;
@@ -145,7 +146,7 @@ export function initWorksReveal() {
     if (backBtn) {
       gsap.set(backBtn, {
         autoAlpha: shouldShow ? 1 : 0,
-        y: shouldShow ? 0 : BACK_FROM_Y,
+        y: 0,
       });
     }
   };
@@ -278,7 +279,7 @@ export function initWorksReveal() {
       );
       tl.fromTo(
         backBtn,
-        { autoAlpha: 0, y: BACK_FROM_Y },
+        { autoAlpha: 0, y: 0 },
         {
           autoAlpha: 1,
           y: 0,
@@ -339,7 +340,7 @@ export function initWorksReveal() {
   setHeaderVisible(false, { carousel: isCarouselLayout() });
   if (headerTitle && backBtn) {
     gsap.set(headerTitle, { autoAlpha: 0, y: HEADER_FROM_Y });
-    gsap.set(backBtn, { autoAlpha: 0, y: BACK_FROM_Y });
+    gsap.set(backBtn, { autoAlpha: 0, y: 0 });
   }
   setReady(false);
 
@@ -410,11 +411,26 @@ export function initWorksReveal() {
         return;
       }
 
-      // Leave: reverse the enter timeline (true mirror, including stagger).
-      // Speed-match panel scroll so the exit stays on-screen during the transition.
+      // Leave
       visible = false;
+
+      if (!ENABLE_WORKS_LEAVE_REVERSE) {
+        // Congelar en estado final visible (sin ocultar); al re-entrar se re-anima.
+        if (revealTl) {
+          revealTl.progress(1).pause();
+        }
+        gsap.set(cards, { autoAlpha: 1, y: 0 });
+        syncClonesFromCards();
+        setHeaderVisible(true);
+        setReady(true);
+        killRevealTl();
+        return;
+      }
+
       setReady(false);
 
+      // Reverse the enter timeline (true mirror, including stagger).
+      // Speed-match panel scroll so the exit stays on-screen during the transition.
       if (!revealTl) {
         // Should be rare after seatRevealTimeline; keep a safe reverse path
         seatRevealTimeline(panelIndex > worksIndex ? -TRAVEL : TRAVEL);
