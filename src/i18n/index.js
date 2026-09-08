@@ -28,7 +28,7 @@ function readStoredLocale() {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (LOCALES.includes(stored)) return stored;
   } catch {
-    /* ignore */
+    
   }
   return localeFromBrowser();
 }
@@ -37,7 +37,7 @@ function getByPath(obj, path) {
   return path.split('.').reduce((acc, key) => acc?.[key], obj);
 }
 
-/** `{host}` placeholders */
+
 export function tf(key, vars = {}) {
   let text = t(key);
   Object.entries(vars).forEach(([name, value]) => {
@@ -153,7 +153,7 @@ export function setLocale(next) {
   try {
     localStorage.setItem(STORAGE_KEY, next);
   } catch {
-    /* ignore */
+    
   }
   notify({ animateLangThumb: true });
 }
@@ -178,7 +178,7 @@ export function initLocale() {
   });
 }
 
-/** Campo bilingüe `{ es, en }` o string legacy */
+
 export function localized(field, locale = currentLocale) {
   if (field == null) return '';
   if (typeof field === 'string') return field;

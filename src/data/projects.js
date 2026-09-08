@@ -1,12 +1,3 @@
-/**
- * Hasta 10 trabajos.
- * cover: null | string (URL imagen card)
- * gallery: [] — carousel desktop del modal (default)
- * galleryMobile: [] — carousel mobile (opcional; si vacío, se oculta el switch)
- * modalGradient: CSS gradient del fondo del carousel (por proyecto)
- * url: null | string — link externo bajo el summary del modal
- * role / summary: string o { es, en }
- */
 const FALLBACK_MODAL_GRADIENT =
   'radial-gradient(rgb(255, 219, 131), rgb(99 77 35))';
 

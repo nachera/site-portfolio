@@ -1,4 +1,3 @@
-/** Textos UI — español (default) */
 export default {
   meta: {
     title: 'Ignacio Correa — UX/UI Designer & Frontend Developer',
@@ -21,7 +20,7 @@ export default {
     },
     cvTooltip: 'Curriculum vitae',
     cvLabel: 'Curriculum vitae',
-    cvHref: '/cv.pdf',
+    cvHref: '/cv-ignacio-correa.pdf',
     locationCity: 'Montevideo,',
     locationCountry: 'Uruguay',
   },

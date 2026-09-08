@@ -1,4 +1,3 @@
-/** Activa el botón de theme y preferencia del sistema / localStorage */
 export const ENABLE_THEME_TOGGLE = true;
 
 const STORAGE_KEY = 'portfolio-theme';

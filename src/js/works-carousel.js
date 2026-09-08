@@ -4,21 +4,18 @@ const MOBILE_MQ = '(max-width: 767px)';
 const SLIDE_RATIO = 0.7;
 const GAP = 24;
 const AXIS_LOCK = 8;
-/** Distancia mínima para cambiar de card (= % del ancho del slide) */
+
 const SWIPE_RATIO = 0.28;
 const SWIPE_MIN_PX = 72;
-/** Flick intencional (px/ms). Más alto = menos sensible */
+
 const FLICK_VELOCITY = 0.85;
-/** El flick solo cuenta si ya hubo un arrastre mínimo */
+
 const FLICK_TRAVEL = 28;
 const CLICK_SUPPRESS = 10;
 const SNAP_DURATION = 0.55;
 const EASE = 'power3.out';
 
-/**
- * Carousel infinito de proyectos (solo mobile).
- * Peek ~15% a cada lado, swipe con eje bloqueado + flechas.
- */
+
 export function initWorksCarousel() {
   const root = document.querySelector('[data-works-carousel]');
   const viewport = document.querySelector('[data-works-viewport]');
@@ -54,7 +51,7 @@ export function initWorksCarousel() {
 
   const allItems = () => Array.from(list.children);
 
-  /** Precarga thumbs mobile (lazy + peek no las alcanza a tiempo al hacer swipe). */
+  
   const warmMobileThumb = (img) => {
     if (!img) return;
     const src = img.currentSrc || img.getAttribute('src');
@@ -221,9 +218,7 @@ export function initWorksCarousel() {
   };
 
   const clearWorksHeadChrome = () => {
-    /* Desktop GSAP deja transform en .works-head; en mobile eso atrapa
-       al Volver absolute. Solo limpiamos transform — no opacity/visibility,
-       para no revelar el botón antes del fade-in de Trabajos. */
+    
     const head = document.querySelector('.works-head');
     if (!head) return;
     gsap.killTweensOf(head);
@@ -338,7 +333,7 @@ export function initWorksCarousel() {
     try {
       viewport.releasePointerCapture?.(pointerId);
     } catch {
-      /* ignore */
+      
     }
 
     pointerId = null;
@@ -363,7 +358,7 @@ export function initWorksCarousel() {
     } else if (dx >= commitDistance || (flicked && flick > 0 && dx > 0)) {
       next = trackIndex - 1;
     }
-    // Si no hubo compromiso: vuelve a la card actual
+
 
     next = Math.max(0, Math.min(realCount + 1, next));
     goTo(next);

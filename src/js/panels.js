@@ -7,7 +7,7 @@ gsap.registerPlugin(Observer, ScrollToPlugin);
 
 const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-/** Histéresis: evita flip native↔snap al maximizar (el alto cruza el umbral varias veces). */
+
 const SHORT_ENTER_MAX = 880;
 const SHORT_EXIT_MIN = 940;
 const MODE_DEBOUNCE_MS = 160;
@@ -42,11 +42,7 @@ function panelDuration() {
   return mobilePanelMq.matches ? DURATION_MOBILE : DURATION_DESKTOP;
 }
 
-/**
- * Navegación por paneles full-viewport:
- * - Panel snap: wheel / touch / teclado → un gesto cambia de sección (sin scrollbar)
- * - prefers-reduced-motion o desktop bajo (histéresis ~880–940px): scroll nativo + barra
- */
+
 export function initPanelNav() {
   const panels = gsap.utils.toArray('.panel');
   if (panels.length < 2) return;
@@ -94,7 +90,7 @@ export function initPanelNav() {
   };
 }
 
-/** Scroll nativo (reduced-motion o desktop con viewport bajo) */
+
 function setupNativeScroll(panels, worksReveal) {
   let lastIndex = nearestIndex(panels);
 
@@ -147,7 +143,7 @@ function setupNativeScroll(panels, worksReveal) {
   };
 }
 
-/** Panel snap (desktop alto + mobile) */
+
 function setupPanelSnap(panels, worksReveal) {
   document.documentElement.classList.add('panel-snap');
 
@@ -360,9 +356,7 @@ function shouldIgnoreGesture() {
   );
 }
 
-/**
- * Evita que el snap compita con modal, carousel horizontal, etc.
- */
+
 function shouldIgnorePanelGesture(self) {
   if (shouldIgnoreGesture()) return true;
   if (document.documentElement.classList.contains('modal-open')) return true;

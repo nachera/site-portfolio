@@ -98,11 +98,7 @@ initProjectModal({ projects, panelNav });
 initGhostButtonSpotlight();
 initAnimations();
 
-/**
- * Al volver de mobile (carousel) a desktop, el reveal GSAP de works puede
- * quedar inconsistente. Reload limpio preserva hash + localStorage (theme/lang).
- * Espera a que el carousel haga disable (~80ms) antes de recargar.
- */
+
 function initDesktopLayoutReload() {
   const desktopMq = window.matchMedia('(min-width: 768px)');
   let wasDesktop = desktopMq.matches;
@@ -121,7 +117,7 @@ function initDesktopLayoutReload() {
     wasDesktop = nowDesktop;
   });
 
-  // Backup: algunos device-toolbars no disparan matchMedia de forma fiable
+
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);

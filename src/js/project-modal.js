@@ -7,7 +7,7 @@ const FALLBACK_GALLERY = ['/projects/mac.webp', '/projects/iphone.webp'];
 const SLIDE_DURATION = 0.55;
 const GHOST_DURATION = 0.4;
 const VIEWPORT_SWAP = 0.5;
-/** false = modal clásico (fade/scale, sin morph de la card) */
+
 const USE_GHOST = false;
 const MODAL_DURATION = 0.5;
 const NARROW_MQ = '(max-width: 580px)';
@@ -22,7 +22,7 @@ function waitStableLayout() {
   });
 }
 
-/** Prefetch gallery URLs so slide changes don't flash empty frames. */
+
 function preloadGallery(urls) {
   if (!Array.isArray(urls)) return;
   urls.forEach((src) => {
@@ -57,11 +57,7 @@ function setSwapLayer(el, layout, extra = {}) {
   });
 }
 
-/**
- * Modal de proyecto.
- * USE_GHOST: clone de la card vuela al panel (FLIP).
- * Si no: apertura/cierre del modal sin involucrar la card.
- */
+
 export function initProjectModal({ projects, panelNav } = {}) {
   const list = document.querySelector('[data-works]');
   const modal = document.querySelector('[data-project-modal]');
@@ -225,7 +221,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
     try {
       sliderEl?.releasePointerCapture?.(slideSwipePointerId);
     } catch {
-      /* ignore */
+      
     }
 
     const wasHorizontal = slideSwipeAxis === 'x';
@@ -604,8 +600,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
 
     document.body.appendChild(clone);
 
-    // Freeze thumbs: mobile must keep %-based layout (scales with ghost box).
-    // Don't bake px top / don't copy computed transform (includes translate % → jump).
+
     const srcThumbs = card.querySelectorAll('.work-card__thumb');
     const ghostThumbs = clone.querySelectorAll('.work-card__thumb');
     srcThumbs.forEach((srcThumb, i) => {
@@ -674,7 +669,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
       const host = new URL(url).hostname.replace(/^www\./i, '');
       label = tf('modal.liveSiteNamed', { host });
     } catch {
-      /* keep default label */
+      
     }
 
     linkEl.href = url;
@@ -781,7 +776,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
       return;
     }
 
-    // desktop → mobile: out exits left; mobile → desktop: out exits right
+
     const dir = mode === 'mobile' ? 1 : -1;
     const fromRadius = viewportMode === 'mobile' ? 15 : 8;
     const toRadius = mode === 'mobile' ? 15 : 8;

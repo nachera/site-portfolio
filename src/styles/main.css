@@ -1,8 +1,3 @@
-/* =============================================================================
-   Web Fonts — self-hosted (WOFF2)
-   ============================================================================= */
-
-/* figtree-regular - latin */
 @font-face {
   font-display: swap;
   font-family: 'Figtree';
@@ -11,7 +6,7 @@
   src: url('/fonts/figtree-v9-latin-regular.woff2') format('woff2');
 }
 
-/* figtree-500 - latin */
+
 @font-face {
   font-display: swap;
   font-family: 'Figtree';
@@ -23,7 +18,6 @@
 
 
 :root {
-  /* --- Neutral (grises) --- */
   --neutral-50: #fafafa;
   --neutral-100: #f4f4f5;
   --neutral-200: #e4e4e7;
@@ -35,7 +29,7 @@
   --neutral-800: #27272a;
   --neutral-900: #18181b;
 
-  /* --- Primary (lima / chartreuse) --- */
+  
   --primary-50: #f4fce8;
   --primary-100: #e6f7c4;
   --primary-200: #d0ef8c;
@@ -47,7 +41,7 @@
   --primary-800: #3c5910;
   --primary-900: #334b12;
 
-  /* --- Secondary (teal) --- */
+  
   --secondary-50: #f0fdfa;
   --secondary-100: #ccfbf1;
   --secondary-200: #99f6e4;
@@ -59,7 +53,7 @@
   --secondary-800: #115e59;
   --secondary-900: #134e4a;
 
-  /* --- Tertiary (azul acero) --- */
+  
   --tertiary-50: #f8fafc;
   --tertiary-100: #f1f5f9;
   --tertiary-200: #e2e8f0;
@@ -71,7 +65,7 @@
   --tertiary-800: #1e293b;
   --tertiary-900: #0f172a;
 
-  /* --- Semánticos: light (default) --- */
+  
   --bg: var(--neutral-50);
   --bg-elevated: var(--neutral-100);
   --fg: var(--neutral-900);
@@ -85,37 +79,10 @@
   --card-shine: color-mix(in srgb, var(--primary-500) 85%, white);
   --card-shine-soft: color-mix(in srgb, var(--primary-400) 45%, transparent);
 
-  /* Atmosphere — light
-     Opción activa: 4 colores (azules + verdes, sin repetir) */
-  --atm-a: #7298c2;
-  --atm-b: #6eb3b5;
-  --atm-c: #a39bc9;
   --atm-a: #d2b1df;
   --atm-b: #839ad4;
   --atm-c: #8dd3dc;
-  /* Opción previa: 4 colores (tealy / sage / honey / rose)
-  --atm-a: #5e9eb8;
-  --atm-b: #7faf8a;
-  --atm-c: #d9ae72;
-  --atm-d: #c98890;
-  */
-  /* Opción previa: 3 colores (actual antes de pasar a 4)
-  --atm-a: #46a4bc;
-  --atm-b: #7ab07e;
-  --atm-c: #9d86d0;
-  */
-  /* Opción previa: fresca (slate / mint / lavanda suave)
-  --atm-a: #7298c2;
-  --atm-b: #6eb5a4;
-  --atm-c: #a39bc9;
-  */
-  /* Opción previa: azul / verde / naranja
-  --atm-a: #5b9fd4;
-  --atm-b: #4caf82;
-  --atm-c: #e8914a;
-  */
 
-  /* --- Type (CDN ahora; self-host antes de prod) --- */
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-body: "Figtree", system-ui, sans-serif;
   --space: clamp(1rem, 2vw, 1.5rem);
@@ -125,8 +92,6 @@
   --max-lg: 1400px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --theme-duration: 220ms;
-
-  /* Breakpoint mobile: ≤767px · desktop: ≥768px */
 }
 
 [data-theme="dark"] {
@@ -143,22 +108,10 @@
   --card-shine: color-mix(in srgb, var(--primary-300) 70%, white);
   --card-shine-soft: color-mix(in srgb, var(--primary-400) 55%, transparent);
 
-  /* Atmosphere — dark
-     Opción activa: 4 colores (pares de la light) */
   --atm-a: #2a5366;
   --atm-b: #2f5640;
   --atm-c: #6b5328;
   --atm-d: #5c3a40;
-  /* Opción previa: fresca (slate / mint / lavanda suave)
-  --atm-a: #2a4d6e;
-  --atm-b: #255a4c;
-  --atm-c: #4a4568;
-  */
-  /* Opción previa: azul / verde / naranja
-  --atm-a: #1e4f7a;
-  --atm-b: #1f5c42;
-  --atm-c: #8a4a1c;
-  */
 }
 
 *,
@@ -172,7 +125,7 @@ html {
   color-scheme: light;
 }
 
-/* Page boot: hide UI until intro runs (atmosphere stays visible) */
+
 html.is-booting .site-reveal {
   opacity: 0;
 }
@@ -198,7 +151,7 @@ html[data-theme="dark"] {
   }
 }
 
-/* Panel snap (Observer + ScrollTo): sin barra, gestos controlados por GSAP */
+
 html.panel-snap {
   scroll-behavior: auto;
   scrollbar-width: none;
@@ -279,10 +232,9 @@ body {
     color var(--theme-duration) var(--ease);
 }
 
-/* --- Fondo unificado: morph CSS por data-scene (0 hero / 1 works)
-   Blobs: linear más lento que el scroll del panel (1s) */
+
 .site-atmosphere {
-  --atm-duration: 1.4s;
+  --atm-duration: 1.1s;
   --atm-ease: linear;
   position: fixed;
   inset: 0;
@@ -297,7 +249,7 @@ body {
   position: absolute;
   border-radius: 50%;
   translate: -50% -50%;
-  /* Halo extra para que el borde del círculo nunca se lea duro */
+  
   filter: blur(28px);
   transition:
     left var(--atm-duration) var(--atm-ease),
@@ -308,8 +260,7 @@ body {
   will-change: left, top, width, height, opacity;
 }
 
-/* --- Scene 0 Hero: naranja arriba, azul izq, verde abajo-der ---
-   Fade por alpha del mismo color (evita halos de color-mix + transparent) */
+
 .site-atmosphere__blob--a {
   left: -8%;
   top: 55%;
@@ -366,7 +317,7 @@ body {
       rgb(from var(--atm-d) r g b / 0) 88%);
 }
 
-/* --- Scene 1 Trabajos: verde centro, azul arriba-der, naranja abajo-izq --- */
+
 .site-atmosphere[data-scene="1"] .site-atmosphere__blob--a {
   left: 95%;
   top: 8%;
@@ -399,31 +350,7 @@ body {
   opacity: 0.56;
 }
 
-/* Scene 2 (Contacto) — desactivada; site en 2 paneles
-.site-atmosphere[data-scene="2"] .site-atmosphere__blob--a {
-  left: 35%;
-  top: 100%;
-  width: 95vmax;
-  height: 95vmax;
-  opacity: 0.78;
-}
 
-.site-atmosphere[data-scene="2"] .site-atmosphere__blob--b {
-  left: -10%;
-  top: -5%;
-  width: 75vmax;
-  height: 75vmax;
-  opacity: 0.64;
-}
-
-.site-atmosphere[data-scene="2"] .site-atmosphere__blob--c {
-  left: 105%;
-  top: 48%;
-  width: 85vmax;
-  height: 85vmax;
-  opacity: 0.74;
-}
-*/
 
 .site-atmosphere__pattern {
   position: absolute;
@@ -473,7 +400,7 @@ a {
   left: 0;
 }
 
-/* Right controls: theme + language (vertically centered) */
+
 .site-controls {
   position: fixed;
   top: 50%;
@@ -486,7 +413,7 @@ a {
   transform: translateY(-50%);
 }
 
-/* Theme toggle */
+
 .theme-toggle {
   --toggle-size: 2.5rem;
   position: relative;
@@ -561,7 +488,7 @@ a {
   transform: rotate(0deg) scale(1);
 }
 
-/* Language switch */
+
 .lang-switch {
   --lang-pad: 0.3rem;
   --lang-btn-size: 2.35rem;
@@ -632,7 +559,7 @@ a {
   }
 }
 
-/* Mobile: site-controls ~20% smaller, top-aligned */
+
 @media (max-width: 767px) {
   .site-controls {
     top: 0.8rem;
@@ -727,7 +654,7 @@ a {
   transform: translateY(-1px);
 }
 
-/* Dark: primary mirrors ghost border + spotlight */
+
 [data-theme="dark"] .btn-primary::before,
 [data-theme="dark"] .btn-primary::after {
   content: "";
@@ -808,7 +735,7 @@ a {
   box-shadow: 0 0 10px 0px color-mix(in srgb, #00000010 88%, transparent);
 }
 
-/* --- Full-viewport panels (Hero · Trabajos) --- */
+
 .panel {
   position: relative;
   box-sizing: border-box;
@@ -1122,7 +1049,7 @@ a {
 @media (max-width: 767px) {
   .hero-brand {
     font-size: clamp(1.02rem, 2.55vh, 1.445rem);
-    /* −15% */
+    
   }
 }
 
@@ -1357,7 +1284,7 @@ a {
   }
 }
 
-/* Tooltip — pseudo en el contenedor (no en .btn-ghost, que ya usa ::before/::after) */
+
 .has-tooltip {
   --tooltip-bg: color-mix(in srgb, var(--fg) 94%, var(--bg) 6%);
   --tooltip-fg: var(--bg);
@@ -1470,7 +1397,7 @@ a {
   }
 }
 
-/* Carousel infinito — solo mobile (≤767px) */
+
 @media (max-width: 767px) {
   .panel.works {
     overflow-x: hidden;
@@ -1481,7 +1408,7 @@ a {
     display: flex;
     flex-direction: column;
     gap: 1.15rem;
-    /* Peek: el viewport deja ver ~15% a cada lado */
+    
     margin-inline: calc(var(--space) * -1);
     width: calc(100% + var(--space) * 2);
     overflow-x: hidden;
@@ -1599,7 +1526,7 @@ a {
   flex-direction: column;
   width: 100%;
   height: auto;
-  /* ~360px de alto cuando la columna ronda ~400px (desktop 3 cols) */
+  
   aspect-ratio: 10 / 8.8;
   margin: 0;
   padding: 0;
@@ -1621,7 +1548,7 @@ a {
   }
 }
 
-/* Tablet 3 cols (768–1023px): cards más altas que desktop */
+
 @media (min-width: 768px) and (max-width: 63.99rem) {
   .work-card {
     aspect-ratio: 10 / 10;
@@ -1634,7 +1561,7 @@ a {
   box-shadow: 0 2px 15px 6px rgb(0 0 0 / 12%);
 }
 
-/* As de luz en el perímetro (CSS) — colores vía --card-shine / --card-shine-soft */
+
 .work-card::before {
   content: "";
   position: absolute;
@@ -1668,7 +1595,7 @@ a {
   pointer-events: none;
 }
 
-/* Ghost de la card completa (opción 2) — cubre el hueco mientras vuela al modal */
+
 .card-ghost-fly {
   display: flex !important;
   flex-direction: column;
@@ -1678,11 +1605,11 @@ a {
   color: var(--fg);
   font: inherit;
   text-align: left;
-  /* Height/width los pone GSAP; aspect-ratio pelearía con el rect real de la card */
+  
   aspect-ratio: auto;
 }
 
-/* Mismo overlay que la card, sin animación de shine en vuelo */
+
 .card-ghost-fly::before {
   display: block;
   animation: none !important;
@@ -1715,7 +1642,7 @@ a {
 }
 
 .card-ghost-fly .work-card__thumb--mobile {
-  /* Mismos % que la card: escala con el ghost (nada de rem/max-width distintos) */
+  
   position: absolute;
   right: 10%;
   top: 46%;
@@ -1746,7 +1673,7 @@ a {
   margin-bottom: 35px;
   margin-top: -30px;
   gap: 10px;
-  /* Reserva altura: los hijos se animan con opacity/y sin colapsar el layout */
+  
   min-height: 3.25rem;
 }
 
@@ -1784,7 +1711,7 @@ a {
 @media (min-width: 768px) and (max-width: 1920px) {
   .works-header h2 {
     font-size: 1.8rem;
-    /* +15% vs mobile 2rem */
+    
   }
 
   .works-header p {
@@ -1795,7 +1722,7 @@ a {
 @media (min-width: 1921px) {
   .works-header h2 {
     font-size: 2.5rem;
-    /* +25% vs mobile 2rem */
+    
   }
 }
 
@@ -1814,7 +1741,7 @@ a {
   justify-self: end;
 }
 
-/* Mobile: Volver fijo arriba del viewport de la sección */
+
 @media (max-width: 767px) {
   .works-head {
     display: block;
@@ -1872,7 +1799,7 @@ a {
   perspective: 1000px;
 }
 
-/* Thumb: llena el área sin deformar (cover = crop, ratio original) */
+
 .work-card__thumb {
   z-index: 0;
   object-fit: cover;
@@ -1892,8 +1819,8 @@ a {
 
 }
 
-/* Hermana mobile — overlay a la derecha (solo %, escala limpio en FLIP) */
-/* Temporal: oculta en cards (desktop y mobile) */
+
+
 .work-card__thumb--mobile {
   display: none;
   position: absolute;
@@ -1966,7 +1893,7 @@ a {
   font-size: 0.92rem;
 }
 
-/* --- Project modal (shared-element / FLIP) --- */
+
 html.modal-open {
   overflow: hidden;
 }
@@ -1979,7 +1906,7 @@ html.modal-open {
   display: flex;
   align-items: center;
   justify-content: center;
-  /* Mismo inset arriba/abajo → centro óptico real del viewport */
+  
   padding: var(--modal-inset) var(--space);
   pointer-events: none;
   overflow: hidden;
@@ -2079,7 +2006,7 @@ html.modal-open {
   outline-offset: 2px;
 }
 
-/* 2/3 del panel — slider de imágenes del case study */
+
 .project-modal__visual {
   position: absolute;
   inset: 0 0 0 auto;
@@ -2284,7 +2211,7 @@ html.modal-open {
   outline-offset: 2px;
 }
 
-/* 1/3 del panel — texto / meta */
+
 .project-modal__body {
   position: relative;
   z-index: 1;
@@ -2296,7 +2223,7 @@ html.modal-open {
   min-height: 0;
   overflow: hidden;
   padding: 3.2rem 3rem;
-  /* Grilla de líneas (antes en el visual) — colores ajustables */
+  
   --modal-grid-line: color-mix(in srgb, var(--neutral-600) 4%, transparent);
   --modal-grid-size: 40px;
   background-color: var(--bg);
@@ -2483,7 +2410,7 @@ html.modal-open {
     box-shadow:
       0 8px 24px color-mix(in srgb, var(--fg) 12%, transparent),
       0 1px 2px color-mix(in srgb, var(--fg) 8%, transparent);
-    /* Default (768–1899): above, left-aligned to the button */
+    
     left: 0;
     bottom: calc(100% + 14px);
     transform: translateY(6px);
@@ -2495,7 +2422,7 @@ html.modal-open {
     width: 0;
     height: 0;
     border-style: solid;
-    /* Arrow down, centered on the button */
+    
     left: 50%;
     bottom: calc(100% + 6px);
     transform: translate(-50%, 6px);
@@ -2516,7 +2443,7 @@ html.modal-open {
   }
 }
 
-/* Wide desktop: tooltip to the right (avoids viewport-switch clash below 1900) */
+
 @media (min-width: 1900px) {
   .project-modal__site-link::after {
     left: calc(100% + 12px);
@@ -2839,7 +2766,7 @@ html.modal-open {
   text-align: center;
 }
 
-/* Mobile — Trabajos centrado en viewport (panel snap) */
+
 @media (max-width: 767px) {
   .panel.works {
     justify-content: center;
@@ -2852,7 +2779,7 @@ html.modal-open {
   }
 }
 
-/* Mobile + reduced motion: scroll nativo (sin panel-snap) */
+
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
   html:not(.panel-snap) .panel.works {
     height: auto;
@@ -2867,7 +2794,7 @@ html.modal-open {
   }
 }
 
-/* Desktop bajo (sin panel-snap): works crece con el contenido + scrollbar */
+
 @media (min-width: 768px) {
   html:not(.panel-snap) .panel.works {
     height: auto;
@@ -2900,7 +2827,7 @@ html.modal-open {
   margin: 0;
 }
 
-/* Estado inicial para GSAP (si no hay reduced motion) */
+
 @media (prefers-reduced-motion: no-preference) {
   [data-animate="section"] {
     opacity: 0;

@@ -34,7 +34,6 @@
         }
         document.documentElement.lang = loc;
         document.documentElement.classList.add('is-booting');
-        // Failsafe: never leave the page blank if the app bundle fails to boot
         setTimeout(function () {
           document.documentElement.classList.remove('is-booting');
           document.documentElement.classList.add('is-ready');
@@ -83,7 +82,6 @@
   </div>
 
   <main id="top" class="site-reveal">
-    <!-- 1 / 2 — Hero -->
     <section id="inicio" class="panel hero" data-hero aria-labelledby="hero-title">
       <div class="panel-inner" data-hero-inner>
         <div class="hero-copy" data-hero-copy>
@@ -132,7 +130,7 @@
                   </span>
                   <span class="hero-about__action-wrap cv has-tooltip has-tooltip--above"
                     data-i18n-tooltip="hero.cvTooltip">
-                    <a class="hero-about__action " href="/cv.pdf" download data-cv-link
+                    <a class="hero-about__action " href="/cv.pdf" target="_blank" data-cv-link
                       data-i18n-attr="aria-label:hero.cvLabel" aria-label="Curriculum vitae">
                       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
                         aria-hidden="true">
@@ -164,7 +162,6 @@
       </div>
     </section>
 
-    <!-- 2 / 2 — Trabajos -->
     <section id="trabajos" class="panel works" aria-labelledby="works-title">
       <div class="panel-inner">
         <div class="works-head">
@@ -210,7 +207,6 @@
     </section>
   </main>
 
-  <!-- Modal case study — shared-element / FLIP desde la card -->
   <div class="project-modal" data-project-modal hidden>
     <div class="project-modal__backdrop" data-modal-backdrop></div>
     <div class="project-modal__panel" data-modal-panel role="dialog" aria-modal="true"
@@ -223,7 +219,6 @@
             stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
-      <!-- Visual 2/3 — slider GSAP (gallery por proyecto) -->
       <div class="project-modal__visual" data-modal-visual>
         <div class="project-modal__slider" data-modal-slider>
           <div class="project-modal__slides" data-modal-slides></div>
@@ -284,7 +279,6 @@
             </button>
           </div>
         </div>
-        <!-- Futuro: galería hi-res, bloques de texto, créditos, link vivo -->
         <div class="project-modal__gallery" data-modal-gallery hidden></div>
       </div>
     </div>
