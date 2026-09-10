@@ -44,41 +44,11 @@ export function initWorksCarousel() {
   let lastDx = 0;
   let lastT = 0;
   let velocity = 0;
-  const warmedMobileSrcs = new Set();
 
   const originals = () =>
     Array.from(list.children).filter((li) => !li.hasAttribute('data-carousel-clone'));
 
   const allItems = () => Array.from(list.children);
-
-  
-  const warmMobileThumb = (img) => {
-    if (!img) return;
-    const src = img.currentSrc || img.getAttribute('src');
-    if (!src) return;
-
-    img.loading = 'eager';
-    img.fetchPriority = 'high';
-
-    if (warmedMobileSrcs.has(src)) return;
-    warmedMobileSrcs.add(src);
-
-    const probe = new Image();
-    probe.decoding = 'async';
-    probe.src = src;
-  };
-
-  const warmAllMobileThumbs = () => {
-    list.querySelectorAll('.work-card__thumb--mobile').forEach(warmMobileThumb);
-  };
-
-  const warmNearbyMobileThumbs = () => {
-    if (!active) return;
-    const items = allItems();
-    [trackIndex - 1, trackIndex, trackIndex + 1].forEach((i) => {
-      warmMobileThumb(items[i]?.querySelector('.work-card__thumb--mobile'));
-    });
-  };
 
   const syncActiveCard = () => {
     list.querySelectorAll('[data-work-item].is-carousel-active').forEach((card) => {
@@ -144,12 +114,10 @@ export function initWorksCarousel() {
     if (!active || realCount < 2) return;
     trackIndex = nextIndex;
     syncActiveCard();
-    warmNearbyMobileThumbs();
     setTrackX(xForIndex(trackIndex), {
       animate,
       onComplete: () => {
         normalizeIndex();
-        warmNearbyMobileThumbs();
       },
     });
   };
@@ -242,8 +210,6 @@ export function initWorksCarousel() {
     syncCloneVisibility();
     gsap.set(list, { x: xForIndex(trackIndex) });
     clearWorksHeadChrome();
-    warmAllMobileThumbs();
-    warmNearbyMobileThumbs();
     syncActiveCard();
   };
 
@@ -272,7 +238,6 @@ export function initWorksCarousel() {
     }
     applySlideSizes();
     gsap.set(list, { x: xForIndex(trackIndex) });
-    warmNearbyMobileThumbs();
     syncActiveCard();
   };
 

@@ -1,4 +1,4 @@
-import { projects } from './data/projects.js';
+import { FALLBACK_MODAL_GRADIENT, projects } from './data/projects.js';
 import { initLocale, localized, onLocaleChange } from './i18n/index.js';
 import { initGhostButtonSpotlight } from './js/ghost-button.js';
 import { initAnimations } from './js/animations.js';
@@ -16,20 +16,13 @@ function renderProjects() {
   root.innerHTML = list
     .map((project) => {
       const tone = toneFromId(project.id);
-      const coverMobile =
-        Array.isArray(project.galleryMobile) && project.galleryMobile[0]
-          ? project.galleryMobile[0]
-          : null;
+      const gradient = project.modalGradient || FALLBACK_MODAL_GRADIENT;
       const thumbDesktop = project.cover
         ? `<img class="work-card__thumb work-card__thumb--desktop" src="${escapeAttr(project.cover)}" alt="" loading="eager" decoding="async" />`
         : '';
-      const thumbMobile = coverMobile
-        ? `<img class="work-card__thumb work-card__thumb--mobile" src="${escapeAttr(coverMobile)}" alt="" loading="lazy" decoding="async" />`
-        : '';
       const media = `
-        <div class="work-card__placeholder${project.cover ? ' has-thumb' : ''}${coverMobile ? ' has-mobile' : ''}" data-tone="${tone}"${project.cover ? '' : ' aria-hidden="true"'}>
+        <div class="work-card__placeholder${project.cover ? ' has-thumb' : ''}" data-tone="${tone}" style="--modal-gradient: ${escapeAttr(gradient)}"${project.cover ? '' : ' aria-hidden="true"'}>
           ${thumbDesktop}
-          ${thumbMobile}
         </div>
       `;
 

@@ -1,4 +1,5 @@
 import gsap from 'gsap';
+import { FALLBACK_MODAL_GRADIENT } from '../data/projects.js';
 import { localized, t, tf } from '../i18n/index.js';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -609,12 +610,6 @@ export function initProjectModal({ projects, panelNav } = {}) {
       const cs = getComputedStyle(srcThumb);
       ghostThumb.style.transition = 'none';
       ghostThumb.style.boxShadow = cs.boxShadow;
-
-      if (ghostThumb.classList.contains('work-card__thumb--mobile')) {
-        ghostThumb.style.transform = 'none';
-        return;
-      }
-
       ghostThumb.style.translate = 'none';
       ghostThumb.style.rotate = 'none';
       ghostThumb.style.scale = 'none';
@@ -641,8 +636,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
     summaryEl.innerHTML = formatSummary(localized(project.summary) || '');
     visualEl?.style.setProperty(
       '--modal-gradient',
-      project.modalGradient ||
-      'radial-gradient(rgb(255, 219, 131), rgb(99 77 35))'
+      project.modalGradient || FALLBACK_MODAL_GRADIENT
     );
     viewportMode = 'desktop';
     syncViewportControls(project);

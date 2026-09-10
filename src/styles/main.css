@@ -29,7 +29,7 @@
   --neutral-800: #27272a;
   --neutral-900: #18181b;
 
-  
+
   --primary-50: #f4fce8;
   --primary-100: #e6f7c4;
   --primary-200: #d0ef8c;
@@ -41,7 +41,7 @@
   --primary-800: #3c5910;
   --primary-900: #334b12;
 
-  
+
   --secondary-50: #f0fdfa;
   --secondary-100: #ccfbf1;
   --secondary-200: #99f6e4;
@@ -53,7 +53,7 @@
   --secondary-800: #115e59;
   --secondary-900: #134e4a;
 
-  
+
   --tertiary-50: #f8fafc;
   --tertiary-100: #f1f5f9;
   --tertiary-200: #e2e8f0;
@@ -65,7 +65,7 @@
   --tertiary-800: #1e293b;
   --tertiary-900: #0f172a;
 
-  
+
   --bg: var(--neutral-50);
   --bg-elevated: var(--neutral-100);
   --fg: var(--neutral-900);
@@ -249,7 +249,7 @@ body {
   position: absolute;
   border-radius: 50%;
   translate: -50% -50%;
-  
+
   filter: blur(28px);
   transition:
     left var(--atm-duration) var(--atm-ease),
@@ -700,7 +700,7 @@ a {
 }
 
 [data-theme="dark"] .work-card {
-  background-color: rgb(163 163 163 / 9%);
+  background-color: rgb(163 163 163 / 16%);
 }
 
 [data-theme="dark"] .work-card.ready:hover {
@@ -1049,7 +1049,7 @@ a {
 @media (max-width: 767px) {
   .hero-brand {
     font-size: clamp(1.02rem, 2.55vh, 1.445rem);
-    
+
   }
 }
 
@@ -1408,7 +1408,7 @@ a {
     display: flex;
     flex-direction: column;
     gap: 1.15rem;
-    
+
     margin-inline: calc(var(--space) * -1);
     width: calc(100% + var(--space) * 2);
     overflow-x: hidden;
@@ -1526,7 +1526,7 @@ a {
   flex-direction: column;
   width: 100%;
   height: auto;
-  
+
   aspect-ratio: 10 / 8.8;
   margin: 0;
   padding: 0;
@@ -1605,7 +1605,7 @@ a {
   color: var(--fg);
   font: inherit;
   text-align: left;
-  
+
   aspect-ratio: auto;
 }
 
@@ -1641,18 +1641,6 @@ a {
   transition: none !important;
 }
 
-.card-ghost-fly .work-card__thumb--mobile {
-  
-  position: absolute;
-  right: 10%;
-  top: 46%;
-  width: 22%;
-  max-width: none;
-  translate: 0 -50%;
-  transform: none;
-  transition: none !important;
-}
-
 .hero-copy-container {
   display: flex;
   align-items: center;
@@ -1673,7 +1661,7 @@ a {
   margin-bottom: 35px;
   margin-top: -30px;
   gap: 10px;
-  
+
   min-height: 3.25rem;
 }
 
@@ -1711,7 +1699,7 @@ a {
 @media (min-width: 768px) and (max-width: 1920px) {
   .works-header h2 {
     font-size: 1.8rem;
-    
+
   }
 
   .works-header p {
@@ -1722,7 +1710,7 @@ a {
 @media (min-width: 1921px) {
   .works-header h2 {
     font-size: 2.5rem;
-    
+
   }
 }
 
@@ -1794,9 +1782,8 @@ a {
 .work-card__placeholder {
   position: relative;
   width: 100%;
-  height: 100%;
-  min-height: 100%;
   perspective: 1000px;
+  background: var(--modal-gradient);
 }
 
 
@@ -1812,43 +1799,13 @@ a {
   height: auto;
   transform: rotate(0deg) rotateY(0) rotateX(0) scale(1) translateY(0);
   border-radius: var(--card-radius) var(--card-radius) 0 0;
-  box-shadow:
-    0 4px 25px color-mix(in srgb, var(--neutral-900) 24%, transparent);
   transition: transform 0.26s ease-out;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
 
-}
-
-
-
-.work-card__thumb--mobile {
-  display: none;
-  position: absolute;
-  right: 10%;
-  top: 46%;
-  z-index: 1;
-  width: 22%;
-  max-width: none;
-  height: auto;
-  translate: 0 -50%;
-  border-radius: 6px;
-  border: 0px solid rgb(0 0 0 / 30%);
-  box-shadow: 0px 0px 10px color-mix(in srgb, var(--neutral-900) 28%, #0000005e);
-  transform: none;
-  transition:
-    box-shadow 0.26s ease-out;
 }
 
 .work-card:hover .work-card__placeholder .work-card__thumb--desktop {
   transform: rotate(0) rotateY(0) rotateX(0) scale(1) translateY(0);
 }
-
-.work-card:hover .work-card__placeholder .work-card__thumb--mobile {
-  transform: rotate(0) rotateY(0) rotateX(0) scale(1) translateY(0);
-}
-
-
-
 
 .work-card__info {
   position: absolute;
@@ -1857,8 +1814,8 @@ a {
   bottom: 0;
   z-index: 8;
   display: grid;
-  gap: 0.25rem;
-  padding: 2.5rem 1.1rem 1.45rem 1.7rem;
+  gap: 0.20rem;
+  padding: 1.7rem;
   background: linear-gradient(to top,
       color-mix(in srgb, var(--neutral-900) 0%, transparent) 0%,
       color-mix(in srgb, var(--neutral-900) 0%, transparent) 0%,
@@ -1906,7 +1863,7 @@ html.modal-open {
   display: flex;
   align-items: center;
   justify-content: center;
-  
+
   padding: var(--modal-inset) var(--space);
   pointer-events: none;
   overflow: hidden;
@@ -2055,7 +2012,7 @@ html.modal-open {
   object-fit: contain;
   display: block;
   box-sizing: border-box;
-  border: 8px solid #18181b29;
+  border: 4px solid #18181b29;
   box-shadow: 0px 0px 0px 1px #00000036;
   transform-style: preserve-3d;
   backface-visibility: hidden;
@@ -2092,13 +2049,13 @@ html.modal-open {
 }
 
 .project-modal__slide--desktop img {
-  border: 8px solid #18181b29;
+  border: 4px solid #18181b29;
   border-radius: 8px;
   box-shadow: 0px 0px 0px 1px #00000036;
 }
 
 .project-modal__slide--mobile img {
-  border: 8px solid #18181b29;
+  border: 4px solid #18181b29;
   border-radius: 15px;
   box-shadow: 0px 0px 0px 1px #00000036;
 }
@@ -2223,7 +2180,7 @@ html.modal-open {
   min-height: 0;
   overflow: hidden;
   padding: 3.2rem 3rem;
-  
+
   --modal-grid-line: color-mix(in srgb, var(--neutral-600) 4%, transparent);
   --modal-grid-size: 40px;
   background-color: var(--bg);
@@ -2410,7 +2367,7 @@ html.modal-open {
     box-shadow:
       0 8px 24px color-mix(in srgb, var(--fg) 12%, transparent),
       0 1px 2px color-mix(in srgb, var(--fg) 8%, transparent);
-    
+
     left: 0;
     bottom: calc(100% + 14px);
     transform: translateY(6px);
@@ -2422,7 +2379,7 @@ html.modal-open {
     width: 0;
     height: 0;
     border-style: solid;
-    
+
     left: 50%;
     bottom: calc(100% + 6px);
     transform: translate(-50%, 6px);
