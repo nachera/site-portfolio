@@ -23,15 +23,73 @@ function waitStableLayout() {
   });
 }
 
+const warmedGallerySrcs = new Set();
+
+function warmImage(src) {
+  if (!src || warmedGallerySrcs.has(src)) return;
+  warmedGallerySrcs.add(src);
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = src;
+}
+
+function warmProjectLeadImages(project) {
+  if (!project) return;
+  if (Array.isArray(project.gallery) && project.gallery[0]) {
+    warmImage(project.gallery[0]);
+  }
+  if (Array.isArray(project.galleryMobile) && project.galleryMobile[0]) {
+    warmImage(project.galleryMobile[0]);
+  }
+}
+
+function warmAllProjectLeadImages(projects) {
+  if (!Array.isArray(projects)) return;
+  projects.forEach(warmProjectLeadImages);
+}
 
 function preloadGallery(urls) {
   if (!Array.isArray(urls)) return;
-  urls.forEach((src) => {
-    if (!src) return;
-    const img = new Image();
-    img.decoding = 'async';
-    img.src = src;
+  urls.forEach(warmImage);
+}
+
+function whenImageReady(img) {
+  return new Promise((resolve) => {
+    if (!img) {
+      resolve();
+      return;
+    }
+
+    const finish = () => {
+      if (typeof img.decode === 'function') {
+        img.decode().then(resolve).catch(resolve);
+        return;
+      }
+      resolve();
+    };
+
+    if (img.complete && img.naturalWidth > 0) {
+      finish();
+      return;
+    }
+
+    img.addEventListener('load', finish, { once: true });
+    img.addEventListener('error', () => resolve(), { once: true });
   });
+}
+
+function revealSlideImage(img) {
+  whenImageReady(img).then(() => {
+    img?.classList.add('is-ready');
+  });
+}
+
+function scheduleIdle(callback) {
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(() => callback(), { timeout: 1800 });
+    return;
+  }
+  window.setTimeout(callback, 700);
 }
 
 function measureRectInStage(rect, stageRect) {
@@ -123,6 +181,49 @@ export function initProjectModal({ projects, panelNav } = {}) {
     event.preventDefault();
     openFromCard(card);
   });
+
+  list.addEventListener(
+    'pointerenter',
+    (event) => {
+      const card = event.target.closest('[data-work-item]');
+      if (!card || card.hasAttribute('data-carousel-clone')) return;
+      warmProjectLeadImages(byId[card.dataset.projectId]);
+    },
+    true
+  );
+
+  list.addEventListener(
+    'focusin',
+    (event) => {
+      const card = event.target.closest('[data-work-item]');
+      if (!card || card.hasAttribute('data-carousel-clone')) return;
+      warmProjectLeadImages(byId[card.dataset.projectId]);
+    },
+    true
+  );
+
+  const worksPanel = document.getElementById('trabajos');
+  if (worksPanel) {
+    const warmWhenWorksVisible = () => {
+      warmAllProjectLeadImages(projects);
+    };
+
+    if (worksPanel.hasAttribute('data-panel-active')) {
+      scheduleIdle(warmWhenWorksVisible);
+    }
+
+    const worksIo = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        scheduleIdle(warmWhenWorksVisible);
+        worksIo.disconnect();
+      },
+      { threshold: 0.2 }
+    );
+    worksIo.observe(worksPanel);
+  }
+
+  scheduleIdle(() => warmAllProjectLeadImages(projects));
 
   closeBtn?.addEventListener('click', () => close());
   backdrop?.addEventListener('click', () => close());
@@ -245,6 +346,12 @@ export function initProjectModal({ projects, panelNav } = {}) {
   function openFromCard(card) {
     const project = byId[card.dataset.projectId];
     if (!project || isOpen || animating) return;
+
+    warmProjectLeadImages(project);
+    if (Array.isArray(project.gallery)) preloadGallery(project.gallery);
+    if (Array.isArray(project.galleryMobile)) {
+      preloadGallery(project.galleryMobile);
+    }
 
     lastFocus = document.activeElement;
     activeCard = card;
@@ -949,6 +1056,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
       img.loading = 'eager';
       img.decoding = 'async';
       if (i === initial) img.fetchPriority = 'high';
+      revealSlideImage(img);
       slide.appendChild(img);
       slidesRoot.appendChild(slide);
     });
