@@ -79,7 +79,7 @@ function whenImageReady(img) {
 }
 
 function revealSlideImage(img) {
-  whenImageReady(img).then(() => {
+  return whenImageReady(img).then(() => {
     img?.classList.add('is-ready');
   });
 }
@@ -127,6 +127,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
   const visualEl = modal.querySelector('[data-modal-visual]');
   const sliderEl = modal.querySelector('[data-modal-slider]');
   const slidesRoot = modal.querySelector('[data-modal-slides]');
+  const loaderEl = modal.querySelector('[data-modal-loader]');
   const bulletsRoot = modal.querySelector('[data-modal-bullets]');
   const prevBtn = modal.querySelector('[data-modal-prev]');
   const nextBtn = modal.querySelector('[data-modal-next]');
@@ -158,6 +159,8 @@ export function initProjectModal({ projects, panelNav } = {}) {
   let switchingViewport = false;
   let viewportTween = null;
   let swapEl = null;
+  let loaderTimer = null;
+  let loaderToken = 0;
 
   const narrowMq = window.matchMedia(NARROW_MQ);
   let slideSwipePointerId = null;
@@ -532,6 +535,7 @@ export function initProjectModal({ projects, panelNav } = {}) {
     const finishClose = () => {
       killSlideTween();
       killViewportTween();
+      setSliderLoading(false);
       destroyGhost();
       gsap.set(
         [panel, bodyEl, backdrop, visualEl, closeBtn, prevBtn, nextBtn, slidesRoot].filter(
@@ -1025,6 +1029,28 @@ export function initProjectModal({ projects, panelNav } = {}) {
     }
   }
 
+  function setSliderLoading(on) {
+    clearTimeout(loaderTimer);
+    loaderTimer = null;
+    if (!sliderEl || !loaderEl) return;
+
+    if (!on) {
+      loaderToken += 1;
+      sliderEl.classList.remove('is-loading');
+      sliderEl.removeAttribute('aria-busy');
+      loaderEl.hidden = true;
+      return;
+    }
+
+    const token = ++loaderToken;
+    loaderTimer = window.setTimeout(() => {
+      if (token !== loaderToken) return;
+      sliderEl.classList.add('is-loading');
+      sliderEl.setAttribute('aria-busy', 'true');
+      loaderEl.hidden = false;
+    }, 140);
+  }
+
   function buildSlider(project, mode = 'desktop', { instant = false, startIndex = 0 } = {}) {
     killSlideTween();
     sliding = false;
@@ -1036,8 +1062,11 @@ export function initProjectModal({ projects, panelNav } = {}) {
     );
 
     preloadGallery(images);
+    setSliderLoading(true);
 
     slidesRoot.replaceChildren();
+    let initialReady = Promise.resolve();
+
     images.forEach((src, i) => {
       const slide = document.createElement('div');
       slide.className = `project-modal__slide project-modal__slide--${mode}`;
@@ -1056,10 +1085,13 @@ export function initProjectModal({ projects, panelNav } = {}) {
       img.loading = 'eager';
       img.decoding = 'async';
       if (i === initial) img.fetchPriority = 'high';
-      revealSlideImage(img);
+      const ready = revealSlideImage(img);
+      if (i === initial) initialReady = ready;
       slide.appendChild(img);
       slidesRoot.appendChild(slide);
     });
+
+    initialReady.finally(() => setSliderLoading(false));
 
     slides = gsap.utils.toArray('.project-modal__slide', slidesRoot);
     slideIndex = initial;

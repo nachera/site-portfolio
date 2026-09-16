@@ -42,5 +42,6 @@ export default {
     mobile: 'Mobile',
     bullet: '{title} — {view} {current} de {total}',
     slideAlt: '{title} — {view} {index}',
+    loading: 'Cargando imagen',
   },
 };
