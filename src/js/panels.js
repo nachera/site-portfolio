@@ -33,8 +33,8 @@ function shouldUseNativeScroll() {
   return reducedMotionMq.matches || isShortDesktop();
 }
 
-const DURATION_DESKTOP = 0.95;
-const DURATION_MOBILE = 0.7;
+const DURATION_DESKTOP = 0.75;
+const DURATION_MOBILE = 0.65;
 const EASE = 'ease.out';
 const mobilePanelMq = window.matchMedia('(max-width: 767px)');
 

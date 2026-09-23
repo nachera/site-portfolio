@@ -92,19 +92,33 @@ export function initWorksReveal() {
     Boolean(document.querySelector('.works-carousel.is-carousel'));
 
   const HEADER_FROM_Y = -22;
-  const ENTER_DELAY = 0.38;
   const TRAVEL = 72;
-  const CARD_DURATION = 0.88;
-  const CARD_STAGGER = 0.1;
-  const HEADER_DURATION = 0.72;
-  
-  const HEADER_AFTER_CARDS_START = 0.52;
-  
-  const panelScrollDuration = () =>
-    window.matchMedia('(max-width: 767px)').matches ? 0.8 : 0.95;
   const REVEAL_EASE = 'ease.inOut';
-  
   const ENABLE_WORKS_LEAVE_REVERSE = false;
+  const mobileRevealMq = window.matchMedia('(max-width: 767px)');
+
+  const revealTiming = () => {
+    if (mobileRevealMq.matches) {
+      return {
+        enterDelay: 0.38,
+        cardDuration: 0.88,
+        cardStagger: 0.1,
+        headerDuration: 0.72,
+        headerAfterCardsStart: 0.52,
+        panelScroll: 0.8,
+      };
+    }
+    return {
+      enterDelay: 0.3,
+      cardDuration: 0.69,
+      cardStagger: 0.079,
+      headerDuration: 0.57,
+      headerAfterCardsStart: 0.41,
+      panelScroll: 0.75,
+    };
+  };
+
+  const panelScrollDuration = () => revealTiming().panelScroll;
 
   const headerParts = () => [headerTitle, backBtn].filter(Boolean);
 
@@ -208,6 +222,13 @@ export function initWorksReveal() {
   const buildRevealTimeline = (travelY) => {
     const clones = getClones();
     const carousel = isCarouselLayout();
+    const {
+      enterDelay,
+      cardDuration,
+      cardStagger: baseStagger,
+      headerDuration,
+      headerAfterCardsStart,
+    } = revealTiming();
     const tl = gsap.timeline({
       paused: true,
       defaults: { ease: REVEAL_EASE },
@@ -219,8 +240,7 @@ export function initWorksReveal() {
       },
     });
 
-
-    const cardStagger = carousel ? CARD_STAGGER * 0.45 : CARD_STAGGER;
+    const cardStagger = carousel ? baseStagger * 0.45 : baseStagger;
 
     tl.fromTo(
       cards,
@@ -228,7 +248,7 @@ export function initWorksReveal() {
       {
         autoAlpha: 1,
         y: 0,
-        duration: CARD_DURATION,
+        duration: cardDuration,
         stagger: {
           each: cardStagger,
           from: 'start',
@@ -238,7 +258,7 @@ export function initWorksReveal() {
         },
         immediateRender: false,
       },
-      ENTER_DELAY
+      enterDelay
     );
 
     if (clones.length) {
@@ -248,14 +268,14 @@ export function initWorksReveal() {
         {
           autoAlpha: 1,
           y: 0,
-          duration: CARD_DURATION,
+          duration: cardDuration,
           immediateRender: false,
         },
-        ENTER_DELAY
+        enterDelay
       );
     }
 
-    const headerAt = ENTER_DELAY + HEADER_AFTER_CARDS_START;
+    const headerAt = enterDelay + headerAfterCardsStart;
 
     if (carousel && headerTitle && backBtn) {
       if (header) gsap.set(header, { clearProps: 'opacity,visibility,transform' });
@@ -265,7 +285,7 @@ export function initWorksReveal() {
         {
           autoAlpha: 1,
           y: 0,
-          duration: HEADER_DURATION,
+          duration: headerDuration,
           immediateRender: false,
         },
         headerAt
@@ -276,7 +296,7 @@ export function initWorksReveal() {
         {
           autoAlpha: 1,
           y: 0,
-          duration: HEADER_DURATION,
+          duration: headerDuration,
           immediateRender: false,
           ease: 'none',
         },
@@ -291,7 +311,7 @@ export function initWorksReveal() {
         {
           autoAlpha: 1,
           y: 0,
-          duration: HEADER_DURATION,
+          duration: headerDuration,
           immediateRender: false,
         },
         headerAt
