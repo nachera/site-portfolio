@@ -234,7 +234,7 @@ body {
 
 
 .site-atmosphere {
-  --atm-duration: 1.1s;
+  --atm-duration: 0.8s;
   --atm-ease: linear;
   position: fixed;
   inset: 0;
@@ -365,7 +365,7 @@ body {
 }
 
 [data-theme="dark"] .site-atmosphere__pattern {
-  opacity: 0.28;
+  opacity: 0.18;
   mix-blend-mode: overlay;
   background-image:
     repeating-linear-gradient(0deg, color-mix(in srgb, #ffffff 35%, transparent) 0 1px, transparent 1px 58px),
@@ -1847,7 +1847,7 @@ a {
 
 .work-meta {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.99rem;
 }
 
 
@@ -2300,8 +2300,8 @@ html.modal-open {
   overflow-y: auto;
   overscroll-behavior: contain;
   color: var(--fg);
-  font-size: 1.0rem;
-  line-height: 1.65;
+  font-size: 1.05rem;
+  line-height: 1.60;
   white-space: pre-line;
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--fg) 28%, transparent) transparent;
