@@ -16,13 +16,6 @@
   <script>
     (function () {
       try {
-        var theme = localStorage.getItem('portfolio-theme');
-        if (theme !== 'dark' && theme !== 'light') {
-          theme = window.matchMedia('(prefers-color-scheme: dark)').matches
-            ? 'dark'
-            : 'light';
-        }
-        document.documentElement.setAttribute('data-theme', theme);
         var loc = localStorage.getItem('portfolio-locale');
         if (loc !== 'en' && loc !== 'es') {
           var langs = navigator.languages && navigator.languages.length
@@ -36,8 +29,7 @@
         document.documentElement.classList.add('is-booting');
         setTimeout(function () {
           document.documentElement.classList.remove('is-booting');
-          document.documentElement.classList.add('is-ready');
-        }, 2800);
+        }, 2500);
       } catch (e) { }
     })();
   </script>
@@ -49,244 +41,102 @@
 </head>
 
 <body>
-  <div class="site-atmosphere" data-atmosphere data-scene="0" aria-hidden="true">
-    <div class="site-atmosphere__blob site-atmosphere__blob--a"></div>
-    <div class="site-atmosphere__blob site-atmosphere__blob--b"></div>
-    <div class="site-atmosphere__blob site-atmosphere__blob--c"></div>
-    <div class="site-atmosphere__blob site-atmosphere__blob--d"></div>
-    <div class="site-atmosphere__pattern"></div>
-  </div>
+  <a class="skip-link" href="#proyectos" data-i18n="skipLink">Saltar al contenido</a>
 
-  <a class="skip-link" href="#trabajos" data-i18n="skipLink">Saltar al contenido</a>
-
-  <div class="site-controls site-reveal">
+  <div class="site-controls" data-intro="chrome">
     <div class="lang-switch" data-lang-switch role="group" aria-label="Idioma del sitio">
       <span class="lang-switch__thumb" data-lang-thumb aria-hidden="true"></span>
       <button type="button" class="lang-switch__btn is-active" data-locale="es" aria-pressed="true">ES</button>
       <button type="button" class="lang-switch__btn" data-locale="en" aria-pressed="false">EN</button>
     </div>
-
-    <button type="button" class="theme-toggle" data-theme-toggle hidden aria-pressed="false"
-      aria-label="Cambiar a tema oscuro">
-      <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-        stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="4" />
-        <path
-          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-      </svg>
-      <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-        stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 14.5A8.5 8.5 0 1 1 9.5 3a7 7 0 0 0 11.5 11.5z" />
-      </svg>
-    </button>
   </div>
 
-  <main id="top" class="site-reveal">
-    <section id="inicio" class="panel hero" data-hero aria-labelledby="hero-title">
-      <div class="panel-inner" data-hero-inner>
-        <div class="hero-copy" data-hero-copy>
-          <h1 id="hero-title" data-animate="hero" data-i18n="hero.headline">
-            UX/UI + Frontend
-          </h1>
-          <p class="hero-brand" data-animate="hero">UX/UI + Frontend</p>
+  <nav class="section-nav" data-section-nav data-intro="chrome" data-i18n-attr="aria-label:nav.label"
+    aria-label="Secciones"></nav>
+
+  <main id="main">
+    <section id="inicio" class="section hero" tabindex="-1" aria-labelledby="hero-title" data-section>
+      <div class="section__inner hero__inner" data-hero-inner>
+        <div class="hero-copy">
+          <h1 id="hero-title" class="hero-title" data-intro="title">Ignacio Correa</h1>
+          <p class="hero-brand" data-intro="brand">UX/UI + Frontend</p>
         </div>
 
-        <div class="hero-about" id="hero-about" data-hero-about data-animate="hero">
-          <div class="hero-copy-container">
-            <div class="hero-about__profile">
-              <div class="hero-about__photo">
-                <img src="/profile-11.webp" alt="Ignacio Correa" width="200" height="200" loading="lazy"
-                  decoding="async" />
+        <div class="hero-about">
+          <div class="hero-about__photo" data-intro="photo">
+            <img src="/profile-11.webp" alt="Ignacio Correa" width="200" height="200" fetchpriority="high"
+              decoding="async" />
+          </div>
+          <div class="hero-about__copy">
+            <p data-intro="copy" data-i18n-html="hero.aboutBody.p1"></p>
+            <p data-intro="copy" data-i18n-html="hero.aboutBody.p2"></p>
+            <p data-intro="copy" data-i18n-html="hero.aboutBody.p3"></p>
+            <div class="hero-about__actions" data-intro="actions">
+              <div class="hero-about__location">
+                <svg class="hero-about__location-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                  viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 21s6.5-5.33 6.5-10a6.5 6.5 0 1 0-13 0c0 4.67 6.5 10 6.5 10Z" stroke="currentColor"
+                    stroke-width="1.5" stroke-linejoin="round" />
+                  <circle cx="12" cy="11" r="2.25" fill="currentColor" />
+                </svg>
+                <span class="hero-about__location-text">
+                  <span data-i18n="hero.locationCity">Montevideo,</span>
+                  <span data-i18n="hero.locationCountry">Uruguay</span>
+                </span>
               </div>
-            </div>
-            <div class="hero-about__copy">
-              <p data-i18n-html="hero.aboutBody.p1"></p>
-              <p data-i18n-html="hero.aboutBody.p2"></p>
-              <p data-i18n-html="hero.aboutBody.p3"></p>
-              <div class="hero-about__actions">
-                <div class="hero-about__location">
-                  <svg class="hero-about__location-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                    viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M12 21s6.5-5.33 6.5-10a6.5 6.5 0 1 0-13 0c0 4.67 6.5 10 6.5 10Z" stroke="currentColor"
-                      stroke-width="1.5" stroke-linejoin="round" />
-                    <circle cx="12" cy="11" r="2.25" fill="currentColor" />
-                  </svg>
-                  <span class="hero-about__location-text">
-                    <span data-i18n="hero.locationCity">Montevideo,</span>
-                    <span data-i18n="hero.locationCountry">Uruguay</span>
-                  </span>
-                </div>
-                <div class="hero-about__actions-container">
-                  <span class="hero-about__action-wrap linkedin has-tooltip has-tooltip--above" data-tooltip="LinkedIn">
-                    <a class="hero-about__action " href="https://www.linkedin.com/in/ignacio-correa-936044a4/"
-                      rel="noopener noreferrer" target="_blank" aria-label="LinkedIn">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
-                        aria-hidden="true">
-                        <path
-                          d="M6.15001 16H3.175V6.6375H6.15001V16ZM4.6625 5.325C3.7 5.325 3 4.625 3 3.6625C3 2.7 3.7875 2 4.6625 2C5.625 2 6.325 2.7 6.325 3.6625C6.325 4.625 5.625 5.325 4.6625 5.325ZM17 16H14.025V10.925C14.025 9.4375 13.4125 9 12.5375 9C11.6625 9 10.7875 9.7 10.7875 11.0125V16H7.8125V6.6375H10.6125V7.95C10.875 7.3375 11.925 6.375 13.4125 6.375C15.075 6.375 16.825 7.3375 16.825 10.225V16H17Z"
-                          fill="#1F2937" />
-                      </svg>
-                    </a>
-                  </span>
-                  <span class="hero-about__action-wrap cv has-tooltip has-tooltip--above"
-                    data-i18n-tooltip="hero.cvTooltip">
-                    <a class="hero-about__action " href="/cv.pdf" target="_blank" data-cv-link
-                      data-i18n-attr="aria-label:hero.cvLabel" aria-label="Curriculum vitae">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
-                        aria-hidden="true">
-                        <path
-                          d="M15.25 12V10.0312C15.25 8.63328 14.1167 7.5 12.7188 7.5H11.5938C11.1278 7.5 10.75 7.12224 10.75 6.65625V5.53125C10.75 4.13328 9.61672 3 8.21875 3H6.8125M6.8125 12.5625H12.4375M6.8125 14.8125H9.625M8.5 3H4.84375C4.37776 3 4 3.37776 4 3.84375V16.7812C4 17.2472 4.37776 17.625 4.84375 17.625H14.4062C14.8722 17.625 15.25 17.2472 15.25 16.7812V9.75C15.25 6.02208 12.2279 3 8.5 3Z"
-                          stroke="#1F2937" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                    </a>
-                  </span>
-                  <span class="hero-about__action-wrap email has-tooltip has-tooltip--above" data-tooltip="Email">
-                    <a class="hero-about__action " href="mailto:nachocorrea22@gmail.com" aria-label="Email">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
-                        aria-hidden="true">
-                        <path
-                          d="M18.125 5.625V14.375C18.125 15.4105 17.2855 16.25 16.25 16.25H3.75C2.71447 16.25 1.875 15.4105 1.875 14.375V5.625M18.125 5.625C18.125 4.58947 17.2855 3.75 16.25 3.75H3.75C2.71447 3.75 1.875 4.58947 1.875 5.625M18.125 5.625V5.82726C18.125 6.47837 17.7872 7.08287 17.2327 7.42412L10.9827 11.2703C10.38 11.6411 9.61996 11.6411 9.01732 11.2703L2.76732 7.42412C2.21279 7.08287 1.875 6.47837 1.875 5.82726V5.625"
-                          stroke="#1F2937" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                    </a>
-                  </span>
-                </div>
+              <div class="hero-about__links">
+                <span class="hero-about__link-wrap has-tooltip" data-tooltip="LinkedIn">
+                  <a class="hero-about__link" href="https://www.linkedin.com/in/ignacio-correa-936044a4/"
+                    rel="noopener noreferrer" target="_blank" aria-label="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
+                      aria-hidden="true">
+                      <path
+                        d="M6.15001 16H3.175V6.6375H6.15001V16ZM4.6625 5.325C3.7 5.325 3 4.625 3 3.6625C3 2.7 3.7875 2 4.6625 2C5.625 2 6.325 2.7 6.325 3.6625C6.325 4.625 5.625 5.325 4.6625 5.325ZM17 16H14.025V10.925C14.025 9.4375 13.4125 9 12.5375 9C11.6625 9 10.7875 9.7 10.7875 11.0125V16H7.8125V6.6375H10.6125V7.95C10.875 7.3375 11.925 6.375 13.4125 6.375C15.075 6.375 16.825 7.3375 16.825 10.225V16H17Z"
+                        fill="currentColor" />
+                    </svg>
+                  </a>
+                </span>
+                <span class="hero-about__link-wrap has-tooltip" data-i18n-tooltip="hero.cvTooltip">
+                  <a class="hero-about__link" href="/cv-ignacio-correa.pdf" target="_blank" data-cv-link
+                    data-i18n-attr="aria-label:hero.cvLabel" aria-label="Curriculum vitae">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
+                      aria-hidden="true">
+                      <path
+                        d="M15.25 12V10.0312C15.25 8.63328 14.1167 7.5 12.7188 7.5H11.5938C11.1278 7.5 10.75 7.12224 10.75 6.65625V5.53125C10.75 4.13328 9.61672 3 8.21875 3H6.8125M6.8125 12.5625H12.4375M6.8125 14.8125H9.625M8.5 3H4.84375C4.37776 3 4 3.37776 4 3.84375V16.7812C4 17.2472 4.37776 17.625 4.84375 17.625H14.4062C14.8722 17.625 15.25 17.2472 15.25 16.7812V9.75C15.25 6.02208 12.2279 3 8.5 3Z"
+                        stroke="currentColor" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </span>
+                <span class="hero-about__link-wrap has-tooltip" data-tooltip="Email">
+                  <a class="hero-about__link" href="mailto:nachocorrea22@gmail.com" aria-label="Email">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
+                      aria-hidden="true">
+                      <path
+                        d="M18.125 5.625V14.375C18.125 15.4105 17.2855 16.25 16.25 16.25H3.75C2.71447 16.25 1.875 15.4105 1.875 14.375V5.625M18.125 5.625C18.125 4.58947 17.2855 3.75 16.25 3.75H3.75C2.71447 3.75 1.875 4.58947 1.875 5.625M18.125 5.625V5.82726C18.125 6.47837 17.7872 7.08287 17.2327 7.42412L10.9827 11.2703C10.38 11.6411 9.61996 11.6411 9.01732 11.2703L2.76732 7.42412C2.21279 7.08287 1.875 6.47837 1.875 5.82726V5.625"
+                        stroke="currentColor" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </span>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="hero-cta" data-hero-cta data-animate="hero">
-          <a class="btn btn-primary" href="#trabajos" data-i18n="hero.ctaProjects">Ver proyectos</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="trabajos" class="panel works" aria-labelledby="works-title">
-      <div class="panel-inner">
-        <div class="works-head">
-          <div class="works-header">
-            <div class="works-header__title">
-              <h2 id="works-title" data-works-title data-i18n="works.headline">UX/UI + Frontend</h2>
-              <p data-works-description>UX/UI + Frontend</p>
-            </div>
-          </div>
-          <a class="btn btn-small" href="#inicio" data-works-back>
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none"
+        <div class="hero-cta" data-intro="cta">
+          <a class="btn btn-primary" href="#proyectos">
+            <span data-i18n="hero.ctaProjects">Ver proyectos</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none"
               aria-hidden="true">
-              <path d="M8.44444 4.55554L3 9.99999L8.44444 15.4444M3 9.99999L17 9.99999" stroke="currentColor"
-                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M15.4444 11.5556L10 17L4.55556 11.5556M10 17V3" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            <span data-i18n="works.back">Volver</span>
           </a>
         </div>
-        <div class="works-carousel" data-works-carousel>
-          <div class="works-carousel__viewport" data-works-viewport>
-            <ul class="works-list" data-works></ul>
-          </div>
-          <div class="works-carousel__controls" data-works-controls hidden>
-            <button type="button" class="works-carousel__btn" data-works-prev
-              data-i18n-attr="aria-label:works.prevProject" aria-label="Proyecto anterior">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
-                aria-hidden="true">
-                <path d="M8.44444 4.55556L3 10L8.44444 15.4444M3 10H17" stroke="currentColor" stroke-width="1.5"
-                  stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-            <button type="button" class="works-carousel__btn" data-works-next
-              data-i18n-attr="aria-label:works.nextProject" aria-label="Proyecto siguiente">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
-                aria-hidden="true">
-                <path d="M11.5556 15.4444L17 10L11.5556 4.55556M17 10H3" stroke="currentColor" stroke-width="1.5"
-                  stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-          </div>
-        </div>
       </div>
     </section>
+
+    <div id="proyectos" data-projects></div>
   </main>
-
-  <div class="project-modal" data-project-modal hidden>
-    <div class="project-modal__backdrop" data-modal-backdrop></div>
-    <div class="project-modal__panel" data-modal-panel role="dialog" aria-modal="true"
-      aria-labelledby="project-modal-title" aria-hidden="true">
-      <button type="button" class="project-modal__close" data-modal-close data-i18n-attr="aria-label:modal.close"
-        aria-label="Cerrar proyecto">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 12 12" fill="none"
-          aria-hidden="true">
-          <path d="M0.75 10.75L10.75 0.75M0.75 0.75L10.75 10.75" stroke="currentColor" stroke-width="1.5"
-            stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </button>
-      <div class="project-modal__visual" data-modal-visual>
-        <div class="project-modal__slider" data-modal-slider>
-          <div class="project-modal__slides" data-modal-slides></div>
-          <div class="project-modal__loader" data-modal-loader hidden
-            data-i18n-attr="aria-label:modal.loading" aria-label="Cargando imagen">
-            <span class="project-modal__spinner" aria-hidden="true"></span>
-          </div>
-          <div class="project-modal__bullets" data-modal-bullets role="tablist"
-            data-i18n-attr="aria-label:modal.galleryLabel" aria-label="Imágenes del proyecto">
-          </div>
-          <button type="button" class="project-modal__nav project-modal__nav--prev" data-modal-prev
-            data-i18n-attr="aria-label:modal.prevImage" aria-label="Imagen anterior">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M8.44444 4.55554L3 9.99999L8.44444 15.4444M3 9.99999L17 9.99999" stroke-width="1.5"
-                stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
-          <button type="button" class="project-modal__nav project-modal__nav--next" data-modal-next
-            data-i18n-attr="aria-label:modal.nextImage" aria-label="Imagen siguiente">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M11.5556 15.4444L17 9.99999L11.5556 4.55554M17 9.99999L3 9.99999" stroke-width="1.5"
-                stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
-        </div>
-      </div>
-      <div class="project-modal__body" data-modal-body>
-        <div class="project-modal__copy">
-          <h2 id="project-modal-title" data-modal-title></h2>
-          <p class="project-modal__meta" data-modal-meta></p>
-          <p class="project-modal__summary" data-modal-summary></p>
-        </div>
-        <div class="project-modal__viewport" data-modal-viewport hidden>
-          <a class="project-modal__site-link" data-modal-link href="#" target="_blank" rel="noopener noreferrer" hidden
-            aria-label="Ver sitio en vivo">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
-              aria-hidden="true">
-              <path
-                d="M10 18C13.7267 18 16.8583 15.4517 17.7473 12.0026M10 18C6.27327 18 3.14171 15.4517 2.25271 12.0026M10 18C12.2091 18 14 14.4183 14 10C14 5.58172 12.2091 2 10 2M10 18C7.79086 18 6 14.4183 6 10C6 5.58172 7.79086 2 10 2M17.7473 12.0026C17.9123 11.3626 18 10.6915 18 10C18 8.573 17.6264 7.23327 16.9716 6.07329C15.5991 3.64172 12.9913 2 10 2M2.25271 12.0026C2.08775 11.3626 2 10.6915 2 10C2 8.573 2.37362 7.23327 3.02838 6.07329C4.40088 3.64172 7.00872 2 10 2M16.9716 6.07329C15.102 7.68924 12.6651 8.66667 10 8.66667C7.33486 8.66667 4.89802 7.68924 3.02838 6.07329M17.7473 12.0026C15.4519 13.2753 12.8106 14 10 14C7.18943 14 4.54811 13.2753 2.25271 12.0026"
-                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
-          <div class="viewport-switch" role="radiogroup" data-viewport-switch hidden
-            data-i18n-attr="aria-label:modal.viewportLabel" aria-label="Tipo de vista del proyecto">
-            <span class="viewport-switch__thumb" data-viewport-thumb aria-hidden="true"></span>
-            <button type="button" class="viewport-switch__btn is-active" role="radio" aria-checked="true"
-              data-viewport="desktop">
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2.5" y="4" width="19" height="13" rx="1.5" />
-                <path d="M8 20h8M12 17v3" />
-              </svg>
-              <span data-i18n="modal.desktop">Desktop</span>
-            </button>
-            <button type="button" class="viewport-switch__btn" role="radio" aria-checked="false" data-viewport="mobile">
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="7" y="2.5" width="10" height="19" rx="2" />
-                <path d="M11 18.5h2" />
-              </svg>
-              <span data-i18n="modal.mobile">Mobile</span>
-            </button>
-          </div>
-        </div>
-        <div class="project-modal__gallery" data-modal-gallery hidden></div>
-      </div>
-    </div>
-  </div>
 
   <script type="module" src="/src/main.js"></script>
 </body>

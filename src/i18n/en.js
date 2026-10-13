@@ -10,8 +10,11 @@ export default {
     es: 'Español',
     en: 'English',
   },
+  nav: {
+    label: 'Sections',
+    home: 'Home',
+  },
   hero: {
-    headline: 'Ignacio Correa',
     ctaProjects: 'View projects',
     aboutBody: {
       p1: "I'm passionate about design and web development. For over ten years I've worked as a <strong>UX/UI Designer</strong> and <strong>Frontend Developer</strong>, combining interface design with frontend development to build modern, functional, and responsive digital experiences.",
@@ -24,24 +27,10 @@ export default {
     locationCity: 'Montevideo,',
     locationCountry: 'Uruguay',
   },
-  works: {
-    headline: 'Ignacio Correa',
-    back: 'Back',
-    prevProject: 'Previous project',
-    nextProject: 'Next project',
-  },
-  modal: {
-    close: 'Close project',
-    galleryLabel: 'Project images',
-    prevImage: 'Previous image',
-    nextImage: 'Next image',
+  project: {
     liveSite: 'View live site',
-    liveSiteNamed: 'View live site: {host}',
-    viewportLabel: 'Project view type',
-    desktop: 'Desktop',
-    mobile: 'Mobile',
-    bullet: '{title} — {view} {current} of {total}',
-    slideAlt: '{title} — {view} {index}',
-    loading: 'Loading image',
+    next: 'Next project',
+    backHome: 'Back to top',
+    imageAlt: '{title} — project preview',
   },
 };
