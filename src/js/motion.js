@@ -75,17 +75,22 @@ function waitForImages(images) {
 }
 
 function projectReveals() {
-  gsap.utils.toArray('[data-project-id]').forEach((section) => {
+  // Keep in sync with .project:nth-child(even): odd = media left, even = media right.
+  // Mobile assets sit toward the center (text), so they always enter from that side.
+  gsap.utils.toArray('[data-project-id]').forEach((section, index) => {
     const desktop = section.querySelector('[data-layer="desktop"]');
     const mobile = section.querySelector('[data-layer="mobile"]');
-    const items = section.querySelectorAll('[data-reveal]');
+    const content = section.querySelector('.project__content');
+    const mediaOnLeft = index % 2 === 0;
+    // Content and mobile travel toward the center from the same side
+    const fromCenter = mediaOnLeft ? 12 : -12;
 
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
-    const layerIn = { autoAlpha: 0, filter: 'blur(12px)', duration: 1.6, clearProps: 'filter' };
+    const layerIn = { duration: 1.6 };
 
-    if (desktop) tl.from(desktop, { ...layerIn, xPercent: -12 }, 0);
+    if (desktop) tl.from(desktop, { ...layerIn, xPercent: -fromCenter }, 0);
     if (mobile) {
-      tl.from(mobile, { ...layerIn, xPercent: 12 }, 0);
+      tl.from(mobile, { ...layerIn, xPercent: fromCenter }, 0);
 
       gsap.fromTo(
         mobile,
@@ -103,7 +108,7 @@ function projectReveals() {
         }
       );
     }
-    if (items.length) tl.from(items, { y: 40, autoAlpha: 0, duration: 1.1, stagger: 0.08 }, 0.45);
+    if (content) tl.from(content, { ...layerIn, xPercent: fromCenter }, 0);
 
     const layers = [desktop, mobile].filter(Boolean);
     const reveal = () => waitForImages(layers).then(() => tl.play());

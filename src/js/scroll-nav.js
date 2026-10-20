@@ -8,6 +8,13 @@ gsap.registerPlugin(ScrollToPlugin, ScrollTrigger);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const EASE = 'power3.inOut';
 
+// Off until initScrollLinks finishes the boot hash jump, so ScrollTrigger
+// activation of #inicio doesn't wipe a deep-link hash before it's applied.
+let syncHashOnScroll = false;
+
+// Wired by initSectionNav so the post-hash jump can sync dots + arrows.
+let applyActiveSection = null;
+
 function resolveTarget(hash) {
   if (!hash || hash.length < 2) return null;
   const el = document.getElementById(decodeURIComponent(hash.slice(1)));
@@ -23,6 +30,7 @@ function setHash(target) {
   const url = target.id === 'inicio'
     ? window.location.pathname + window.location.search
     : `#${target.id}`;
+  if (url === window.location.hash || (target.id === 'inicio' && !window.location.hash)) return;
   history.replaceState(null, '', url);
 }
 
@@ -69,7 +77,13 @@ export function initScrollLinks() {
   });
 
   const initial = resolveTarget(window.location.hash);
-  if (initial) scrollToSection(initial, { instant: true });
+  if (initial) {
+    scrollToSection(initial, { instant: true });
+    // Instant jump often skips ScrollTrigger onToggle — sync nav explicitly.
+    applyActiveSection?.(initial.id);
+    ScrollTrigger.refresh();
+  }
+  syncHashOnScroll = true;
 }
 
 export function initSectionNav() {
@@ -77,7 +91,13 @@ export function initSectionNav() {
   const sections = [...document.querySelectorAll('[data-section]')];
   if (!nav || !sections.length) return;
 
+  const lastIndex = sections.length - 1;
+
   nav.innerHTML = `
+    <button type="button" class="section-nav__step is-disabled" data-nav-prev aria-disabled="true">
+      <span class="section-nav__label" data-nav-prev-label></span>
+      <span class="section-nav__arrow section-nav__arrow--prev" aria-hidden="true"></span>
+    </button>
     <ol class="section-nav__list">
       ${sections.map((section) => `
         <li>
@@ -86,11 +106,26 @@ export function initSectionNav() {
             <span class="section-nav__dot" aria-hidden="true"></span>
           </a>
         </li>`).join('')}
-    </ol>`;
+    </ol>
+    <button type="button" class="section-nav__step" data-nav-next>
+      <span class="section-nav__label" data-nav-next-label></span>
+      <span class="section-nav__arrow section-nav__arrow--next" aria-hidden="true"></span>
+    </button>`;
 
   const links = new Map(
     [...nav.querySelectorAll('[data-nav-link]')].map((link) => [link.dataset.navLink, link])
   );
+  const prevBtn = nav.querySelector('[data-nav-prev]');
+  const nextBtn = nav.querySelector('[data-nav-next]');
+  const prevLabel = nav.querySelector('[data-nav-prev-label]');
+  const nextLabel = nav.querySelector('[data-nav-next-label]');
+  let activeIndex = 0;
+
+  const setStepState = (btn, enabled) => {
+    btn.classList.toggle('is-disabled', !enabled);
+    btn.toggleAttribute('disabled', !enabled);
+    btn.setAttribute('aria-disabled', String(!enabled));
+  };
 
   const updateLabels = () => {
     sections.forEach((section) => {
@@ -100,16 +135,39 @@ export function initSectionNav() {
         ? t('nav.home')
         : section.querySelector('h2')?.textContent ?? section.id;
     });
+    prevLabel.textContent = t('nav.prev');
+    nextLabel.textContent = t('nav.next');
+    prevBtn.setAttribute('aria-label', t('nav.prev'));
+    nextBtn.setAttribute('aria-label', t('nav.next'));
   };
 
   const setActive = (id) => {
+    const index = sections.findIndex((section) => section.id === id);
+    if (index < 0) return;
+    activeIndex = index;
+
     links.forEach((link, key) => {
       const active = key === id;
       link.classList.toggle('is-active', active);
       if (active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+
+    setStepState(prevBtn, activeIndex > 0);
+    setStepState(nextBtn, activeIndex < lastIndex);
   };
+
+  const goToOffset = (offset) => {
+    const target = sections[activeIndex + offset];
+    if (!target) return;
+    scrollToSection(target);
+    setHash(target);
+  };
+
+  prevBtn.addEventListener('click', () => goToOffset(-1));
+  nextBtn.addEventListener('click', () => goToOffset(1));
+
+  applyActiveSection = setActive;
 
   sections.forEach((section) => {
     ScrollTrigger.create({
@@ -117,12 +175,17 @@ export function initSectionNav() {
       start: 'top center',
       end: 'bottom center',
       onToggle: (self) => {
-        if (self.isActive) setActive(section.id);
+        if (!self.isActive) return;
+        setActive(section.id);
+        if (syncHashOnScroll) setHash(section);
       },
     });
   });
 
   updateLabels();
-  setActive(sections[0].id);
+  // Prefer deep-link section over assuming #inicio (ScrollTriggers may still
+  // report inicio while scroll is at 0, before initScrollLinks jumps).
+  const boot = resolveTarget(window.location.hash) ?? sections[0];
+  setActive(boot.id);
   onLocaleChange(updateLabels);
 }

@@ -20,23 +20,20 @@ function escapeHtml(value) {
     .replaceAll("'", '&#39;');
 }
 
-function summaryToHtml(text) {
+function summaryToHtml(text, { overDark = false } = {}) {
+  const classAttr = overDark ? ' class="over-dark"' : '';
   return text
     .split('\n')
     .map((paragraph) => paragraph.trim())
     .filter(Boolean)
     .map((paragraph) => {
       const html = escapeHtml(paragraph).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-      return `<p>${html}</p>`;
+      return `<p${classAttr}>${html}</p>`;
     })
     .join('');
 }
 
-function pad(n) {
-  return String(n).padStart(2, '0');
-}
-
-function sectionTemplate(project, index, total) {
+function sectionTemplate(project, index) {
   const next = projects[index + 1];
   const nextHref = next ? `#${next.slug}` : '#inicio';
   const nextKey = next ? 'project.next' : 'project.backHome';
@@ -50,7 +47,6 @@ function sectionTemplate(project, index, total) {
           <img class="project__layer" src="${escapeHtml(project.cover.mobile)}" alt="" width="1200" height="675" loading="lazy" decoding="async" data-layer="mobile" />
         </figure>
         <div class="project__content">
-          <p class="project__index" data-reveal><span>${pad(index + 1)}</span> / ${pad(total)}</p>
           <h2 class="project__title" id="${slug}-title" data-reveal>${escapeHtml(project.title)}</h2>
           <p class="project__role" data-reveal data-project-role></p>
           <div class="project__summary" data-reveal data-project-summary></div>
@@ -74,7 +70,9 @@ function updateLocalizedContent(root) {
     if (!project) return;
 
     section.querySelector('[data-project-role]').textContent = localized(project.role);
-    section.querySelector('[data-project-summary]').innerHTML = summaryToHtml(localized(project.summary));
+    section.querySelector('[data-project-summary]').innerHTML = summaryToHtml(localized(project.summary), {
+      overDark: Boolean(project.overDark),
+    });
     section.querySelector('[data-project-image]').alt = tf('project.imageAlt', { title: project.title });
   });
 }
@@ -84,12 +82,18 @@ export function renderProjectSections() {
   if (!root) return;
 
   root.innerHTML = projects
-    .map((project, index) => sectionTemplate(project, index, projects.length))
+    .map((project, index) => sectionTemplate(project, index))
     .join('');
 
   root.querySelectorAll('[data-project-id]').forEach((section) => {
     const project = projects.find((p) => p.id === section.dataset.projectId);
     section.style.setProperty('--project-gradient', project?.gradient || FALLBACK_GRADIENT);
+    if (project?.bg) {
+      section.style.setProperty('--project-bg-layer', `url("${project.bg}")`);
+    }
+    if (project?.titleColor) {
+      section.style.setProperty('--project-title-color', project.titleColor);
+    }
   });
 
   onLocaleChange(() => updateLocalizedContent(root));

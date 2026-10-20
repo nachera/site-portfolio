@@ -13,6 +13,8 @@ export default {
   nav: {
     label: 'Sections',
     home: 'Home',
+    prev: 'Previous',
+    next: 'Next',
   },
   hero: {
     ctaProjects: 'View projects',

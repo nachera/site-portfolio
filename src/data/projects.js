@@ -27,6 +27,8 @@ export const projects = [
       '/projects/img/gymapp/gymapp-mobile-4.webp',
       '/projects/img/gymapp/gymapp-mobile-5.webp',
     ],
+    bg: '/projects/img/gymapp/gymapp-bg.webp',
+    titleColor: '#f0981a',
     gradient: 'linear-gradient(#ffae44, #ffdcad)',
     summary: {
       es: 'Proyecto realizado de manera independiente para **GymApp**, una aplicación orientada a la gestión de gimnasios. \n Mi trabajo abarcó el **diseño UX/UI y desarrollo frontend de una landing page institucional**, con especial foco en jerarquía visual, claridad de contenidos y experiencia responsive. \n El proceso incluyó la creación de **mockups** y un **prototipo interactivo en Figma**, definiendo componentes, estilos y una paleta de colores alineada con la identidad de la marca. Finalmente, implementé la interfaz utilizando **HTML, CSS y JavaScript**.',
@@ -42,7 +44,7 @@ export const projects = [
     url: 'https://demo.awacommerce.com',
     cover: {
       desktop: '/projects/img/awacommerce/awacommerce-card-desktop.webp',
-      mobile: '/projects/img/awacommerce/awacommerce-card-mobile.webp',
+      mobile: '/projects/img/awacommerce/awacommerce-card-mobile-inverted.webp',
     },
     gallery: [
       '/projects/img/awacommerce/awacommerce-desktop-1.webp',
@@ -56,6 +58,8 @@ export const projects = [
       '/projects/img/awacommerce/awacommerce-mobile-3.webp',
       '/projects/img/awacommerce/awacommerce-mobile-4.webp',
     ],
+    bg: '/projects/img/awacommerce/awacommerce-bg.webp',
+    titleColor: '#9ddcff',
     gradient: 'linear-gradient(rgb(39 136 186), rgb(140 211 246))',
     summary: {
       es: '**Awacommerce** es una plataforma de e-commerce diseñada y desarrollada desde cero para **Awalabs**, empresa en la que trabajé durante más de 7 años. Utiliza **NetSuite** como backend y **React** para el desarrollo del frontend. \n Tuve a mi cargo el **diseño integral del producto**, definiendo su estructura, flujos e interfaces y desarrollando los **wireframes y mockups** de la plataforma. También participé activamente en su implementación frontend, llevando los diseños a una interfaz funcional. \n Este proyecto fue especialmente significativo al representar mi **primer trabajo con React**, combinando por primera vez de manera integral el diseño de producto con el desarrollo frontend dentro de una plataforma creada desde cero.',
@@ -85,6 +89,9 @@ export const projects = [
       '/projects/img/artemisa/artemisa-mobile-3.webp',
       '/projects/img/artemisa/artemisa-mobile-4.webp',
     ],
+    bg: '/projects/img/artemisa/artemisa-bg.webp',
+    titleColor: '#0a6987',
+    overDark: true,
     gradient: 'linear-gradient(rgb(20 160 148), rgb(130 235 234))',
     summary: {
       es: 'Artemisa es un residencial para adultos mayores para el cual desarrollé de manera independiente el **rediseño y desarrollo completo de su sitio web institucional**. \n El desafío principal fue modernizar una web existente y construir una identidad que transmitiera calidez, confianza y una sensación de cuidado, a través de una **interfaz limpia, liviana y visualmente equilibrada**. \n Como punto de partida, realicé el **diseño en Figma**, desarrollando posteriormente un **prototipo interactivo** para presentar la propuesta al cliente y realizar los ajustes necesarios a partir de su feedback. Una vez aprobada la propuesta, llevé adelante la **implementación completa del sitio**, con especial foco en **responsive design**, asegurando una experiencia consistente en diferentes dispositivos',
@@ -100,7 +107,7 @@ export const projects = [
     url: 'https://hammernutrition.com',
     cover: {
       desktop: '/projects/img/hammer/hammer-card-desktop.webp',
-      mobile: '/projects/img/hammer/hammer-card-mobile.webp',
+      mobile: '/projects/img/hammer/hammer-card-mobile-inverted.webp',
     },
     gallery: [
       '/projects/img/hammer/hammer-desktop-1.webp',
@@ -116,6 +123,8 @@ export const projects = [
       '/projects/img/hammer/hammer-mobile-4.webp',
       '/projects/img/hammer/hammer-mobile-5.webp',
     ],
+    bg: '/projects/img/hammer/hammer-bg.webp',
+    titleColor: '#ffc3c8',
     gradient: 'linear-gradient( rgb(206 33 48),rgb(255 141 161))',
     summary: {
       es: 'Como parte del equipo de **Awalabs**, participé en el **rediseño y posterior implementación** del e-commerce de **Hammer Nutrition**, empresa estadounidense especializada en productos de nutrición y suplementos deportivos. \n El objetivo principal del proyecto fue **actualizar visualmente** una plataforma que contaba con varios años, mejorando al mismo tiempo su estructura y experiencia de usuario. Trabajé en el diseño de la mayoría de las secciones, creando **mockups** a partir de los lineamientos visuales proporcionados por el cliente, incluyendo **colores y tipografías**. \n Uno de los principales desafíos fue el **rediseño completo de la navegación**, que incluyó la creación e implementación de un **mega menu** para organizar y facilitar el acceso a las distintas categorías y contenidos del e-commerce.',
@@ -147,6 +156,9 @@ export const projects = [
       '/projects/img/matter/matter-mobile-4.webp',
       '/projects/img/matter/matter-mobile-5.webp',
     ],
+    bg: '/projects/img/matter/matter-bg.webp',
+    titleColor: '#303030',
+    overDark: true,
     gradient: 'linear-gradient(rgb(94 109 85), rgb(187 216 185))',
     summary: {
       es: 'En 2024 me incorporé al proyecto de **Matter Surfaces**, empresa especializada en la fabricación de alfombras y tapizados, como parte del equipo de **Awalabs**. \n El e- commerce ya contaba con varios años de desarrollo y requería una actualización tanto visual como funcional. \n Comencé trabajando en el **rediseño de distintas áreas de la plataforma**, mejorando su apariencia, estructura y experiencia de usuario. \n Durante 2025 realizamos una migración completa a una nueva versión de SuiteCommerce. En esta etapa nos enfocamos especialmente en **responsive design, performance y usabilidad**. \n Mi participación abarcó desde la **concepción y diseño de interfaces hasta su implementación en frontend**, trabajando con tecnologías como **Handlebars, Sass y Backbone.js**.',
