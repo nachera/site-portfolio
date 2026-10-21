@@ -178,6 +178,7 @@ a {
 
 
 .section-nav {
+  --nav-accent: var(--fg);
   position: fixed;
   top: 50%;
   right: calc(var(--gutter) * 0.5);
@@ -288,12 +289,12 @@ a {
 
 .section-nav__link:hover .section-nav__dot,
 .section-nav__step:hover .section-nav__arrow {
-  background: var(--fg);
+  background: var(--nav-accent);
 }
 
 .section-nav__link.is-active .section-nav__dot {
   height: 22px;
-  background: var(--fg);
+  background: var(--nav-accent);
 }
 
 .section-nav__step.is-disabled {
@@ -544,9 +545,10 @@ a {
   justify-content: center;
   gap: 0.5rem;
   min-height: 3.25rem;
-  padding: 0.9rem 1.5rem;
+  padding: 0.7rem 1.2rem;
   border: 0;
-  border-radius: 999px;
+  appearance: none;
+  border-radius: 16px 8px;
   font: inherit;
   font-size: 1rem;
   font-weight: 500;
@@ -556,7 +558,9 @@ a {
   transition:
     transform 0.3s var(--ease),
     box-shadow 0.3s var(--ease),
-    background-color 0.3s var(--ease);
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease);
 }
 
 .btn svg {
@@ -573,12 +577,21 @@ a {
 }
 
 .btn-primary {
-  background: var(--brand-gradient);
-  color: var(--accent-fg);
+  border: 2px solid var(--project-title-color, var(--fg));
+  background: transparent;
+  color: #e1e1e1;
 }
 
 .btn-primary:hover {
-  box-shadow: 0 10px 30px -10px rgb(39 69 145 / 55%);
+  box-shadow: 0 0 10px 0 var(--project-title-color, var(--fg));
+}
+
+.over-dark .btn-primary {
+  color: #232323;
+}
+
+.hero .btn-primary {
+  color: var(--project-title-color, var(--fg));
 }
 
 .btn-ghost {
@@ -743,6 +756,7 @@ a {
   color: #e1e1e1;
 }
 
+.over-dark .project__summary p,
 .project__summary p.over-dark {
   color: #232323;
 }
@@ -760,6 +774,221 @@ a {
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 2rem;
+}
+
+.project.is-showcase .project__inner {
+  pointer-events: none;
+}
+
+.project__showcase {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: clamp(4.5rem, 10vh, 6rem) calc(var(--gutter) + 2.75rem) 2.25rem;
+  pointer-events: none;
+}
+
+.project.is-showcase .project__showcase {
+  pointer-events: auto;
+}
+
+.project__close {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.project__close-mark,
+.project__close-mark::before,
+.project__close-mark::after {
+  display: block;
+  width: 1.6rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--project-title-color, var(--fg));
+}
+
+.project__close-mark {
+  position: relative;
+  background: transparent;
+}
+
+.project__close-mark::before,
+.project__close-mark::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.project__close-mark::before {
+  transform: rotate(45deg);
+}
+
+.project__close-mark::after {
+  transform: rotate(-45deg);
+}
+
+.project__close:hover .project__close-mark::before,
+.project__close:hover .project__close-mark::after {
+  opacity: 0.7;
+}
+
+.project__close:focus-visible {
+  outline: 2px solid var(--project-title-color, var(--accent));
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.project__pairs {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+}
+
+.project__pair {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 3.5vw, 3.25rem);
+  pointer-events: none;
+}
+
+.project__pair.is-active {
+  pointer-events: auto;
+}
+
+.project__pair img {
+  display: block;
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.project__pair-desktop {
+  max-width: min(72%, 1180px);
+  border-radius: 5px;
+  border: 5px solid color(srgb 0 0 0 / 0.4);
+}
+
+.project__pair-mobile {
+  max-width: min(22%, 280px);
+  border-radius: 18px;
+  border: 5px solid color(srgb 0 0 0 / 0.4);
+}
+
+.project__showcase-title {
+  position: absolute;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.575rem, 1.35rem + 1.05vw, 2.0rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--project-title-color, var(--fg));
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.project__showcase-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-shrink: 0;
+  transform: translateY(-20px);
+}
+
+.project__pair-nav {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.project__pair-nav .section-nav__arrow {
+  background: var(--project-title-color, var(--fg));
+}
+
+.project__pair-nav--prev .section-nav__arrow {
+  transform: rotate(90deg);
+}
+
+.project__pair-nav--next .section-nav__arrow {
+  transform: rotate(-90deg);
+}
+
+.project__pair-nav:hover .section-nav__arrow {
+  opacity: 0.7;
+}
+
+.project__pair-nav:focus-visible {
+  outline: 2px solid var(--project-title-color, var(--accent));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.project__showcase[data-single] .project__showcase-nav {
+  display: none;
+}
+
+.project__bullets {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.project__bullet {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--project-title-color, #fff) 38%, transparent);
+  cursor: pointer;
+  transition:
+    width 0.28s var(--ease),
+    background-color 0.28s var(--ease);
+}
+
+.project__bullet:hover {
+  background: color-mix(in srgb, var(--project-title-color, #fff) 70%, transparent);
+}
+
+.project__bullet.is-active {
+  width: 18px;
+  background: var(--project-title-color, #fff);
+  pointer-events: none;
+}
+
+.project__bullet:focus-visible {
+  outline: 2px solid var(--project-title-color, var(--accent));
+  outline-offset: 2px;
 }
 
 @media (min-width: 1921px) {

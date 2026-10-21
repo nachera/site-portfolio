@@ -141,6 +141,14 @@ export function initSectionNav() {
     nextBtn.setAttribute('aria-label', t('nav.next'));
   };
 
+  const accentOf = (section) => {
+    const styles = getComputedStyle(section);
+    return (
+      styles.getPropertyValue('--project-title-color').trim()
+      || styles.getPropertyValue('--nav-accent').trim()
+    );
+  };
+
   const setActive = (id) => {
     const index = sections.findIndex((section) => section.id === id);
     if (index < 0) return;
@@ -152,6 +160,10 @@ export function initSectionNav() {
       if (active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+
+    const accent = accentOf(sections[index]);
+    if (accent) nav.style.setProperty('--nav-accent', accent);
+    else nav.style.removeProperty('--nav-accent');
 
     setStepState(prevBtn, activeIndex > 0);
     setStepState(nextBtn, activeIndex < lastIndex);

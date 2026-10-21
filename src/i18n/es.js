@@ -31,8 +31,14 @@ export default {
   },
   project: {
     liveSite: 'Ver sitio en vivo',
+    more: 'Ver más',
+    close: 'Cerrar',
     next: 'Siguiente proyecto',
     backHome: 'Volver al inicio',
     imageAlt: '{title} — vista del proyecto',
+    prevSlide: 'Anterior',
+    nextSlide: 'Siguiente',
+    pairAlt: '{title} — vista {index}',
+    bullet: '{title} — {current} de {total}',
   },
 };

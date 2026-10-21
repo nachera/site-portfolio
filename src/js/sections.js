@@ -1,16 +1,6 @@
 import { FALLBACK_GRADIENT, projects } from '../data/projects.js';
 import { localized, onLocaleChange, tf } from '../i18n/index.js';
 
-const ARROW_DOWN = `
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-    <path d="M15.4444 11.5556L10 17L4.55556 11.5556M10 17V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-  </svg>`;
-
-const ARROW_UP = `
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-    <path d="M4.55556 8.44444L10 3L15.4444 8.44444M10 3V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-  </svg>`;
-
 function escapeHtml(value) {
   return String(value)
     .replaceAll('&', '&amp;')
@@ -33,14 +23,11 @@ function summaryToHtml(text, { overDark = false } = {}) {
     .join('');
 }
 
-function sectionTemplate(project, index) {
-  const next = projects[index + 1];
-  const nextHref = next ? `#${next.slug}` : '#inicio';
-  const nextKey = next ? 'project.next' : 'project.backHome';
+function sectionTemplate(project) {
   const slug = escapeHtml(project.slug);
 
   return `
-    <section class="section project" id="${slug}" tabindex="-1" aria-labelledby="${slug}-title" data-section data-project-id="${escapeHtml(project.id)}">
+    <section class="section project${project.overDark ? ' over-dark' : ''}" id="${slug}" tabindex="-1" aria-labelledby="${slug}-title" data-section data-project-id="${escapeHtml(project.id)}">
       <div class="section__inner project__inner">
         <figure class="project__media">
           <img class="project__layer" src="${escapeHtml(project.cover.desktop)}" alt="" width="1200" height="675" loading="lazy" decoding="async" data-layer="desktop" data-project-image />
@@ -51,14 +38,26 @@ function sectionTemplate(project, index) {
           <p class="project__role" data-reveal data-project-role></p>
           <div class="project__summary" data-reveal data-project-summary></div>
           <div class="project__actions" data-reveal>
-            <a class="btn btn-primary" href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="project.liveSite"></span>
-            </a>
-            <a class="btn btn-ghost" href="${nextHref}">
-              <span data-i18n="${nextKey}"></span>
-              ${next ? ARROW_DOWN : ARROW_UP}
-            </a>
+            <button type="button" class="btn btn-primary" data-project-more aria-expanded="false">
+              <span data-i18n="project.more"></span>
+            </button>
           </div>
+        </div>
+      </div>
+      <div class="project__showcase" data-project-showcase>
+        <button type="button" class="project__close" data-project-close>
+          <span class="project__close-mark" aria-hidden="true"></span>
+        </button>
+        <div class="project__pairs" data-project-pairs></div>
+        <p class="project__showcase-title" data-showcase-title aria-hidden="true"></p>
+        <div class="project__showcase-nav">
+          <button type="button" class="project__pair-nav project__pair-nav--prev" data-pair-prev>
+            <span class="section-nav__arrow section-nav__arrow--next" aria-hidden="true"></span>
+          </button>
+          <div class="project__bullets" data-project-bullets role="tablist"></div>
+          <button type="button" class="project__pair-nav project__pair-nav--next" data-pair-next>
+            <span class="section-nav__arrow section-nav__arrow--next" aria-hidden="true"></span>
+          </button>
         </div>
       </div>
     </section>`;
@@ -82,7 +81,7 @@ export function renderProjectSections() {
   if (!root) return;
 
   root.innerHTML = projects
-    .map((project, index) => sectionTemplate(project, index))
+    .map((project) => sectionTemplate(project))
     .join('');
 
   root.querySelectorAll('[data-project-id]').forEach((section) => {
