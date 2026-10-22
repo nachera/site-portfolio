@@ -131,6 +131,7 @@ function syncLangSwitch({ instant = true } = {}) {
   if (!root) return;
 
   root.setAttribute('aria-label', t('lang.switchLabel'));
+  root.dataset.locale = currentLocale;
   root.querySelectorAll('[data-locale]').forEach((btn) => {
     const active = btn.dataset.locale === currentLocale;
     btn.classList.toggle('is-active', active);

@@ -92,11 +92,15 @@ export function initSectionNav() {
   if (!nav || !sections.length) return;
 
   const lastIndex = sections.length - 1;
+  const arrow = (dir) => `
+    <svg class="section-nav__arrow section-nav__arrow--${dir}" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M15.4446 8.44444L10.0001 3L4.55566 8.44444M10.0001 3V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
 
   nav.innerHTML = `
     <button type="button" class="section-nav__step is-disabled" data-nav-prev aria-disabled="true">
       <span class="section-nav__label" data-nav-prev-label></span>
-      <span class="section-nav__arrow section-nav__arrow--prev" aria-hidden="true"></span>
+      ${arrow('prev')}
     </button>
     <ol class="section-nav__list">
       ${sections.map((section) => `
@@ -109,7 +113,7 @@ export function initSectionNav() {
     </ol>
     <button type="button" class="section-nav__step" data-nav-next>
       <span class="section-nav__label" data-nav-next-label></span>
-      <span class="section-nav__arrow section-nav__arrow--next" aria-hidden="true"></span>
+      ${arrow('next')}
     </button>`;
 
   const links = new Map(
@@ -162,8 +166,14 @@ export function initSectionNav() {
     });
 
     const accent = accentOf(sections[index]);
-    if (accent) nav.style.setProperty('--nav-accent', accent);
-    else nav.style.removeProperty('--nav-accent');
+    if (accent) {
+      nav.style.setProperty('--nav-accent', accent);
+      nav.style.setProperty('--project-title-color', accent);
+    } else {
+      nav.style.removeProperty('--nav-accent');
+      nav.style.removeProperty('--project-title-color');
+    }
+    nav.dataset.activeSection = id;
 
     setStepState(prevBtn, activeIndex > 0);
     setStepState(nextBtn, activeIndex < lastIndex);

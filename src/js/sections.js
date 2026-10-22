@@ -52,11 +52,15 @@ function sectionTemplate(project) {
         <p class="project__showcase-title" data-showcase-title aria-hidden="true"></p>
         <div class="project__showcase-nav">
           <button type="button" class="project__pair-nav project__pair-nav--prev" data-pair-prev>
-            <span class="section-nav__arrow section-nav__arrow--next" aria-hidden="true"></span>
+            <svg class="section-nav__arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M15.4446 8.44444L10.0001 3L4.55566 8.44444M10.0001 3V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </button>
           <div class="project__bullets" data-project-bullets role="tablist"></div>
           <button type="button" class="project__pair-nav project__pair-nav--next" data-pair-next>
-            <span class="section-nav__arrow section-nav__arrow--next" aria-hidden="true"></span>
+            <svg class="section-nav__arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M15.4446 8.44444L10.0001 3L4.55566 8.44444M10.0001 3V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </button>
         </div>
       </div>

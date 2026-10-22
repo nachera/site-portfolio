@@ -19,9 +19,9 @@ export default {
   hero: {
     ctaProjects: 'Ver proyectos',
     aboutBody: {
-      p1: 'Apasionado por el diseño y el desarrollo web, trabajo como <strong>UX/UI Designer</strong> y <strong>Web Developer</strong> desde hace más de 10 años, combinando diseño de interfaces y desarrollo frontend para crear experiencias digitales modernas, funcionales y responsivas.',
-      p2: 'Mi trabajo abarca desde la creación de <strong>wireframes</strong>, <strong>mockups</strong> y <strong>prototipos interactivos</strong> hasta la implementación de las interfaces en frontend.',
-      p3: 'Trabajo con herramientas como <strong>Figma</strong> y Adobe Creative Cloud, y tecnologías como <strong>HTML</strong>, <strong>CSS</strong>, <strong>JavaScript</strong> y <strong>React</strong>, incorporando recientemente herramientas de IA como <strong>Claude</strong> y <strong>Cursor</strong> en mi proceso de trabajo.',
+      p1: 'Apasionado por el diseño y el desarrollo web, trabajo como UX/UI Designer y Web Developer desde hace más de 10 años, combinando diseño de interfaces y desarrollo frontend para crear experiencias digitales modernas, funcionales y responsivas.',
+      p2: 'Mi trabajo abarca desde la creación de wireframes, mockups y prototipos interactivos hasta la implementación de las interfaces en frontend.',
+      p3: 'Trabajo con herramientas como Figma y Adobe Creative Cloud, y tecnologías como HTML, CSS, JavaScript y React, incorporando recientemente herramientas de IA como Claude y Cursor en mi proceso de trabajo.',
     },
     cvTooltip: 'Curriculum vitae',
     cvLabel: 'Curriculum vitae',
@@ -31,7 +31,7 @@ export default {
   },
   project: {
     liveSite: 'Ver sitio en vivo',
-    more: 'Ver más',
+    more: 'Explorar',
     close: 'Cerrar',
     next: 'Siguiente proyecto',
     backHome: 'Volver al inicio',

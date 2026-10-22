@@ -19,9 +19,9 @@ export default {
   hero: {
     ctaProjects: 'View projects',
     aboutBody: {
-      p1: "I'm passionate about design and web development. For over ten years I've worked as a <strong>UX/UI Designer</strong> and <strong>Frontend Developer</strong>, combining interface design with frontend development to build modern, functional, and responsive digital experiences.",
-      p2: 'My work spans <strong>wireframes</strong>, <strong>mockups</strong>, and <strong>interactive prototypes</strong> through to frontend implementation.',
-      p3: "I work with <strong>Figma</strong> and Adobe Creative Cloud, along with <strong>HTML</strong>, <strong>CSS</strong>, <strong>JavaScript</strong>, and <strong>React</strong>. I've recently integrated AI tools such as <strong>Claude</strong> and <strong>Cursor</strong> into my workflow.",
+      p1: "I'm passionate about design and web development. For over ten years I've worked as a UX/UI Designer and Frontend Developer, combining interface design with frontend development to build modern, functional, and responsive digital experiences.",
+      p2: 'My work spans wireframes, mockups, and interactive prototypes through to frontend implementation.',
+      p3: "I work with Figma and Adobe Creative Cloud, along with HTML, CSS, JavaScript, and React. I've recently integrated AI tools such as Claude and Cursor into my workflow.",
     },
     cvTooltip: 'Resume',
     cvLabel: 'Resume',
@@ -31,7 +31,7 @@ export default {
   },
   project: {
     liveSite: 'View live site',
-    more: 'See more',
+    more: 'Explore',
     close: 'Close',
     next: 'Next project',
     backHome: 'Back to top',

@@ -89,25 +89,7 @@ function projectReveals() {
     const layerIn = { duration: 1.6 };
 
     if (desktop) tl.from(desktop, { ...layerIn, xPercent: -fromCenter }, 0);
-    if (mobile) {
-      tl.from(mobile, { ...layerIn, xPercent: fromCenter }, 0);
-
-      gsap.fromTo(
-        mobile,
-        { y: () => mobile.offsetHeight * 0.06 },
-        {
-          y: () => mobile.offsetHeight * -0.06,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
-    }
+    if (mobile) tl.from(mobile, { ...layerIn, xPercent: fromCenter }, 0);
     if (content) tl.from(content, { ...layerIn, xPercent: fromCenter }, 0);
 
     const layers = [desktop, mobile].filter(Boolean);

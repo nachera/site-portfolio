@@ -164,7 +164,7 @@ function createShowcase(section, { onOpen } = {}) {
 
     const stage = showcase.getBoundingClientRect();
     const titleTop = desktop && titleEl
-      ? desktop.getBoundingClientRect().top - stage.top - titleEl.offsetHeight - 18
+      ? desktop.getBoundingClientRect().top - stage.top - titleEl.offsetHeight - 16
       : 0;
 
     if (titleEl && desktop) {
@@ -179,7 +179,7 @@ function createShowcase(section, { onOpen } = {}) {
       left: edge.right - stage.left - closeBtn.offsetWidth,
       top: titleEl
         ? titleTop + (titleEl.offsetHeight - closeBtn.offsetHeight) / 2
-        : edge.top - stage.top - closeBtn.offsetHeight - 18,
+        : edge.top - stage.top - closeBtn.offsetHeight - 16,
     });
   }
 

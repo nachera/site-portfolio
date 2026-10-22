@@ -111,22 +111,21 @@ a {
 
 .site-controls {
   position: fixed;
-  top: var(--gutter);
-  right: var(--gutter);
+  top: calc(var(--gutter) * 0.8);
+  right: calc(var(--gutter) * 0.8);
   z-index: 50;
 }
 
 .lang-switch {
-  --lang-pad: 0.25rem;
-  --lang-btn-size: 2.25rem;
+  --lang-pad: 0.225rem;
+  --lang-btn-size: 2.025rem;
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.15rem;
+  gap: 0.135rem;
   padding: var(--lang-pad);
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgb(255 255 255 / 55%);
+  background: rgb(0 0 0 / 29%);
   backdrop-filter: blur(15px);
 }
 
@@ -137,10 +136,26 @@ a {
   z-index: 0;
   width: var(--lang-btn-size);
   height: var(--lang-btn-size);
+  overflow: hidden;
   border-radius: 50%;
-  background: var(--neutral-800);
+  background-color: var(--neutral-800);
+  background-image: url("/flags/es.svg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   transition: transform 0.4s var(--ease);
   pointer-events: none;
+}
+
+.lang-switch[data-locale="en"] .lang-switch__thumb {
+  background-image: url("/flags/en.svg");
+}
+
+.lang-switch__thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.5);
 }
 
 .lang-switch__btn {
@@ -154,9 +169,9 @@ a {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--fg-muted);
+  color: #e7e7e7;
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: 0.648rem;
   font-weight: 500;
   letter-spacing: 0.06em;
   cursor: pointer;
@@ -164,11 +179,12 @@ a {
 }
 
 .lang-switch__btn:hover {
-  color: var(--fg);
+  color: #fff;
 }
 
 .lang-switch__btn.is-active {
-  color: var(--accent-fg);
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.45);
 }
 
 .lang-switch__btn:focus-visible {
@@ -226,11 +242,9 @@ a {
   cursor: pointer;
 }
 
-.section-nav__dot,
-.section-nav__arrow,
-.section-nav__arrow::before,
-.section-nav__arrow::after {
+.section-nav__dot {
   width: 6px;
+  height: 6px;
   border-radius: 999px;
   background: var(--neutral-100);
   transition:
@@ -238,58 +252,32 @@ a {
     background-color 0.3s var(--ease);
 }
 
-.section-nav__dot {
-  height: 6px;
-}
-
 .section-nav__arrow {
-  position: relative;
-  height: 16px;
-  width: 4px;
+  display: block;
+  width: 22px;
+  height: 22px;
+  color: var(--neutral-100);
+  transition: color 0.3s var(--ease);
 }
 
-.section-nav__arrow::before,
-.section-nav__arrow::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  height: 14px;
-  background: inherit;
-  width: 4px;
+.section-nav__arrow--next {
+  transform: rotate(180deg);
 }
 
-/* Arms overlap the shaft so the join never shows a gap */
-.section-nav__arrow--prev::before,
-.section-nav__arrow--prev::after {
-  top: -4px;
-  transform-origin: center top;
+.section-nav[data-active-section="artemisa"] .section-nav__list .section-nav__link:not(.is-active):not(:hover) .section-nav__dot {
+  background: color-mix(in srgb, var(--project-title-color, #fff) 38%, transparent);
 }
 
-.section-nav__arrow--prev::before {
-  transform: rotate(-40deg) translateX(-1px);
+.section-nav[data-active-section="artemisa"] .section-nav__step:not(:hover) .section-nav__arrow {
+  color: color-mix(in srgb, var(--project-title-color, #fff) 38%, transparent);
 }
 
-.section-nav__arrow--prev::after {
-  transform: rotate(40deg) translateX(1px);
-}
-
-.section-nav__arrow--next::before,
-.section-nav__arrow--next::after {
-  bottom: -4px;
-  transform-origin: center bottom;
-}
-
-.section-nav__arrow--next::before {
-  transform: rotate(40deg) translateX(-1px);
-}
-
-.section-nav__arrow--next::after {
-  transform: rotate(-40deg) translateX(1px);
-}
-
-.section-nav__link:hover .section-nav__dot,
-.section-nav__step:hover .section-nav__arrow {
+.section-nav__link:hover .section-nav__dot {
   background: var(--nav-accent);
+}
+
+.section-nav__step:hover .section-nav__arrow {
+  color: var(--nav-accent);
 }
 
 .section-nav__link.is-active .section-nav__dot {
@@ -310,8 +298,10 @@ a {
   border-radius: 4px;
   background: var(--fg);
   color: var(--bg);
+  font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 500;
+  line-height: 1.55;
   white-space: nowrap;
   opacity: 0;
   transform: translate(6px, -50%);
@@ -368,6 +358,15 @@ a {
 }
 
 
+.hero {
+  --project-title-color: #62daff;
+  background-color: transparent;
+  background-image: url("/projects/img/home-bg-1.webp");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
 .hero__inner {
   display: flex;
   flex-direction: column;
@@ -385,12 +384,13 @@ a {
 
 .hero-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(2.6rem, 1.4rem + 5vw, 6rem);
+  font-size: clamp(2.6rem, 1.4rem + 5vw, 4rem);
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   font-kerning: none;
+  color: #f1f1f1;
+  text-shadow: 1px 1px 4px color(srgb 0 0 0 / 0.5);
 }
 
 /* Room for glyph overshoot inside SplitText line masks (line-height: 1 + tight tracking) */
@@ -404,12 +404,13 @@ a {
   font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.7rem);
   font-weight: 400;
   letter-spacing: -0.02em;
-  color: var(--fg-muted);
+  color: var(--project-title-color);
+  text-shadow: 0px 1px 4px color(srgb 0 0 0 / 0.5);
 }
 
 .hero-about {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   gap: clamp(1.5rem, 4vw, 4rem);
   width: 100%;
@@ -419,18 +420,20 @@ a {
 
 .hero-about__photo {
   flex-shrink: 0;
-  width: clamp(9rem, 18vw, 15rem);
+  width: clamp(9rem, 18vw, 13rem);
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
-  background: var(--neutral-200);
+  background: color(srgb 0 0 0 / 0.06);
+  margin-top: 40px;
+  border: 1px solid color(srgb 0 0 0 / 0.41);
 }
 
 .hero-about__photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(70%);
+  filter: grayscale(50%);
 }
 
 .hero-about__copy {
@@ -440,16 +443,14 @@ a {
 
 .hero-about__copy p {
   margin: 0;
-  font-size: clamp(0.95rem, 0.88rem + 0.3vw, 1.1rem);
+  font-size: clamp(0.95rem, 0.88rem + 0.3vw, 1.2rem);
   line-height: 1.6;
+  color: #efefef;
+  text-shadow: 0px 1px 2px color(srgb 0 0 0 / 0.5);
 }
 
 .hero-about__copy p+p {
   margin-top: 0.75rem;
-}
-
-.hero-about__copy strong {
-  font-weight: 500;
 }
 
 .hero-about__actions {
@@ -466,7 +467,7 @@ a {
   gap: 0.25rem;
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--fg-muted);
+  color: #d0d0d0;
 }
 
 .hero-about__location-text {
@@ -489,11 +490,10 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 9px;
+  padding: 6px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgb(255 255 255 / 60%);
-  color: var(--neutral-800);
+  background: rgb(0 0 0 / 29%);
+  color: #d8d8d8;
   transition:
     transform 0.25s var(--ease),
     box-shadow 0.25s var(--ease);
@@ -579,7 +579,7 @@ a {
 .btn-primary {
   border: 2px solid var(--project-title-color, var(--fg));
   background: transparent;
-  color: #e1e1e1;
+  color: var(--project-title-color, var(--fg));
 }
 
 .btn-primary:hover {
@@ -591,7 +591,9 @@ a {
 }
 
 .hero .btn-primary {
-  color: var(--project-title-color, var(--fg));
+  border-color: var(--project-title-color);
+  color: var(--project-title-color);
+  text-shadow: 0px 1px 2px color(srgb 0 0 0 / 0.5);
 }
 
 .btn-ghost {
@@ -901,10 +903,10 @@ a {
   position: absolute;
   margin: 0;
   font-family: var(--font-body);
-  font-size: clamp(1.575rem, 1.35rem + 1.05vw, 2.0rem);
+  font-size: clamp(1.575rem, 1.35rem + 1.05vw, 1.8rem);
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   color: var(--project-title-color, var(--fg));
   white-space: nowrap;
   pointer-events: none;
@@ -932,15 +934,15 @@ a {
 }
 
 .project__pair-nav .section-nav__arrow {
-  background: var(--project-title-color, var(--fg));
+  color: var(--project-title-color, var(--fg));
 }
 
 .project__pair-nav--prev .section-nav__arrow {
-  transform: rotate(90deg);
+  transform: rotate(-90deg);
 }
 
 .project__pair-nav--next .section-nav__arrow {
-  transform: rotate(-90deg);
+  transform: rotate(90deg);
 }
 
 .project__pair-nav:hover .section-nav__arrow {

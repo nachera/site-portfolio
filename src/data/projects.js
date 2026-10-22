@@ -28,7 +28,7 @@ export const projects = [
       '/projects/img/gymapp/gymapp-mobile-5.webp',
     ],
     bg: '/projects/img/gymapp/gymapp-bg.webp',
-    titleColor: '#ff9c0e',
+    titleColor: '#ffa11a',
     gradient: 'linear-gradient(#ffae44, #ffdcad)',
     summary: {
       es: 'Proyecto realizado de manera independiente para **GymApp**, una aplicación orientada a la gestión de gimnasios. \n Mi trabajo abarcó el **diseño UX/UI y desarrollo frontend de una landing page institucional**, con especial foco en jerarquía visual, claridad de contenidos y experiencia responsive. \n El proceso incluyó la creación de **mockups** y un **prototipo interactivo en Figma**, definiendo componentes, estilos y una paleta de colores alineada con la identidad de la marca. Finalmente, implementé la interfaz utilizando **HTML, CSS y JavaScript**.',
