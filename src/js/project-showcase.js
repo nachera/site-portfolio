@@ -39,7 +39,7 @@ function whenReady(img) {
   });
 }
 
-function createShowcase(section, { onOpen } = {}) {
+function createShowcase(section, { onOpen, onSync } = {}) {
   const project = projects.find((item) => item.id === section.dataset.projectId);
   const inner = section.querySelector('.project__inner');
   const showcase = section.querySelector('[data-project-showcase]');
@@ -152,11 +152,20 @@ function createShowcase(section, { onOpen } = {}) {
     );
   }
 
+  function compactShowcase() {
+    return window.matchMedia('(max-width: 1023px)').matches;
+  }
+
   function titleRise() {
     return titleEl ? titleEl.offsetHeight + 18 : 24;
   }
 
   function placeChrome() {
+    if (compactShowcase()) {
+      gsap.set([titleEl, closeBtn].filter(Boolean), { clearProps: 'left,top' });
+      return;
+    }
+
     const slide = slides[index];
     const desktop = slide?.querySelector('.project__pair-desktop');
     const mobile = slide?.querySelector('.project__pair-mobile');
@@ -242,6 +251,7 @@ function createShowcase(section, { onOpen } = {}) {
     }
     open = true;
     section.classList.add('is-showcase');
+    onSync?.();
     syncLabels();
     resetTitle();
     placeChrome();
@@ -275,6 +285,7 @@ function createShowcase(section, { onOpen } = {}) {
     resetTitle();
     open = false;
     section.classList.remove('is-showcase');
+    onSync?.();
     syncLabels();
     busy = false;
   }
@@ -308,6 +319,13 @@ function createShowcase(section, { onOpen } = {}) {
 
 export function initProjectShowcases() {
   const instances = [];
+  const syncOpen = () => {
+    document.documentElement.classList.toggle(
+      'is-showcase-open',
+      instances.some((item) => item.isOpen())
+    );
+  };
+
   document.querySelectorAll('[data-project-id]').forEach((section) => {
     const showcase = createShowcase(section, {
       onOpen: () => {
@@ -315,6 +333,7 @@ export function initProjectShowcases() {
           if (item.isOpen()) item.close();
         });
       },
+      onSync: syncOpen,
     });
     if (showcase) instances.push(showcase);
   });

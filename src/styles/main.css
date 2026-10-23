@@ -384,7 +384,7 @@ a {
 
 .hero-title {
   margin: 0;
-  font-size: clamp(2.6rem, 1.4rem + 5vw, 4rem);
+  font-size: clamp(2.6rem, 1.2rem + 5vw, 4rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -517,25 +517,23 @@ a {
 @media (max-width: 767px) {
   .hero__inner {
     align-items: stretch;
+    gap: clamp(2rem, 4vh, 4rem);
   }
 
   .hero-copy {
-    align-items: flex-start;
     text-align: left;
   }
 
   .hero-about {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
   }
 
   .hero-about__photo {
     width: 7.5rem;
+    margin-top: 0;
   }
 
-  .hero-cta {
-    justify-content: flex-start;
-  }
 }
 
 
@@ -1013,11 +1011,60 @@ a {
   .project:nth-child(even) .project__media {
     order: 0;
   }
+
+  .project__showcase {
+    gap: 0.75rem;
+    padding: 3.75rem var(--gutter) 1.25rem;
+  }
+
+  .project__showcase-title {
+    left: var(--gutter);
+    right: 3.25rem;
+    top: 1.05rem;
+    z-index: 4;
+    font-size: clamp(1.2rem, 1rem + 1.4vw, 1.55rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .project__close {
+    top: 0.65rem;
+    left: auto;
+    right: calc(var(--gutter) - 0.35rem);
+  }
+
+  .project__pair {
+    flex-direction: column;
+    gap: 0.9rem;
+    overflow: auto;
+  }
+
+  .project__pair .project__pair-desktop {
+    max-width: min(94%, 860px);
+    max-height: 58%;
+  }
+
+  .project__pair .project__pair-mobile {
+    max-width: min(40%, 200px);
+    max-height: 32%;
+  }
+
+  .project__showcase-nav {
+    transform: none;
+  }
+
+  html.is-showcase-open .section-nav,
+  html.is-showcase-open .site-controls {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
 }
 
 @media (max-width: 767px) {
   .section {
     padding-right: calc(var(--gutter) + 0.75rem);
+    padding-top: 70px;
   }
 
   .project__summary p {
