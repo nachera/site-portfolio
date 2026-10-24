@@ -44,7 +44,7 @@ function sectionTemplate(project) {
           </div>
         </div>
       </div>
-      <div class="project__showcase" data-project-showcase>
+        <div class="project__showcase" data-project-showcase data-device="mobile">
         <button type="button" class="project__close" data-project-close>
           <span class="project__close-mark" aria-hidden="true"></span>
         </button>
@@ -60,6 +60,16 @@ function sectionTemplate(project) {
           <button type="button" class="project__pair-nav project__pair-nav--next" data-pair-next>
             <svg class="section-nav__arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M15.4446 8.44444L10.0001 3L4.55566 8.44444M10.0001 3V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button type="button" class="project__device" data-device-switch>
+            <svg class="project__device-icon project__device-icon--desktop" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="2.5" y="3.25" width="15" height="9.5" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M7 16.25h6M10 12.75v3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <svg class="project__device-icon project__device-icon--mobile" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="6.25" y="2.25" width="7.5" height="15.5" rx="1.75" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M9 15.75h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
           </button>
         </div>

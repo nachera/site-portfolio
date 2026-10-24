@@ -40,5 +40,7 @@ export default {
     nextSlide: 'Next',
     pairAlt: '{title} — view {index}',
     bullet: '{title} — {current} of {total}',
+    viewDesktop: 'View desktop',
+    viewMobile: 'View mobile',
   },
 };

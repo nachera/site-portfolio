@@ -6,6 +6,7 @@ import { scrollToSection } from './scroll-nav.js';
 const FADE = 0.65;
 const SLIDE = 0.55;
 const OFFSET = 72;
+const SWIPE = 52;
 
 function reducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,6 +51,7 @@ function createShowcase(section, { onOpen, onSync } = {}) {
   const closeBtn = section.querySelector('[data-project-close]');
   const prevBtn = section.querySelector('[data-pair-prev]');
   const nextBtn = section.querySelector('[data-pair-next]');
+  const deviceBtn = section.querySelector('[data-device-switch]');
   const titleEl = section.querySelector('[data-showcase-title]');
 
   if (!project || !inner || !showcase || !pairsRoot || !moreBtn || !closeBtn) return null;
@@ -66,6 +68,8 @@ function createShowcase(section, { onOpen, onSync } = {}) {
   let slideTween = null;
   let fadeTween = null;
   let titleTween = null;
+  let deviceTween = null;
+  let device = 'mobile';
 
   gsap.set(showcase, { autoAlpha: 0 });
   if (titleEl) {
@@ -75,11 +79,98 @@ function createShowcase(section, { onOpen, onSync } = {}) {
 
   const duration = () => (reducedMotion() ? 0.01 : FADE);
 
+  function framesOf(slide) {
+    return {
+      desktop: slide?.querySelector('.project__pair-desktop'),
+      mobile: slide?.querySelector('.project__pair-mobile'),
+    };
+  }
+
+  function applyDeviceFrame(slide, next, { animate = false } = {}) {
+    const { desktop, mobile } = framesOf(slide);
+    if (!compactShowcase()) {
+      gsap.set([desktop, mobile].filter(Boolean), { autoAlpha: 1, scale: 1 });
+      return null;
+    }
+
+    const incoming = next === 'desktop' ? desktop : mobile;
+    const outgoing = next === 'desktop' ? mobile : desktop;
+    if (!incoming && !outgoing) return null;
+    if (!incoming || !outgoing) {
+      gsap.set((incoming ?? outgoing), { autoAlpha: 1, scale: 1 });
+      return null;
+    }
+
+    if (!animate || reducedMotion()) {
+      if (outgoing && outgoing !== incoming) gsap.set(outgoing, { autoAlpha: 0, scale: 0.96 });
+      if (incoming) gsap.set(incoming, { autoAlpha: 1, scale: 1 });
+      return null;
+    }
+
+    return gsap
+      .timeline()
+      .to(outgoing, { autoAlpha: 0, scale: 0.96, duration: 0.4, ease: 'expo.out' }, 0)
+      .fromTo(
+        incoming,
+        { autoAlpha: 0, scale: 1.04 },
+        { autoAlpha: 1, scale: 1, duration: 0.4, ease: 'expo.out' },
+        0.06
+      );
+  }
+
+  function syncDeviceIcons({ animate = false } = {}) {
+    if (!deviceBtn) return;
+    const deskIcon = deviceBtn.querySelector('.project__device-icon--desktop');
+    const phoneIcon = deviceBtn.querySelector('.project__device-icon--mobile');
+    const showDeskIcon = device === 'mobile';
+    if (!deskIcon || !phoneIcon) return;
+
+    if (animate && !reducedMotion()) {
+      gsap
+        .timeline()
+        .to(showDeskIcon ? phoneIcon : deskIcon, { autoAlpha: 0, duration: 0.18, ease: 'power2.out' }, 0)
+        .fromTo(
+          showDeskIcon ? deskIcon : phoneIcon,
+          { autoAlpha: 0 },
+          { autoAlpha: 1, duration: 0.22, ease: 'power2.out' },
+          0.06
+        );
+      return;
+    }
+
+    gsap.set(deskIcon, { autoAlpha: showDeskIcon ? 1 : 0 });
+    gsap.set(phoneIcon, { autoAlpha: showDeskIcon ? 0 : 1 });
+  }
+
+  function setDevice(next, { animate = false } = {}) {
+    const target = next === 'desktop' ? 'desktop' : 'mobile';
+    if (animate && target === device) return;
+
+    device = target;
+    showcase.dataset.device = device;
+    deviceTween?.kill();
+
+    const current = slides[index];
+    slides.forEach((slide) => {
+      const tween = applyDeviceFrame(slide, device, { animate: animate && slide === current });
+      if (tween) deviceTween = tween;
+    });
+
+    syncDeviceIcons({ animate });
+    if (!deviceBtn) return;
+    deviceBtn.setAttribute('aria-pressed', String(device === 'desktop'));
+    deviceBtn.setAttribute(
+      'aria-label',
+      t(device === 'mobile' ? 'project.viewDesktop' : 'project.viewMobile')
+    );
+  }
+
   function syncLabels() {
     closeBtn.setAttribute('aria-label', t('project.close'));
     prevBtn?.setAttribute('aria-label', t('project.prevSlide'));
     nextBtn?.setAttribute('aria-label', t('project.nextSlide'));
     moreBtn.setAttribute('aria-expanded', String(open));
+    setDevice(device);
   }
 
   function syncBullets() {
@@ -250,7 +341,8 @@ function createShowcase(section, { onOpen, onSync } = {}) {
       await buildPairs();
       built = true;
     }
-    await scrollToSection(section);
+    if (!compactShowcase()) await scrollToSection(section);
+    setDevice('mobile', { animate: false });
     open = true;
     section.classList.add('is-showcase');
     onSync?.();
@@ -278,6 +370,7 @@ function createShowcase(section, { onOpen, onSync } = {}) {
     slideTween?.kill();
     fadeTween?.kill();
     titleTween?.kill();
+    deviceTween?.kill();
     sliding = false;
     fadeTween = gsap
       .timeline()
@@ -292,10 +385,40 @@ function createShowcase(section, { onOpen, onSync } = {}) {
     busy = false;
   }
 
+  let swipeX = 0;
+  let swipeY = 0;
+  let swiping = false;
+
+  pairsRoot.addEventListener('pointerdown', (event) => {
+    if (!open || !compactShowcase() || slides.length <= 1) return;
+    if (event.target.closest('button')) return;
+    swiping = true;
+    swipeX = event.clientX;
+    swipeY = event.clientY;
+    pairsRoot.setPointerCapture?.(event.pointerId);
+  });
+
+  pairsRoot.addEventListener('pointerup', (event) => {
+    if (!swiping) return;
+    swiping = false;
+    const dx = event.clientX - swipeX;
+    const dy = event.clientY - swipeY;
+    if (Math.abs(dx) < SWIPE || Math.abs(dx) <= Math.abs(dy)) return;
+    goTo(index + (dx < 0 ? 1 : -1));
+  });
+
+  pairsRoot.addEventListener('pointercancel', () => {
+    swiping = false;
+  });
+
   moreBtn.addEventListener('click', () => show());
   closeBtn.addEventListener('click', () => hide());
   prevBtn?.addEventListener('click', () => goTo(index - 1));
   nextBtn?.addEventListener('click', () => goTo(index + 1));
+  deviceBtn?.addEventListener('click', () => {
+    if (deviceTween?.isActive?.()) return;
+    setDevice(device === 'mobile' ? 'desktop' : 'mobile', { animate: true });
+  });
   bulletsRoot?.addEventListener('click', (event) => {
     const bullet = event.target.closest('[data-bullet-index]');
     if (bullet) goTo(Number(bullet.dataset.bulletIndex));
@@ -308,7 +431,9 @@ function createShowcase(section, { onOpen, onSync } = {}) {
   syncLabels();
 
   window.addEventListener('resize', () => {
-    if (open) placeChrome();
+    if (!open) return;
+    placeChrome();
+    setDevice(device, { animate: false });
   });
 
   return {
