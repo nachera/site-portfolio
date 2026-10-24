@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 import { projects } from '../data/projects.js';
 import { onLocaleChange, t, tf } from '../i18n/index.js';
+import { scrollToSection } from './scroll-nav.js';
 
 const FADE = 0.65;
 const SLIDE = 0.55;
@@ -249,6 +250,7 @@ function createShowcase(section, { onOpen, onSync } = {}) {
       await buildPairs();
       built = true;
     }
+    await scrollToSection(section);
     open = true;
     section.classList.add('is-showcase');
     onSync?.();
@@ -319,11 +321,31 @@ function createShowcase(section, { onOpen, onSync } = {}) {
 
 export function initProjectShowcases() {
   const instances = [];
+  const body = document.body;
+  let lockY = 0;
+  let locked = false;
+
   const syncOpen = () => {
-    document.documentElement.classList.toggle(
-      'is-showcase-open',
-      instances.some((item) => item.isOpen())
-    );
+    const anyOpen = instances.some((item) => item.isOpen());
+    document.documentElement.classList.toggle('is-showcase-open', anyOpen);
+
+    if (anyOpen && !locked) {
+      lockY = window.scrollY;
+      locked = true;
+      body.style.position = 'fixed';
+      body.style.top = `-${lockY}px`;
+      body.style.left = '0';
+      body.style.right = '0';
+      body.style.width = '100%';
+    } else if (!anyOpen && locked) {
+      locked = false;
+      body.style.position = '';
+      body.style.top = '';
+      body.style.left = '';
+      body.style.right = '';
+      body.style.width = '';
+      window.scrollTo(0, lockY);
+    }
   };
 
   document.querySelectorAll('[data-project-id]').forEach((section) => {

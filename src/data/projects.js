@@ -124,7 +124,7 @@ export const projects = [
       '/projects/img/hammer/hammer-mobile-5.webp',
     ],
     bg: '/projects/img/hammer/hammer-bg.webp',
-    titleColor: '#fc5866',
+    titleColor: '#ff7581',
     gradient: 'linear-gradient( rgb(206 33 48),rgb(255 141 161))',
     summary: {
       es: 'Como parte del equipo de **Awalabs**, participé en el **rediseño y posterior implementación** del e-commerce de **Hammer Nutrition**, empresa estadounidense especializada en productos de nutrición y suplementos deportivos. \n El objetivo principal del proyecto fue **actualizar visualmente** una plataforma que contaba con varios años, mejorando al mismo tiempo su estructura y experiencia de usuario. Trabajé en el diseño de la mayoría de las secciones, creando **mockups** a partir de los lineamientos visuales proporcionados por el cliente, incluyendo **colores y tipografías**. \n Uno de los principales desafíos fue el **rediseño completo de la navegación**, que incluyó la creación e implementación de un **mega menu** para organizar y facilitar el acceso a las distintas categorías y contenidos del e-commerce.',

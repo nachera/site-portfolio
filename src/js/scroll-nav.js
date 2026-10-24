@@ -45,16 +45,26 @@ export function scrollToSection(target, { instant = false } = {}) {
     const y = target.getBoundingClientRect().top + window.scrollY;
     window.scrollTo(0, y);
     focusTarget(target);
-    return;
+    return Promise.resolve();
   }
 
   const distance = Math.abs(target.getBoundingClientRect().top);
+  if (distance < 4) {
+    focusTarget(target);
+    return Promise.resolve();
+  }
 
-  gsap.to(window, {
-    scrollTo: { y: target, autoKill: true },
-    duration: durationFor(distance),
-    ease: EASE,
-    onComplete: () => focusTarget(target),
+  return new Promise((resolve) => {
+    gsap.to(window, {
+      scrollTo: { y: target, autoKill: true },
+      duration: durationFor(distance),
+      ease: EASE,
+      onComplete: () => {
+        focusTarget(target);
+        resolve();
+      },
+      onInterrupt: resolve,
+    });
   });
 }
 
