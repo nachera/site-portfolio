@@ -45,11 +45,13 @@ function sectionTemplate(project) {
         </div>
       </div>
         <div class="project__showcase" data-project-showcase data-device="mobile">
-        <button type="button" class="project__close" data-project-close>
-          <span class="project__close-mark" aria-hidden="true"></span>
-        </button>
+        <div class="project__showcase-heading" data-showcase-heading>
+          <p class="project__showcase-title" data-showcase-title aria-hidden="true"></p>
+          <button type="button" class="project__close" data-project-close>
+            <span class="project__close-mark" aria-hidden="true"></span>
+          </button>
+        </div>
         <div class="project__pairs" data-project-pairs></div>
-        <p class="project__showcase-title" data-showcase-title aria-hidden="true"></p>
         <div class="project__showcase-nav">
           <button type="button" class="project__pair-nav project__pair-nav--prev" data-pair-prev>
             <svg class="section-nav__arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">

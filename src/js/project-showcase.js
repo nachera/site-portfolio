@@ -52,6 +52,7 @@ function createShowcase(section, { onOpen, onSync } = {}) {
   const prevBtn = section.querySelector('[data-pair-prev]');
   const nextBtn = section.querySelector('[data-pair-next]');
   const deviceBtn = section.querySelector('[data-device-switch]');
+  const headingEl = section.querySelector('[data-showcase-heading]');
   const titleEl = section.querySelector('[data-showcase-title]');
 
   if (!project || !inner || !showcase || !pairsRoot || !moreBtn || !closeBtn) return null;
@@ -72,10 +73,8 @@ function createShowcase(section, { onOpen, onSync } = {}) {
   let device = 'mobile';
 
   gsap.set(showcase, { autoAlpha: 0 });
-  if (titleEl) {
-    titleEl.textContent = project.title;
-    gsap.set(titleEl, { autoAlpha: 0 });
-  }
+  if (titleEl) titleEl.textContent = project.title;
+  if (headingEl) gsap.set(headingEl, { autoAlpha: 0 });
 
   const duration = () => (reducedMotion() ? 0.01 : FADE);
 
@@ -249,56 +248,47 @@ function createShowcase(section, { onOpen, onSync } = {}) {
   }
 
   function titleRise() {
-    return titleEl ? titleEl.offsetHeight + 18 : 24;
+    return (headingEl ?? titleEl)?.offsetHeight + 18 || 24;
   }
 
   function placeChrome() {
+    if (!headingEl) return;
     if (compactShowcase()) {
-      gsap.set([titleEl, closeBtn].filter(Boolean), { clearProps: 'left,top' });
+      gsap.set(headingEl, { clearProps: 'left,top' });
       return;
     }
 
     const slide = slides[index];
     const desktop = slide?.querySelector('.project__pair-desktop');
     const mobile = slide?.querySelector('.project__pair-mobile');
-    if (!desktop && !mobile) return;
+    const anchor = desktop ?? mobile;
+    if (!anchor) return;
 
     const stage = showcase.getBoundingClientRect();
-    const titleTop = desktop && titleEl
-      ? desktop.getBoundingClientRect().top - stage.top - titleEl.offsetHeight - 16
-      : 0;
+    const titleHeight = titleEl?.offsetHeight || headingEl.offsetHeight;
+    const titleTop = anchor.getBoundingClientRect().top - stage.top - titleHeight - 16;
 
-    if (titleEl && desktop) {
-      gsap.set(titleEl, {
-        left: desktop.getBoundingClientRect().left - stage.left,
-        top: titleTop,
-      });
-    }
-
-    const edge = (mobile ?? desktop).getBoundingClientRect();
-    gsap.set(closeBtn, {
-      left: edge.right - stage.left - closeBtn.offsetWidth,
-      top: titleEl
-        ? titleTop + (titleEl.offsetHeight - closeBtn.offsetHeight) / 2
-        : edge.top - stage.top - closeBtn.offsetHeight - 16,
+    gsap.set(headingEl, {
+      left: (desktop ?? mobile).getBoundingClientRect().left - stage.left,
+      top: titleTop - (headingEl.offsetHeight - titleHeight) / 2,
     });
   }
 
   function revealTitle() {
-    if (!titleEl) return;
+    if (!headingEl) return;
     placeChrome();
     titleTween?.kill();
     titleTween = gsap.fromTo(
-      titleEl,
+      headingEl,
       { autoAlpha: 0, y: titleRise() },
       { autoAlpha: 1, y: 0, duration: reducedMotion() ? 0.01 : 0.75, ease: 'expo.out' }
     );
   }
 
   function resetTitle() {
-    if (!titleEl) return;
+    if (!headingEl) return;
     titleTween?.kill();
-    gsap.set(titleEl, { autoAlpha: 0, y: titleRise() });
+    gsap.set(headingEl, { autoAlpha: 0, y: titleRise() });
   }
 
   function goTo(rawIndex) {
