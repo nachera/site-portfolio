@@ -387,29 +387,42 @@ function createShowcase(section, { onOpen, onSync } = {}) {
 
   let swipeX = 0;
   let swipeY = 0;
-  let swiping = false;
+  let swipeId = null;
+  let swipeLocked = false;
+
+  function finishSwipe(event) {
+    if (swipeId == null || event.pointerId !== swipeId) return;
+    const dx = event.clientX - swipeX;
+    const dy = event.clientY - swipeY;
+    const locked = swipeLocked;
+    swipeId = null;
+    swipeLocked = false;
+    if (locked) return;
+    if (Math.abs(dx) < SWIPE || Math.abs(dx) <= Math.abs(dy)) return;
+    goTo(index + (dx < 0 ? 1 : -1));
+  }
 
   pairsRoot.addEventListener('pointerdown', (event) => {
     if (!open || !compactShowcase() || slides.length <= 1) return;
-    if (event.target.closest('button')) return;
-    swiping = true;
+    if (!event.isPrimary || event.target.closest('button')) return;
+    swipeId = event.pointerId;
+    swipeLocked = false;
     swipeX = event.clientX;
     swipeY = event.clientY;
     pairsRoot.setPointerCapture?.(event.pointerId);
   });
 
-  pairsRoot.addEventListener('pointerup', (event) => {
-    if (!swiping) return;
-    swiping = false;
+  pairsRoot.addEventListener('pointermove', (event) => {
+    if (swipeId == null || event.pointerId !== swipeId || swipeLocked) return;
     const dx = event.clientX - swipeX;
     const dy = event.clientY - swipeY;
     if (Math.abs(dx) < SWIPE || Math.abs(dx) <= Math.abs(dy)) return;
+    swipeLocked = true;
     goTo(index + (dx < 0 ? 1 : -1));
   });
 
-  pairsRoot.addEventListener('pointercancel', () => {
-    swiping = false;
-  });
+  pairsRoot.addEventListener('pointerup', finishSwipe);
+  pairsRoot.addEventListener('pointercancel', finishSwipe);
 
   moreBtn.addEventListener('click', () => show());
   closeBtn.addEventListener('click', () => hide());

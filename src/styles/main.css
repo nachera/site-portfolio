@@ -1112,8 +1112,9 @@ a {
     right: calc(var(--gutter) - 0.35rem);
   }
 
-  .project__pairs {
-    touch-action: pan-x;
+  .project__pairs,
+  .project__pairs img {
+    touch-action: none;
   }
 
   .project__pair .project__pair-desktop,
