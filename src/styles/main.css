@@ -498,7 +498,7 @@ a {
   overflow: hidden;
   background: color(srgb 0 0 0 / 0.06);
   margin-top: 40px;
-  border: 1px solid color(srgb 0 0 0 / 0.41);
+  border: 1px solid color(srgb 0 0 0 / 0.2);
 }
 
 .hero-about__photo img {
@@ -822,7 +822,7 @@ a {
   margin: 0;
   font-size: 1.1rem;
   line-height: 1.5;
-  color: #e1e1e1;
+  color: #d1d1d1;
 }
 
 .over-dark .project__summary p,
@@ -881,7 +881,7 @@ a {
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 1.4rem;
   pointer-events: none;
 }
 
@@ -897,42 +897,17 @@ a {
   background: transparent;
   cursor: pointer;
   pointer-events: auto;
+  border-radius: 50px;
+  transition: box-shadow 0.3s var(--ease);
 }
 
-.project__close-mark,
-.project__close-mark::before,
-.project__close-mark::after {
-  display: block;
-  width: 1.4rem;
-  height: 2px;
-  border-radius: 999px;
-  background: var(--project-title-color, var(--fg));
+.project__close:hover {
+  box-shadow: 0 0 10px 0 var(--project-title-color, var(--fg));
 }
 
-.project__close-mark {
-  position: relative;
-  background: transparent;
-}
-
-.project__close-mark::before,
-.project__close-mark::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-}
-
-.project__close-mark::before {
-  transform: rotate(45deg);
-}
-
-.project__close-mark::after {
-  transform: rotate(-45deg);
-}
-
-.project__close:hover .project__close-mark::before,
-.project__close:hover .project__close-mark::after {
-  opacity: 0.7;
+.project__close .section-nav__arrow {
+  color: var(--project-title-color, var(--fg));
+  transform: rotate(-90deg);
 }
 
 .project__close:focus-visible {
