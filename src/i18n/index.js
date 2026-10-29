@@ -97,8 +97,9 @@ function applyI18nDom(root = document) {
     if (key) el.setAttribute('data-tooltip', t(key));
   });
 
-  const cvLink = root.querySelector('[data-cv-link]');
-  if (cvLink) cvLink.setAttribute('href', t('hero.cvHref'));
+  root.querySelectorAll('[data-cv-link]').forEach((cvLink) => {
+    cvLink.setAttribute('href', t('hero.cvHref'));
+  });
 }
 
 function syncLangThumb({ instant = true } = {}) {

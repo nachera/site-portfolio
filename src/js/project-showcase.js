@@ -367,6 +367,7 @@ function createShowcase(section, { onOpen, onSync } = {}) {
       .to(showcase, { autoAlpha: 0, y: 24, duration: duration() * 0.78, ease: 'power2.in' }, 0)
       .to(inner, { autoAlpha: 1, y: 0, duration: duration(), ease: 'expo.out' }, reducedMotion() ? 0 : duration() * 0.7);
     await fadeTween;
+    gsap.set(showcase, { autoAlpha: 0, clearProps: 'transform' });
     resetTitle();
     open = false;
     section.classList.remove('is-showcase');
