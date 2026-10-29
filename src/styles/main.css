@@ -38,14 +38,6 @@
   src: url('/fonts/figtree-v9-latin-700.woff2') format('woff2');
 }
 
-@font-face {
-  font-display: swap;
-  font-family: 'Figtree';
-  font-style: normal;
-  font-weight: 900;
-  src: url('/fonts/figtree-v9-latin-900.woff2') format('woff2');
-}
-
 :root {
   --neutral-50: #fafafa;
   --neutral-100: #f4f4f5;
@@ -67,7 +59,6 @@
   --accent-fg: var(--neutral-50);
   --brand-gradient: linear-gradient(to right, #7036a8, #274591, #0093b6);
 
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-body: "Figtree", system-ui, sans-serif;
 
   --gutter: clamp(1.25rem, 5vw, 4rem);

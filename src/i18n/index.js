@@ -61,12 +61,22 @@ export function onLocaleChange(fn) {
   return () => listeners.delete(fn);
 }
 
+function setMeta(selector, value) {
+  const el = document.querySelector(selector);
+  if (el) el.setAttribute('content', value);
+}
+
 function applyMeta() {
   document.documentElement.lang = currentLocale;
-  document.title = t('meta.title');
-
-  const desc = document.querySelector('meta[name="description"]');
-  if (desc) desc.setAttribute('content', t('meta.description'));
+  const title = t('meta.title');
+  const description = t('meta.description');
+  document.title = title;
+  setMeta('meta[name="description"]', description);
+  setMeta('meta[property="og:title"]', title);
+  setMeta('meta[property="og:description"]', description);
+  setMeta('meta[property="og:locale"]', currentLocale === 'en' ? 'en_US' : 'es_UY');
+  setMeta('meta[name="twitter:title"]', title);
+  setMeta('meta[name="twitter:description"]', description);
 }
 
 function applyI18nDom(root = document) {
