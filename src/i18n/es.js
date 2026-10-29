@@ -19,9 +19,9 @@ export default {
   hero: {
     ctaProjects: 'Ver proyectos',
     aboutBody: {
-      p1: 'Apasionado por el diseño y el desarrollo web, trabajo como UX/UI Designer y Web Developer desde hace más de 10 años, combinando diseño de interfaces y desarrollo frontend para crear experiencias digitales modernas, funcionales y responsivas.',
-      p2: 'Mi trabajo abarca desde la creación de wireframes, mockups y prototipos interactivos hasta la implementación de las interfaces en frontend.',
-      p3: 'Trabajo con herramientas como Figma y Adobe Creative Cloud, y tecnologías como HTML, CSS, JavaScript y React, incorporando recientemente herramientas de IA como Claude y Cursor en mi proceso de trabajo.',
+      p1: 'Apasionado por el diseño y el desarrollo web, trabajo como UX/UI Designer y Web Developer desde hace más de 10 años, combinando diseño de interfaces y desarrollo frontend para crear experiencias digitales modernas, responsivas y funcionales.',
+      p2: 'Mi trabajo abarca desde la gestación de ideas, mediante la creación de wireframes, mockups y prototipos interactivos hasta la implementación frontend de los productos digitales.',
+      p3: 'Utilizo herramientas como Figma y Adobe Creative Cloud, y tecnologías como HTML, CSS, JavaScript y React, incorporando herramientas de IA como Claude y Cursor en mi proceso de trabajo.',
     },
     cvTooltip: 'Curriculum vitae',
     cvLabel: 'Curriculum vitae',
