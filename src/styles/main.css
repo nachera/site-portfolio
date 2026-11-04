@@ -859,7 +859,7 @@ a {
   height: 40px;
   padding-inline: var(--gutter);
   pointer-events: none;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.5);
 }
 
 .site-footer__inner {
